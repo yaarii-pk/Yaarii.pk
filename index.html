@@ -1238,8 +1238,10 @@ try{
       document.querySelectorAll('.onlineBar .uCircle').forEach(function(card){
         try{
           var nm = '';
-          var p = card.querySelector('p');
-          if(p){ var clone = p.cloneNode(true); var tags = clone.querySelectorAll('span'); tags.forEach(function(s){ s.remove(); }); nm = clone.textContent.trim().split('\n')[0].trim(); }
+          var oc = card.getAttribute('onclick')||'';
+          var mm = oc.match(/viewUser\('([^']+)'\)/);
+          if(mm) nm = mm[1];
+          if(!nm){ var p = card.querySelector('p'); if(p){ nm = p.textContent.trim().split('\n')[0].trim(); } }
           if(!nm){ var bb = card.querySelector('b'); if(bb) nm = bb.textContent.trim(); }
           if(!nm) return;
           nm = nm.replace('LEADER','').replace('MODERATOR','').replace('⚡','').replace('★','').replace('⭐','').trim();
