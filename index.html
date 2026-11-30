@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=67;if(location.search.indexOf('v='+APP_VERSION)<0){location.replace(location.pathname+'?v='+APP_VERSION);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
+<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=68;if(location.search.indexOf('v='+APP_VERSION)<0){location.replace(location.pathname+'?v='+APP_VERSION);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
@@ -278,44 +278,28 @@ function addPost(){
   var selectedGifUrl='';
 function openGifPicker(){document.getElementById('gifPicker').style.display='block';searchGifs('funny');}
 function closeGifPicker(){document.getElementById('gifPicker').style.display='none';}
+var GIPHY_KEY='aaPyQvLzc36E8cJGgZzALN2kTlcNlhl2';
 function searchGifs(q){
   if(!q)q='funny';
   var grid=document.getElementById('gifGrid');
   grid.innerHTML='<p style="color:#fff">Loading GIFs...</p>';
-  function show(list){
+  fetch('https://api.giphy.com/v1/gifs/search?api_key='+GIPHY_KEY+'&q='+encodeURIComponent(q)+'&limit=30&rating=pg-13').then(function(r){return r.json()}).then(function(d){
     grid.innerHTML='';
-    list.forEach(function(url){
-      if(!url)return;
+    (d.data||[]).forEach(function(g){
       var img=document.createElement('img');
-      img.src=url;
+      img.src=g.images.fixed_height_small.url;
       img.style.width='100%';img.style.borderRadius='12px';img.style.cursor='pointer';
-      img.onclick=function(){pickGif(url);};
+      img.onclick=function(){pickGif(g.images.original.url);};
       grid.appendChild(img);
     });
-    if(list.length==0)grid.innerHTML='<p style="color:#fff">Koi GIF nahi mila, dosra lafz likho</p>';
-  }
-  fetch('https://tenor.googleapis.com/v1/search?q='+encodeURIComponent(q)+'&key=LIVDSRZULELA&limit=20').then(function(r){return r.json()}).then(function(d){
-    var list=[];
-    (d.results||[]).forEach(function(g){
-      var m=g.media_formats||{};
-      if(m.tinygif)list.push(m.tinygif.url);
-      else if(m.gif)list.push(m.gif.url);
-    });
-    if(list.length>0)show(list);
-    else{
-      fetch('https://api.giphy.com/v1/gifs/search?api_key=dc6zaTOxFJmzC&q='+encodeURIComponent(q)+'&limit=20&rating=pg-13').then(function(r){return r.json()}).then(function(d2){
-        var list2=[];
-        (d2.data||[]).forEach(function(g){ if(g.images&&g.images.fixed_height_small)list2.push(g.images.fixed_height_small.url); });
-        show(list2);
-      }).catch(function(){show([]);});
-    }
-  }).catch(function(){show([]);});
+    if((d.data||[]).length==0)grid.innerHTML='<p style="color:#fff">Koi GIF nahi mila, dosra lafz likho</p>';
+  });
 }
 function pickGif(url){
   selectedGifUrl=url;
   document.getElementById('selectedGifBox').innerHTML='<img src="'+url+'" style="width:100%;border-radius:12px;margin-top:8px"><br><button type="button" onclick="removeGif()" style="background:#ff4444;color:#fff;border:none;padding:6px 12px;border-radius:20px;margin-top:6px">Remove GIF ✖</button>';
   closeGifPicker();
-}
+  }
 function removeGif(){selectedGifUrl='';document.getElementById('selectedGifBox').innerHTML='';}
 function getDPHtml(name){var u=G.users[name]||{};if(u.dp&&u.dp.length>10){return '<img src="'+u.dp+'" style="width:32px;height:32px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:6px">'}else if(u.dp){return u.dp+' '}return '👤 '}
 function mediaHtml(p){if(p.gif)return '<img src="'+p.gif+'" style="width:100%;border-radius:10px">';if(!p.pic)return '';if(p.pic.indexOf('data:video')===0||p.pic.indexOf('.mp4')>0||p.pic.indexOf('video/upload')>0||p.type==='VIDEO')return '<video src="'+p.pic+'" controls preload="metadata" style="width:100%;border-radius:10px"></video>';if(p.pic.indexOf('data:audio')===0||p.type==='AUDIO')return '<audio src="'+p.pic+'" controls preload="metadata" style="width:100%;margin-top:8px"></audio>';return '<img src="'+p.pic+'" loading="lazy">';}
