@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=66;if(location.search.indexOf('v='+APP_VERSION)<0){location.replace(location.pathname+'?v='+APP_VERSION);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
+<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=67;if(location.search.indexOf('v='+APP_VERSION)<0){location.replace(location.pathname+'?v='+APP_VERSION);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
@@ -282,11 +282,9 @@ function searchGifs(q){
   if(!q)q='funny';
   var grid=document.getElementById('gifGrid');
   grid.innerHTML='<p style="color:#fff">Loading GIFs...</p>';
-  fetch('https://tenor.googleapis.com/v2/search?q='+encodeURIComponent(q)+'&key=AIzaSyAyimkuYQYF_FXJJDMu9O9qZQnD5k8N0&client_key=yaarii-pk&limit=20&media_filter=gif,tinygif').then(function(r){return r.json()}).then(function(d){
+  function show(list){
     grid.innerHTML='';
-    var list=d.results||[];
-    list.forEach(function(g){
-      var url=(g.media_formats&&g.media_formats.tinygif&&g.media_formats.tinygif.url)||(g.media_formats&&g.media_formats.gif&&g.media_formats.gif.url)||'';
+    list.forEach(function(url){
       if(!url)return;
       var img=document.createElement('img');
       img.src=url;
@@ -295,8 +293,24 @@ function searchGifs(q){
       grid.appendChild(img);
     });
     if(list.length==0)grid.innerHTML='<p style="color:#fff">Koi GIF nahi mila, dosra lafz likho</p>';
-  }).catch(function(){grid.innerHTML='<p style="color:#fff">Net slow hai, dobara likho</p>';});
   }
+  fetch('https://tenor.googleapis.com/v1/search?q='+encodeURIComponent(q)+'&key=LIVDSRZULELA&limit=20').then(function(r){return r.json()}).then(function(d){
+    var list=[];
+    (d.results||[]).forEach(function(g){
+      var m=g.media_formats||{};
+      if(m.tinygif)list.push(m.tinygif.url);
+      else if(m.gif)list.push(m.gif.url);
+    });
+    if(list.length>0)show(list);
+    else{
+      fetch('https://api.giphy.com/v1/gifs/search?api_key=dc6zaTOxFJmzC&q='+encodeURIComponent(q)+'&limit=20&rating=pg-13').then(function(r){return r.json()}).then(function(d2){
+        var list2=[];
+        (d2.data||[]).forEach(function(g){ if(g.images&&g.images.fixed_height_small)list2.push(g.images.fixed_height_small.url); });
+        show(list2);
+      }).catch(function(){show([]);});
+    }
+  }).catch(function(){show([]);});
+}
 function pickGif(url){
   selectedGifUrl=url;
   document.getElementById('selectedGifBox').innerHTML='<img src="'+url+'" style="width:100%;border-radius:12px;margin-top:8px"><br><button type="button" onclick="removeGif()" style="background:#ff4444;color:#fff;border:none;padding:6px 12px;border-radius:20px;margin-top:6px">Remove GIF ✖</button>';
