@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=74;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
+<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=75;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
@@ -1733,35 +1733,40 @@ addPost = function(){
   };
   _oldAddPost();
 };
-let voiceOn = true; let idOnline = true;
-let lionSound = new Audio('https://files.catbox.moe/k3i0kv.mp3');
+let voiceOn = localStorage.getItem('lionVoice') !== 'off';
+let idOnline = localStorage.getItem('myID') !== 'off';
+
+function playRoar(){
+let a = document.getElementById('lionAudio');
+if(!a) return;
+a.currentTime = 0; a.volume = 1;
+a.play().catch(()=>{});
+}
 
 function toggleVoice(){
 voiceOn = !voiceOn;
+localStorage.setItem('lionVoice', voiceOn ? 'on' : 'off');
 document.getElementById('voiceBtn').innerText = voiceOn ? '🦁 Lion Voice: ON' : '🦁 Lion Voice: OFF';
-if(!voiceOn){ lionSound.pause(); lionSound.currentTime=0; }
 }
 
 function toggleID(){
 idOnline = !idOnline;
+localStorage.setItem('myID', idOnline ? 'on' : 'off');
 document.getElementById('idBtn').innerText = idOnline ? '🟢 ID: ONLINE' : '🔴 ID: OFFLINE';
 document.getElementById('idBtn').style.background = idOnline ? 'green' : 'red';
-
-// ID چھپانا / دکھانا - سب کے لیے
 db.ref('users/' + cur + '/hidden').set(!idOnline);
-
 if(idOnline){
+playRoar();
 db.ref('lionRoar').set({by: cur, time: Date.now()});
 }
 }
 
 db.ref('lionRoar').on('value', function(s){
 let d = s.val(); if(!d) return;
-if(d.by !== cur && voiceOn){
-lionSound.currentTime=0; lionSound.play();
-}
+if(d.by !== cur && voiceOn){ playRoar(); }
 });
 </script>
+<audio id="lionAudio" preload="auto"><source src="https://cdn.sfxvault.com/2026/02/lion-sample.wav" type="audio/wav"></audio>
 </body>
 </html>
 
