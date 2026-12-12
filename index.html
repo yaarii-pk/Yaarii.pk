@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=75;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
+<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=76;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
@@ -1687,8 +1687,8 @@ function clearPvtOnLeave(byUser){
 function sendPvtMsg(){
   if(!_pvtWith){ showMsg('Pehle kisi ko Invite bhejo ya Accept karo'); return; }
   var txt=document.getElementById('pvtText').value.trim();
-  var f=document.getElementById('pvtFile') ? document.getElementById('pvtFile').files[0] : null;
-  if(!txt && !f) return;
+  var f=(typeof _pvtFileObj!=='undefined' && _pvtFileObj) ? _pvtFileObj : (document.getElementById('pvtFile') ? document.getElementById('pvtFile').files[0] : null);
+  if(!txt && !f){ showMsg('Pehle Pic/Video select karo ya Text likho'); return; }
   var pair=pvtPair(cur,_pvtWith);
   var doSend=function(picUrl){
     var data={from:cur,to:_pvtWith,text:txt,time:Date.now()};
@@ -1696,10 +1696,11 @@ function sendPvtMsg(){
     if(_pvtReply) data.reply=_pvtReply;
     db.ref('pvt_chat/'+pair).push(data);
     pushInbox(_pvtWith,{from:cur,text: picUrl ? '🔒 Private: 📷 Photo/Video bheji' : '🔒 Private: '+txt,type:'pvt'});
-    document.getElementById('pvtText').value=''; if(document.getElementById('pvtFile')) document.getElementById('pvtFile').value=''; pvtCancelReply();
+    document.getElementById('pvtText').value=''; if(document.getElementById('pvtFile')) document.getElementById('pvtFile').value=''; _pvtFileObj=null; pvtCancelReply();
+    showMsg('1on1 me bhej di ✅');
   };
-  if(f){ uploadToCloudinary(f,function(url){ if(!url) return; doSend(url); }); } else { doSend(''); }
-  }
+  if(f){ showMsg('⏳ 1on1 Pic/Video upload ho rahi hai...'); uploadToCloudinary(f,function(url){ if(!url){ showMsg('❌ Upload fail - dobara try karo, choti file lagao'); return; } doSend(url); }); } else { doSend(''); }
+}
 // Auto-start invites + accepted check + leave check
 setTimeout(function(){ try{ loadPvtInvites(); restorePvtChat(); db.ref('pvt_accept/'+cur).on('child_added',function(snap){ var v=snap.val(); if(v&&v.status==='accepted'){ openPvtChat(v.from); showMsg(v.from+' ne Invite Accept kar liya ✅'); db.ref('pvt_accept/'+cur+'/'+snap.key).remove(); } }); db.ref('pvt_leave/'+cur).on('child_added',function(snap){ var v=snap.val(); if(v&&v.from){ clearPvtOnLeave(v.from); showMsg(v.from+' ne chat Leave kar di 🚪'); db.ref('pvt_leave/'+cur+'/'+snap.key).remove(); } }); }catch(e){} },100);
 // --- FIX V14 - SIRF YE LAGAO, PURANA V13 MAT CHHERO ---
