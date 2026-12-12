@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=78;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
+<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=79;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
@@ -1636,8 +1636,8 @@ function openPvtChat(withUser){
   _pvtPairOld=pair;
   db.ref('pvt_chat/'+pair).off();
   db.ref('pvt_chat/'+pair).on('value',function(snap){
-    var val=snap.val()||{}; var arr=Object.values(val).sort(function(a,b){return (a.time||0)-(b.time||0)});
-    var el=document.getElementById('pvtBox');
+var val=snap.val()||{}; var arr=Object.keys(val).map(function(k){var v=val[k];v._key=k;return v;}).sort(function(a,b){return (a.time||0)-(b.time||0)});
+  var el=document.getElementById('pvtBox');
     if(!arr.length){ el.innerHTML='<p style="text-align:center;color:#888;padding:20px">Chat shuru ho gayi - pehla message bhejo! 🔒<br><span style="font-size:11px">Kisi bhi msg pe tap karo to Reply kar sakte ho</span></p>'; return; }
     el.innerHTML=arr.map(function(m){
       var mine=m.from===cur;
@@ -1645,8 +1645,9 @@ function openPvtChat(withUser){
       var replyHtml=m.reply?'<div style="background:rgba(0,0,0,0.25);border-left:3px solid #FFD700;padding:6px 8px;border-radius:6px;font-size:11px;margin-bottom:6px;color:#FFD700"><b>'+m.reply.from+':</b> '+m.reply.text+'</div>':'';
       var picHtml='';
       if(m.pic){ if(m.pic.indexOf('/video/')>=0 || m.pic.indexOf('.mp4')>=0) picHtml='<video src="'+m.pic+'" controls preload="none" style="width:100%;border-radius:10px;margin-top:6px"></video>'; else picHtml='<img src="'+m.pic+'" loading="lazy" style="width:100%;border-radius:10px;margin-top:6px">'; }
-      if(mine) return '<div style="display:flex;justify-content:flex-end"><div onclick="pvtReplyTo(\''+safe+'\',\''+(m.from||'')+'\')" style="max-width:82%;background:#6B4226;color:#fff;padding:10px 12px;border-radius:16px 16px 4px 16px;cursor:pointer"><b style="font-size:11px;display:block;text-align:right;color:#FFD700">You</b>'+replyHtml+'<span style="font-size:14px;line-height:1.4;display:block;color:#fff">'+(m.text||'')+'</span>'+picHtml+'<span style="font-size:10px;color:#FFD700;display:block;text-align:right;margin-top:4px">'+pvtTime(m.time)+' ✓✓</span><span style="font-size:9px;color:#ddd;display:block;text-align:center;margin-top:2px">Tap to Reply ↩️</span></div></div>';
+      if(mine) return '<div style="display:flex;justify-content:flex-end"><div onclick="pvtReplyTo(\''+safe+'\',\''+(m.from||'')+'\')" style="max-width:82%;background:#6B4226;color:#fff;padding:10px 12px;border-radius:16px 16px 4px 16px;cursor:pointer"><b style="font-size:11px;display:block;text-align:right;color:#FFD700">You</b>'+replyHtml+'<span style="font-size:14px;line-height:1.4;display:block;color:#fff">'+(m.text||'')+'</span>'+picHtml+'<span style="font-size:10px;color:#FFD700;display:block;text-align:right;margin-top:4px">'+pvtTime(m.time)+' ✓✓</span><span style="font-size:9px;color:#ddd;display:block;text-align:center;margin-top:2px">Tap to Reply ↩️</span><button onclick="event.stopPropagation();deletePvtMsg(\''+m._key+'\')" style="background:#FF2D55;color:#fff;border:none;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:bold;margin-top:6px;width:100%;cursor:pointer">🗑️ DELETE</button></div></div>';
       else return '<div style="display:flex;justify-content:flex-start"><div onclick="pvtReplyTo(\''+safe+'\',\''+(m.from||'')+'\')" style="max-width:82%;background:#2A2F33;color:#fff;padding:10px 12px;border-radius:16px 16px 16px 4px;cursor:pointer"><b style="font-size:11px;display:block;color:#FFD700">'+(m.from||'')+'</b>'+replyHtml+'<span style="font-size:14px;line-height:1.4;display:block">'+(m.text||'')+'</span>'+picHtml+'<span style="font-size:10px;opacity:.6;display:block;text-align:right;margin-top:4px">'+pvtTime(m.time)+'</span><span style="font-size:9px;color:#aaa;display:block;text-align:center;margin-top:2px">Tap to Reply ↩️</span></div></div>';
+    
     }).join('');
     el.scrollTop=el.scrollHeight;
   });
@@ -1686,7 +1687,14 @@ function clearPvtOnLeave(byUser){
   document.getElementById('pvtBox').innerHTML='<p style="text-align:center;color:#888;padding:20px">'+byUser+' ne chat Leave kar di 🚪<br>Sari chat delete ho gayi</p>';
   document.getElementById('pvtTo').value='';
 }
-function sendPvtMsg(){
+function deletePvtMsg(key){
+  if(!key || !_pvtWith) return;
+  if(!confirm('Ye Pic / Video / Msg delete karna hai? Dono taraf se delete ho jayega.')) return;
+  var pair = pvtPair(cur, _pvtWith);
+  db.ref('pvt_chat/'+pair+'/'+key).remove();
+  showMsg('Delete ho gaya 🗑️');
+}
+  function sendPvtMsg(){
   if(!_pvtWith){ showMsg('Pehle kisi ko Invite bhejo ya Accept karo'); return; }
   var txt=document.getElementById('pvtText').value.trim();
   var f=(typeof _pvtFileObj!=='undefined' && _pvtFileObj) ? _pvtFileObj : (document.getElementById('pvtFile') ? document.getElementById('pvtFile').files[0] : null);
