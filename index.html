@@ -959,6 +959,7 @@ if((me.role && me.role.toLowerCase().indexOf('admin') >= 0) || isMrsLeader(u)) l
       var users = Object.values(getUsers()).filter(function(u){
         if(!u || !u.u) return false;
         if(isLeaderName(u.u)) return false;
+        if(isMrsLeader(u.u)) return false;
         if(u.u === 'undefined' || u.u === 'null' || u.u.trim() === '') return false;
         if(u.bannedUntil && u.bannedUntil > Date.now()) return false;
         return true;
