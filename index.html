@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=80;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
+<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=81;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
@@ -1637,10 +1637,12 @@ function openPvtChat(withUser){
   db.ref('pvt_chat/'+pair).off();
 var el = document.getElementById('pvtBox');
 el.innerHTML = '';
-db.ref('pvt_chat/'+pair).limitToLast(50).on('child_added', function(snap){
+db.ref('pvt_chat/'+pair).limitToLast(200).on('child_added', function(snap){
   var m = snap.val(); m._key = snap.key;
   if(document.getElementById('msg-'+m._key)) return;
   var mine = m.from === cur;
+  var safe = (m.text||'').replace(/'/g,"\\'");
+  var replyHtml = m.reply ? '<div style="background:rgba(0,0,0,0.25);border-left:3px solid #FFD700;padding:6px 8px;border-radius:6px;font-size:11px;margin-bottom:6px;color:#FFD700"><b>'+m.reply.from+':</b> '+m.reply.text+'</div>' : '';
   var picHtml = '';
   if(m.pic){
     if(m.pic.indexOf('.mp4')>-1 || m.pic.indexOf('/video/')>-1){
@@ -1654,7 +1656,8 @@ db.ref('pvt_chat/'+pair).limitToLast(50).on('child_added', function(snap){
   div.style.display = 'flex';
   div.style.justifyContent = mine ? 'flex-end' : 'flex-start';
   div.style.margin = '4px 0';
-  div.innerHTML = '<div style="max-width:80%;padding:10px 14px;border-radius:18px;font-size:15px;background:'+(mine ? '#0084FF;color:#fff' : '#2A2F33;color:#fff')+'">'+(m.text||'')+picHtml+'<div style="font-size:10px;opacity:.6;text-align:right;margin-top:4px">'+new Date(m.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'</div></div>';
+  // REPLY ke liye msg pe tap karo, DELETE ke liye button dabao
+  div.innerHTML = '<div onclick="pvtReplyTo(\''+safe+'\',\''+(m.from||'')+'\')" style="max-width:80%;padding:10px 14px;border-radius:18px;font-size:15px;cursor:pointer;background:'+(mine ? '#0084FF;color:#fff' : '#2A2F33;color:#fff')+'">'+replyHtml+(m.text||'')+picHtml+'<div style="font-size:10px;opacity:.6;text-align:right;margin-top:4px">'+new Date(m.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'</div><div style="font-size:10px;opacity:.7;text-align:center;margin-top:4px">Tap to Reply ↩️</div>'+(mine ? '<button onclick="event.stopPropagation();deletePvtMsg(\''+m._key+'\')" style="background:#FF2D55;color:#fff;border:none;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:bold;margin-top:6px;width:100%;cursor:pointer">🗑️ DELETE</button>' : '')+'</div>';
   el.appendChild(div);
   el.scrollTop = el.scrollHeight;
 });
