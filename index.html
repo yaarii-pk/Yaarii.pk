@@ -1637,7 +1637,7 @@ function openPvtChat(withUser){
   db.ref('pvt_chat/'+pair).off();
 var el = document.getElementById('pvtBox');
 el.innerHTML = '';
-db.ref('pvt_chat/'+pair).limitToLast(200).on('child_added', function(snap){
+db.ref('pvt_chat/'+pair).limitToLast(1000).on('child_added', function(snap){
   var m = snap.val(); m._key = snap.key;
   if(document.getElementById('msg-'+m._key)) return;
   var mine = m.from === cur;
