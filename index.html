@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=84;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
+<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=85;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
@@ -1762,6 +1762,20 @@ function listenTyping(){
     if(t) t.style.display = show ? 'block' : 'none';
   });
 }
+</script>
+<script>
+// FINAL - Cache foran + Fresh aate hi update
+(function(){
+  try{ var u=JSON.parse(localStorage.getItem('y_users_cache')||'{}'); if(u && Object.keys(u).length>0) window.G.users=u; }catch(e){}
+  try{ var p=JSON.parse(localStorage.getItem('y_posts_cache')||'{}'); if(p && Object.keys(p).length>0){ window.G.posts=p; window.G.postsArr=Object.keys(p).map(function(k){var v=p[k]; v._key=k; return v;}); } }catch(e){}
+  setTimeout(function(){ try{ if(window.cur){ renderOnline(); loadFeed(); } }catch(e){} }, 100);
+  setInterval(function(){
+    try{
+      if(window.G && window.G.users && Object.keys(window.G.users).length>10){ localStorage.setItem('y_users_cache', JSON.stringify(window.G.users)); }
+      if(window.G && window.G.posts && Object.keys(window.G.posts).length>0){ localStorage.setItem('y_posts_cache', JSON.stringify(window.G.posts)); }
+    }catch(e){}
+  }, 3000);
+})();
 </script>
 </body>
 </html>
