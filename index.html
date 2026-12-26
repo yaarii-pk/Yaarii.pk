@@ -1787,10 +1787,25 @@ setInterval(function(){var p=document.getElementById('page-profile');if(!p||p.cl
   var COLORS=['#FF2D55','#7CFC00','#FFD700','#00D5FF'];
   var NAMES=['🔴 Red','🟢 Green','🟡 Yellow','🔵 Blue'];
   var OFFSET=[0,13,26,39], SAFE=[0,8,13,21,26,34,39,47];
-  var btn=document.createElement('button');
+    var btn=document.createElement('button');
   btn.innerText='🎲';
-  btn.style.cssText='position:fixed;bottom:208px;right:14px;z-index:9999;width:52px;height:52px;border-radius:50%;border:2px solid #FFD700;background:#000;font-size:22px;box-shadow:0 0 12px #FFD700;cursor:pointer';
-  document.body.appendChild(btn);
+  btn.title='Ludo khelo';
+  btn.style.cssText='background:none;border:none;font-size:26px;cursor:pointer;padding:0 4px;vertical-align:middle;line-height:1';
+  function placeBtn(){
+    if(document.body.contains(btn)&&btn.parentNode!==document.body)return;
+    var els=document.querySelectorAll('button,span,div,a');
+    for(var i=0;i<els.length;i++){
+      var t=(els[i].textContent||'').trim();
+      if(els[i].children.length===0&&(t==='🏆'||t==='🔍')){
+        els[i].parentNode.insertBefore(btn,els[i]);
+        return;
+      }
+    }
+    btn.style.cssText='position:fixed;top:74px;right:150px;z-index:9999;background:none;border:none;font-size:26px;cursor:pointer';
+    document.body.appendChild(btn);
+  }
+  placeBtn();
+  setInterval(placeBtn,2000);
   var box=document.createElement('div');
   box.style.cssText='display:none;position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.95);text-align:center;padding:14px;overflow:auto';
   box.innerHTML='<h3 style="color:#FFD700">🎲 Ludo Challenge</h3>'
