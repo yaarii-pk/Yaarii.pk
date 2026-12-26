@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=87;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
+<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=88;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
@@ -1780,6 +1780,162 @@ function listenTyping(){
 </script>
 <script>
 setInterval(function(){var p=document.getElementById('page-profile');if(!p||p.classList.contains('hidden')||!(isLeaderName(cur)||isMrsLeader(cur))||document.getElementById('soBtn'))return;var off=G.users[cur]&&G.users[cur].showOnline===false;var b=document.createElement('button');b.id='soBtn';b.className='btnGold';b.style.cssText='width:92%;margin:12px auto;display:block;padding:14px;font-size:15px';b.innerText=off?'⚪ Active Status OFF hai - ON karne ke liye dabao':'🟢 Active Status ON hai - OFF karne ke liye dabao';b.onclick=function(){toggleShowOnline();setTimeout(function(){b.remove()},500)};p.appendChild(b)},1000);
+</script>
+<script>
+// LUDO RACE FULL FIX - 2 se 4 player, DP frame, bet aur prize
+(function(){
+  var COLORS=['#FF2D55','#7CFC00','#FFD700','#00D5FF'];
+  var NAMES=['🔴 Red','🟢 Green','🟡 Yellow','🔵 Blue'];
+  var OFFSET=[0,13,26,39], SAFE=[0,8,13,21,26,34,39,47];
+  var btn=document.createElement('button');
+  btn.innerText='🎲';
+  btn.style.cssText='position:fixed;bottom:208px;right:14px;z-index:9999;width:52px;height:52px;border-radius:50%;border:2px solid #FFD700;background:#000;font-size:22px;box-shadow:0 0 12px #FFD700;cursor:pointer';
+  document.body.appendChild(btn);
+  var box=document.createElement('div');
+  box.style.cssText='display:none;position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.95);text-align:center;padding:14px;overflow:auto';
+  box.innerHTML='<h3 style="color:#FFD700">🎲 Ludo Challenge</h3>'
+    +'<input id="ldBet" type="number" placeholder="Bet points, maslan 100" style="width:80%;padding:10px;margin:5px;border-radius:10px"><br>'
+    +'<button id="ldCreate" style="margin:8px;padding:10px 20px;background:#FFD700;border:none;border-radius:20px;font-weight:bold">➕ Room Banao</button>'
+    +'<button id="ldClose" style="margin:8px;padding:10px 20px;background:#FF2D55;color:#fff;border:none;border-radius:20px;font-weight:bold">✖ Band</button>'
+    +'<div id="ldList" style="color:#fff"></div>'
+    +'<div id="ldPlayers" style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px"></div>'
+    +'<div id="ldBoard" style="position:relative;width:320px;height:320px;margin:12px auto;background:#111;border:2px solid #FFD700;border-radius:16px"></div>'
+    +'<div id="ldInfo" style="color:#fff"></div>';
+  document.body.appendChild(box);
+  btn.onclick=function(){box.style.display='block';listen()};
+  document.getElementById('ldClose').onclick=function(){box.style.display='none'};
+  function myPoints(){return Number((G.users[cur]||{}).points)||0}
+  function addPoints(name,amt){db.ref('users/'+name+'/points').transaction(function(p){return (Number(p)||0)+amt})}
+  document.getElementById('ldCreate').onclick=function(){
+    var bet=parseInt(document.getElementById('ldBet').value)||0;
+    if(bet<10){alert('Kam az kam 10 points ki bet lagao');return}
+    if(bet>myPoints()){alert('Tumhare pas itne points nahi hain');return}
+    addPoints(cur,-bet);
+    db.ref('ludoRooms').push({host:cur,bet:bet,status:'waiting',players:[cur],pos:[-1],turn:0,dice:0,time:Date.now()});
+    alert('Room ban gaya, doston ko bolo 🎲 wala button khol ke join karein');
+  };
+  var listening=false;
+  function listen(){
+    if(listening)return; listening=true;
+    db.ref('ludoRooms').limitToLast(20).on('value',function(s){
+      var all=s.val()||{},html='',board='',info='',frames='';
+      Object.keys(all).reverse().forEach(function(id){
+        var r=all[id]; if(!r.players)return;
+        var me=r.players.indexOf(cur);
+        if(r.status==='waiting'){
+          html+='<div style="border:1px solid #FFD700;border-radius:10px;padding:10px;margin:8px">🎲 <b>'+r.host+'</b> ka room | Bet: '+r.bet+' | Player: '+r.players.length+'/4<br>'+r.players.join(', ')+'<br>';
+          if(me<0&&r.players.length<4)html+='<button onclick="ldJoin(\''+id+'\')" style="margin:6px;padding:8px 18px;background:#7CFC00;border:none;border-radius:16px;font-weight:bold">✔ Join Karo</button>';
+          if(r.host===cur&&r.players.length>=2)html+='<button onclick="ldStart(\''+id+'\')" style="margin:6px;padding:8px 18px;background:#FFD700;border:none;border-radius:16px;font-weight:bold">▶ Game Start</button>';
+          if(r.host===cur&&r.players.length<2)html+='<p>⏳ Kam az kam 1 dost aur chahiye</p>';
+          html+='</div>';
+          if(me>=0)frames=playerFrames(r);
+        }
+        if((r.status==='playing'||r.status==='done')&&me>=0){
+          frames=playerFrames(r);
+          board=r.players.map(function(p,i){
+            var x,y;
+            if(r.pos[i]<0){x=36+(i%2)*220;y=36+Math.floor(i/2)*220}
+            else if(r.pos[i]>=57){x=160;y=160}
+            else{
+              var abs=r.pos[i]>=51?OFFSET[i]:(OFFSET[i]+r.pos[i])%52;
+              var ang=abs/52*Math.PI*2-Math.PI/2;
+              var rad=r.pos[i]>=51?70:132;
+              x=160+Math.cos(ang)*rad;y=160+Math.sin(ang)*rad;
+            }
+            return '<div title="'+p+'" style="position:absolute;left:'+(x-16)+'px;top:'+(y-16)+'px;width:32px;height:32px;border-radius:50%;background:'+COLORS[i]+';border:2px solid #fff;font-size:17px;line-height:32px">♟️</div>';
+          }).join('')+'<div style="position:absolute;left:128px;top:140px;color:#FFD700;font-weight:bold">🏠 Finish</div>';
+          info='💰 Pool: '+(r.bet*r.players.length)+' points | Bet: '+r.bet+' har player';
+          if(r.status==='playing'){
+            info+='<br><br>'+(r.players[r.turn]===cur
+              ?'🟢 Tumhari bari hai<br><button onclick="ldRoll(\''+id+'\')" style="margin:8px;padding:12px 26px;background:#FFD700;border:none;border-radius:20px;font-weight:bold;font-size:16px">🎲 Dice Phenko</button>'
+              :'⏳ '+r.players[r.turn]+' ki bari hai');
+            if(r.dice)info+='<br>Pichla dice: '+r.dice;
+          }
+          if(r.status==='done'&&r.ranks){
+            info+='<br><br>🏆 <b>Result</b><br>'+r.ranks.map(function(p,i){
+              return (i+1)+'. '+p+' ko '+r.prizes[i]+' points';
+            }).join('<br>');
+            var myRank=r.ranks.indexOf(cur);
+            if(myRank>=0&&r.prizes[myRank]>0&&!r['paid_'+cur]){
+              db.ref('ludoRooms/'+id+'/paid_'+cur).transaction(function(p){if(p)return;return true},function(e,ok){
+                if(ok){addPoints(cur,r.prizes[myRank]);alert('🏆 Tum '+(myRank+1)+' number pe aye, '+r.prizes[myRank]+' points mil gaye')}
+              });
+            }
+          }
+        }
+      });
+      document.getElementById('ldList').innerHTML=html||'<p>Koi room nahi hai, pehle room banao</p>';
+      document.getElementById('ldPlayers').innerHTML=frames;
+      document.getElementById('ldBoard').innerHTML=board;
+      document.getElementById('ldInfo').innerHTML=info;
+    });
+  }
+  function playerFrames(r){
+    return r.players.map(function(p,i){
+      var u=G.users[p]||{};
+      var dp=u.dp||u.photo||u.pic||u.avatar||u.image||'';
+      var isTurn=r.status==='playing'&&r.turn===i;
+      var rank=r.status==='done'&&r.ranks?(r.ranks.indexOf(p)+1):0;
+      return '<div style="width:72px;padding:8px 4px;border-radius:12px;background:#1a1a1a;border:3px solid '+(isTurn?'#FFD700':COLORS[i])+';box-shadow:'+(isTurn?'0 0 14px #FFD700':'none')+'">'
+        +(dp
+          ?'<img src="'+dp+'" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid '+COLORS[i]+'">'
+          :'<div style="width:46px;height:46px;margin:auto;border-radius:50%;background:'+COLORS[i]+';color:#000;font-weight:bold;font-size:20px;line-height:46px">'+p.charAt(0).toUpperCase()+'</div>')
+        +'<div style="color:#fff;font-size:12px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+p+'</div>'
+        +'<div style="font-size:11px;color:'+COLORS[i]+'">'+NAMES[i]+'</div>'
+        +'<div style="color:#aaa;font-size:11px">'+(r.pos[i]<0?'🏠 Ghar me':Math.min(r.pos[i],57)+'/57')+'</div>'
+        +(isTurn?'<div style="color:#FFD700;font-size:11px;font-weight:bold">🎲 Bari hai</div>':'')
+        +(rank?'<div style="color:#FFD700;font-size:12px;font-weight:bold">'+['🥇 1st','🥈 2nd','🥉 3rd','4th'][rank-1]+'</div>':'')
+        +'</div>';
+    }).join('');
+  }
+  window.ldJoin=function(id){
+    db.ref('ludoRooms/'+id).once('value',function(s){
+      var r=s.val();if(!r||r.status!=='waiting'||r.players.length>=4)return;
+      if(r.players.indexOf(cur)>=0)return;
+      if(r.bet>myPoints()){alert('Tumhare pas bet ke points nahi hain');return}
+      addPoints(cur,-r.bet);
+      r.players.push(cur);r.pos.push(-1);
+      db.ref('ludoRooms/'+id).update({players:r.players,pos:r.pos});
+    });
+  };
+  window.ldStart=function(id){db.ref('ludoRooms/'+id).update({status:'playing',turn:0})};
+  window.ldRoll=function(id){
+    db.ref('ludoRooms/'+id).once('value',function(s){
+      var r=s.val();if(!r||r.status!=='playing'||r.players[r.turn]!==cur)return;
+      var dice=1+Math.floor(Math.random()*6),me=r.turn,msg='';
+      if(r.pos[me]<0){
+        if(dice===6){r.pos[me]=0;msg='Goti bahar aa gayi!'}
+        else msg='6 chahiye goti bahar lane ke liye';
+      }else{
+        r.pos[me]+=dice;
+        if(r.pos[me]>=57)r.pos[me]=57;
+        if(r.pos[me]<51){
+          var abs=(OFFSET[me]+r.pos[me])%52;
+          if(SAFE.indexOf(abs)<0){
+            r.players.forEach(function(p,i){
+              if(i!==me&&r.pos[i]>=0&&r.pos[i]<51&&(OFFSET[i]+r.pos[i])%52===abs){
+                r.pos[i]=-1;msg=p+' ki goti kat gayi! ⚔️';
+              }
+            });
+          }
+        }
+      }
+      var upd={pos:r.pos,dice:dice};
+      if(r.pos[me]>=57){
+        var order=r.players.map(function(p,i){return {p:p,pos:r.pos[i]}}).sort(function(a,b){return b.pos-a.pos});
+        var pool=r.bet*r.players.length;
+        var pct=r.players.length===2?[100,0]:r.players.length===3?[60,30,10]:[50,25,15,10];
+        upd.status='done';
+        upd.ranks=order.map(function(o){return o.p});
+        upd.prizes=pct.map(function(x){return Math.floor(pool*x/100)});
+      }else if(dice!==6){
+        upd.turn=(r.turn+1)%r.players.length;
+      }
+      db.ref('ludoRooms/'+id).update(upd);
+      alert('🎲 '+dice+' aya'+(msg?'\n'+msg:'')+(dice===6&&r.pos[me]<57?'\nEk aur bari mili!':''));
+    });
+  };
+})();
 </script>
 </body>
 </html>
