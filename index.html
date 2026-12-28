@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=90;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
+<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=91;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
@@ -97,8 +97,8 @@ function uploadToCloudinary(file, cb){
         showMsg('❌ Video 35 sec se zyada hai! Choti video lagao');
         cb(''); return;
       }
-      if(file.size > 12*1024*1024){
-        showMsg('❌ Video 12MB se zyada hai!');
+            if(file.size > 10*1024*1024){
+        showMsg('❌ Video 10MB se zyada hai! CapCut se 720p export karo');
         cb(''); return;
       }
       doUpload(file, cb);
@@ -316,7 +316,12 @@ function pickGif(url){
   }
 function removeGif(){selectedGifUrl='';document.getElementById('selectedGifBox').innerHTML='';}
 function getDPHtml(name){var u=G.users[name]||{};if(u.dp&&u.dp.length>10){return '<img src="'+u.dp+'" style="width:32px;height:32px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:6px">'}else if(u.dp){return u.dp+' '}return '👤 '}
-function mediaHtml(p){if(p.gif)return '<img src="'+p.gif+'" style="width:100%;border-radius:10px">';if(!p.pic)return '';if(p.pic.indexOf('data:video')===0||p.pic.indexOf('.mp4')>0||p.pic.indexOf('video/upload')>0||p.type==='VIDEO')return '<video src="'+p.pic+'" controls preload="none" style="width:100%;border-radius:10px"></video>';if(p.pic.indexOf('data:audio')===0||p.type==='AUDIO')return '<audio src="'+p.pic+'" controls preload="none" style="width:100%;margin-top:8px"></audio>';return '<img src="'+p.pic+'" loading="lazy">';}
+function liteMedia(url,w){
+  if(!url||url.indexOf('cloudinary')<0)return url;
+  if(url.indexOf('q_auto')>=0)return url;
+  return url.replace('/upload/','/upload/f_auto,q_auto:good,w_'+w+',c_limit/');
+}
+function mediaHtml(p){if(p.gif)return '<img src="'+p.gif+'" style="width:100%;border-radius:10px">';if(!p.pic)return '';if(p.pic.indexOf('data:video')===0||p.pic.indexOf('.mp4')>0||p.pic.indexOf('video/upload')>0||p.type==='VIDEO')return '<video src="'+liteMedia(p.pic,640)+'" controls preload="none" style="width:100%;border-radius:10px"></video>';if(p.pic.indexOf('data:audio')===0||p.type==='AUDIO')return '<audio src="'+p.pic+'" controls preload="none" style="width:100%;margin-top:8px"></audio>';return '<img src="'+liteMedia(p.pic,800)+'" loading="lazy">';}
 var FEED_LIMIT=22;
 var __feedBusy=false;
 function isModOrAdmin(){
