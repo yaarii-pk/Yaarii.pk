@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=91;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
+<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=92;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
@@ -2115,6 +2115,124 @@ setInterval(function(){var p=document.getElementById('page-profile');if(!p||p.cl
     });
   };
 })();
+</script>
+<script>
+// ===== MESSENGER STYLE 1ON1 FIX =====
+function pvtEsc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function pvtDp(u){var x=(G.users||{})[u]||{};if(x.dp&&x.dp.length>10)return '<img src="'+x.dp+'" style="width:42px;height:42px;border-radius:50%;object-fit:cover">';return '<div style="width:42px;height:42px;border-radius:50%;background:#FFD700;color:#000;display:flex;align-items:center;justify-content:center;font-size:20px">'+pvtEsc(x.dp||'👤')+'</div>'}
+function pvtSetup(){
+  var pg=document.getElementById('page-1on1');if(!pg||pg._msgr)return;pg._msgr=1;
+  var card=pg.firstElementChild;
+  if(card&&card.children[0])card.children[0].style.display='none';
+  var inp=document.getElementById('pvtTo');if(inp)inp.style.display='none';
+  pg.querySelectorAll('button').forEach(function(b){if(b.textContent.indexOf('Private Invite Bhejo')>-1)b.style.display='none'});
+  var box=document.getElementById('pvtBox');
+  box.style.maxHeight='calc(100dvh - 330px)';box.style.minHeight='300px';
+  var m=document.createElement('div');m.id='pvtMenu';
+  m.style.cssText='display:none;position:fixed;left:12px;right:12px;bottom:80px;z-index:9999;background:#1c1c1c;border:1px solid #FFD700;border-radius:16px;padding:8px';
+  document.body.appendChild(m);
+}
+function pvtChatList(){
+  pvtSetup();
+  document.getElementById('pvtHead44').style.display='none';
+  document.getElementById('pvtSendRow').style.display='none';
+  var seen={},list=[];
+  (G.inbox||[]).slice().reverse().forEach(function(n){
+    if(n.from&&n.from!==cur&&(n.type==='pvt'||n.type==='pvt_invite')&&!seen[n.from]){seen[n.from]=1;list.push(n)}
+  });
+  var last=localStorage.getItem('lastPvtChat');
+  if(last&&!seen[last])list.unshift({from:last,text:'Chat kholo',time:Date.now()});
+  var box=document.getElementById('pvtBox');
+  box.innerHTML='<div style="color:#FFD700;font-weight:900;font-size:18px;padding:6px">💬 Chats</div>'+
+    (list.length?list.map(function(n){
+      return '<div onclick="openPvtChat(decodeURIComponent(\''+encodeURIComponent(n.from)+'\'))" style="display:flex;gap:10px;align-items:center;background:#161616;padding:10px;border-radius:14px;margin:5px 0;cursor:pointer">'+pvtDp(n.from)+'<div style="min-width:0"><b style="color:#fff">'+pvtEsc(n.from)+'</b><div style="color:#aaa;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+pvtEsc((n.text||'').replace('🔒 Private: ',''))+'</div></div></div>';
+    }).join(''):'<p style="color:#888;text-align:center;padding:25px">Abhi koi chat nahi<br>Kisi ki profile se 1 ON 1 Chat dabao</p>');
+}
+function loadPrivate(){pvtSetup();try{loadPvtInvites()}catch(e){}if(_pvtWith)openPvtChat(_pvtWith);else pvtChatList()}
+function sendPvtInvite(to){
+  to=(to||'').trim().replace(/\s+/g,'_');
+  if(!to||to===cur)return;
+  if(localStorage.getItem('pvtInv_'+to))return;
+  localStorage.setItem('pvtInv_'+to,'1');
+  db.ref('pvt_invite/'+to).push({from:cur,to:to,time:Date.now(),status:'pending'});
+  pushInbox(to,{from:cur,text:'📩 Private Chat Invite - Accept karo?',type:'pvt_invite'});
+}
+function startChatWithViewing(){
+  if(!viewingUser)return;
+  sendPvtInvite(viewingUser);
+  showPage('1on1');
+  openPvtChat(viewingUser);
+}
+var _menuMsg=null;
+function pvtShowMenu(key,text,from,mine){
+  _menuMsg={key:key,text:text,from:from};
+  var m=document.getElementById('pvtMenu');
+  var btn='display:block;width:100%;text-align:left;background:none;border:none;color:#fff;padding:13px;font-size:16px;cursor:pointer';
+  m.innerHTML='<button style="'+btn+'" onclick="pvtMenuAct(\'reply\')">↩️ Reply</button>'+
+    '<button style="'+btn+'" onclick="pvtMenuAct(\'copy\')">📋 Copy</button>'+
+    (mine?'<button style="'+btn+';color:#ff5555" onclick="pvtMenuAct(\'del\')">🗑️ Delete</button>':'')+
+    '<button style="'+btn+';color:#aaa" onclick="document.getElementById(\'pvtMenu\').style.display=\'none\'">Band karo</button>';
+  m.style.display='block';
+}
+function pvtMenuAct(a){
+  document.getElementById('pvtMenu').style.display='none';
+  if(!_menuMsg)return;
+  if(a==='reply')pvtReplyTo(_menuMsg.text,_menuMsg.from);
+  if(a==='copy'){if(navigator.clipboard)navigator.clipboard.writeText(_menuMsg.text);showMsg('Copy ho gaya 📋')}
+  if(a==='del')deletePvtMsg(_menuMsg.key);
+}
+function openPvtChat(withUser){
+  pvtSetup();
+  _pvtWith=withUser;
+  try{localStorage.setItem('lastPvtChat',withUser)}catch(e){}
+  var head=document.getElementById('pvtHead44');
+  head.style.display='flex';head.style.alignItems='center';head.style.gap='10px';head.style.textAlign='left';
+  head.innerHTML='<span onclick="_pvtWith=null;pvtChatList()" style="font-size:24px;color:#fff;cursor:pointer;padding:0 4px">‹</span>'+pvtDp(withUser)+
+    '<span onclick="viewUser(decodeURIComponent(\''+encodeURIComponent(withUser)+'\'))" style="flex:1;color:#fff;cursor:pointer">'+pvtEsc(withUser)+'<div style="font-size:11px;color:#aaa;font-weight:400">Private Chat 🔒</div></span>'+
+    '<span onclick="if(confirm(\'Chat Leave karni hai? Sari chat dono taraf se delete ho jayegi\')){leavePvtChat();setTimeout(pvtChatList,300)}" style="font-size:20px;color:#fff;cursor:pointer;padding:6px">⋮</span>';
+  document.getElementById('pvtSendRow').style.display='flex';
+  var pair=pvtPair(cur,withUser);
+  if(_pvtPairOld&&_pvtPairOld!==pair){try{db.ref('pvt_chat/'+_pvtPairOld).off()}catch(e){}}
+  _pvtPairOld=pair;
+  var ref=db.ref('pvt_chat/'+pair);
+  ref.off();
+  var el=document.getElementById('pvtBox');el.innerHTML='';
+  ref.limitToLast(200).on('child_added',function(snap){
+    var m=snap.val();m._key=snap.key;
+    if(document.getElementById('msg-'+m._key))return;
+    var mine=m.from===cur;
+    var pic='';
+    if(m.pic){
+      if(m.pic.indexOf('.mp4')>-1||m.pic.indexOf('/video/')>-1)pic='<video src="'+liteMedia(m.pic,640)+'" controls preload="none" style="width:100%;border-radius:12px;margin-top:6px"></video>';
+      else pic='<img src="'+liteMedia(m.pic,640)+'" loading="lazy" style="width:100%;border-radius:12px;margin-top:6px">';
+    }
+    var rep=m.reply?'<div style="background:rgba(0,0,0,.25);border-left:3px solid #FFD700;padding:6px 8px;border-radius:6px;font-size:11px;margin-bottom:6px;color:#FFD700"><b>'+pvtEsc(m.reply.from)+':</b> '+pvtEsc(m.reply.text)+'</div>':'';
+    var div=document.createElement('div');
+    div.id='msg-'+m._key;
+    div.style.cssText='display:flex;justify-content:'+(mine?'flex-end':'flex-start')+';margin:3px 0';
+    div.innerHTML='<div style="max-width:78%;padding:9px 13px;border-radius:18px;font-size:15px;color:#fff;background:'+(mine?'#0084FF':'#2A2F33')+';word-break:break-word;-webkit-user-select:none;user-select:none">'+rep+pvtEsc(m.text||'')+pic+'<div style="font-size:10px;opacity:.65;text-align:right;margin-top:3px">'+pvtTime(m.time)+'</div></div>';
+    var bubble=div.firstElementChild,timer=null;
+    bubble.addEventListener('contextmenu',function(e){e.preventDefault();pvtShowMenu(m._key,m.text||'',m.from,mine)});
+    bubble.addEventListener('touchstart',function(){timer=setTimeout(function(){pvtShowMenu(m._key,m.text||'',m.from,mine)},550)},{passive:true});
+    bubble.addEventListener('touchend',function(){clearTimeout(timer)});
+    bubble.addEventListener('touchmove',function(){clearTimeout(timer)});
+    el.appendChild(div);
+    requestAnimationFrame(function(){el.scrollTop=el.scrollHeight});
+  });
+  ref.on('child_removed',function(snap){
+    var d=document.getElementById('msg-'+snap.key);if(d)d.remove();
+  });
+}
+function loadInbox(){
+  var el=document.getElementById('notifList');if(!el)return;
+  var arr=(G.inbox||[]).slice().reverse();
+  el.innerHTML=arr.length?arr.map(function(n){
+    var chat=(n.type==='pvt'||n.type==='pvt_invite')&&n.from;
+    var click=chat?' onclick="showPage(\'1on1\');openPvtChat(decodeURIComponent(\''+encodeURIComponent(n.from)+'\'))" style="cursor:pointer"':'';
+    return '<div'+click+'><div style="background:#111;padding:10px;border-radius:10px;margin:6px 0;display:flex;gap:10px;align-items:center">'+(chat?pvtDp(n.from):'')+'<div><b>'+pvtEsc(n.from||'System')+'</b><p style="margin:2px 0">'+pvtEsc(n.text||'')+'</p><small class="small">'+timeAgo(n.time)+'</small></div></div></div>';
+  }).join(''):'<p class="small">Koi notification nahi</p>';
+  loadDMList();
+}
 </script>
 </body>
 </html>
