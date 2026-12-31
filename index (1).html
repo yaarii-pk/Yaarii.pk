@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=58;if(location.search.indexOf('v='+APP_VERSION)<0){location.replace(location.pathname+'?v='+APP_VERSION);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
+<!DOCTYPE html><html lang="ur"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>var APP_VERSION=93;if(location.search.indexOf('owner=YAARII-786')!==-1 && localStorage.getItem('yaarii_owner_mobile')!=='YES'){localStorage.setItem('yaarii_owner_mobile','YES');alert('Owner Mobile Save Ho Gaya');}if(location.search.indexOf('v='+APP_VERSION)<0){var s='?v='+APP_VERSION;if(location.search.indexOf('owner=YAARII-786')!==-1){s+='&owner=YAARII-786';}location.replace(location.pathname+s);}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yaarii-PK 👑</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
@@ -43,17 +43,17 @@
 <div class="powerBox">⚡ Power: <span id="myPower">0</span> | Points: <span id="myPoints">0</span> | <span id="myFireLine"></span><br><span style="font-size:12px">Post=+10 | Like=+5 | Chapair=-5 | Trending Like=+5000</span></div>
 <div class="card" style="display:flex;gap:8px"><input id="quickText" placeholder="Quick thought... @name likho to mention hoga"><button type="button" onclick="quickPost()" style="background:#FFD700;color:#000;border:none;padding:10px 16px;border-radius:10px;font-weight:bold;cursor:pointer">➤</button></div>
 <div id="feed"></div></div>
-<div id="page-share" class="hidden"><div class="card"><h3>📤 Post Share Karo</h3><textarea id="postText" rows="3" placeholder="Kuch likho... @name mention"></textarea><select id="postCat"><option>General</option></select><input type="file" id="postPic" accept="image/*,video/*,audio/*"><input id="postPicLink" placeholder="Ya Photo / Video ka LINK yahan paste karo"><button type="button" class="btnGold" onclick="addPost()">POST KARO +10 Points</button><p class="small" style="margin-top:8px">Photo / Video ab Cloudinary par jayegi - fast khulegi ✅</p></div></div>
+<div id="page-share" class="hidden"><div class="card"><h3>📤 Post Share Karo</h3><textarea id="postText" rows="3" placeholder="Kuch likho... @name mention"></textarea><select id="postCat"><option>General</option></select><input type="file" id="postPic" accept="image/*,video/*,audio/*"><input id="postPicLink" placeholder="Ya Photo / Video ka LINK yahan paste karo"><button type="button" onclick="openGifPicker()" style="background:#1a1a2e;color:#fff;border:1px solid #444;padding:10px 14px;border-radius:20px;margin-top:8px;width:100%;text-align:left">🎬 GIF - Search & Send GIF</button><div id="selectedGifBox"></div><button type="button" class="btnGold" onclick="addPost()">POST KARO +10 Points</button><p class="small" style="margin-top:8px">Photo / Video ab Cloudinary par jayegi - fast khulegi ✅</p></div><div id="gifPicker" style="display:none;position:fixed;inset:0;background:#000;z-index:99999;padding:12px;overflow-y:auto"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#fff;font-size:18px">Search GIF</b><button type="button" onclick="closeGifPicker()" style="background:#333;color:#fff;border:none;padding:8px 14px;border-radius:20px">✖ Close</button></div><input id="gifSearch" oninput="searchGifs(this.value)" placeholder="Apni marzi ka GIF likho..." style="width:100%;padding:12px;border-radius:12px;border:none;background:#222;color:#fff;margin:12px 0"><div id="gifGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"></div></div></div>
 <div id="page-trending" class="hidden"><div class="card"><h3>🔥 Trending</h3><p class="small">3 Likes wali posts yahan aati hain. Trending Creator ka Like = +5000</p></div><div id="trendFeed"></div></div>
 <div id="page-inbox" class="hidden"><div class="card"><h3>🔔 Notifications</h3><div id="notifList"></div></div><div class="card"><h3>✉️ DM Bhejo</h3><input id="dmTo" placeholder="Kisko DM karna hai? Naam likho"><input id="dmText" placeholder="Message likho"><button type="button" class="btnGold" onclick="sendDM()">DM Bhejo</button><div id="dmList" style="margin-top:10px"></div></div></div>
-<div id="page-1on1" class="hidden"><div class="card" style="padding:0;overflow:hidden;background:#0A0A0A;border:1px solid #FFD700;border-radius:16px"><div style="background:#1A1A1A;padding:12px;text-align:center;border-bottom:1px solid #333"><h3 style="margin:0;color:#fff">💬 1 ON 1 Private Chat 🔒</h3><p style="margin:4px 0 0;color:#aaa;font-size:12px">Pehle Invite bhejo, Accept hoga tab hi chat khulegi</p></div><div style="padding:12px"><input id="pvtTo" placeholder="Kisko Invite karna hai? Naam likho" style="width:100%;padding:12px;border-radius:12px;background:#000;color:#fff;border:1px solid #FFD700;margin-bottom:8px"><button type="button" class="btnGold" onclick="sendPvtInvite()" style="width:100%;padding:12px;border-radius:12px;font-weight:900">📩 Private Invite Bhejo</button><div id="pvtInviteBox" style="margin-top:10px"></div><div id="pvtHead44" style="text-align:center;margin:12px 0;font-weight:900;color:#FFD700;display:none"></div><div id="pvtBox" style="display:flex;flex-direction:column;gap:8px;max-height:380px;overflow-y:auto;padding:8px;background:#0A0A0A;border-radius:12px;min-height:100px"></div><div id="pvtReplyBar" style="display:none;background:#1A1A1A;border-left:3px solid #FFD700;padding:8px 10px;border-radius:8px;margin-top:10px;font-size:12px;color:#fff">Reply to: <b id="pvtReplyText" style="color:#FFD700"></b> <span onclick="pvtCancelReply()" style="float:right;cursor:pointer;color:#ff5555;font-weight:900">✖</span></div><div id="pvtSendRow" style="display:none;gap:8px;margin-top:8px;align-items:center"><input id="pvtText" placeholder="Yahan message likho..." style="flex:1 1 auto;min-width:0;width:0;padding:13px 14px;border-radius:20px;border:1px solid #444;background:#1A1A1A;color:#fff;font-size:14px"><button type="button" onclick="sendPvtMsg()" style="flex:0 0 72px;width:72px;background:#FFD700;color:#000;border:none;border-radius:20px;padding:13px 0;font-weight:900;white-space:nowrap;cursor:pointer">Bhejo ➤</button></div></div></div></div>
+<div id="page-1on1" class="hidden"><div class="card" style="padding:0;overflow:hidden;background:#0A0A0A;border:1px solid #FFD700;border-radius:16px"><div style="background:#1A1A1A;padding:12px;text-align:center;border-bottom:1px solid #333"><h3 style="margin:0;color:#fff">💬 1 ON 1 Private Chat 🔒</h3><p style="margin:4px 0 0;color:#aaa;font-size:12px">Pehle Invite bhejo, Accept hoga tab hi chat khulegi</p></div><div style="padding:12px"><input id="pvtTo" placeholder="Kisko Invite karna hai? Naam likho" style="width:100%;padding:12px;border-radius:12px;background:#000;color:#fff;border:1px solid #FFD700;margin-bottom:8px"><button type="button" class="btnGold" onclick="sendPvtInvite()" style="width:100%;padding:12px;border-radius:12px;font-weight:900">📩 Private Invite Bhejo</button><div id="pvtInviteBox" style="margin-top:10px"></div><div id="pvtHead44" style="text-align:center;margin:12px 0;font-weight:900;color:#FFD700;display:none"></div><div id="pvtBox" style="display:flex;flex-direction:column;gap:4px;max-height:420px;overflow-y:auto;padding:10px;background:#000;border-radius:12px;min-height:280px"></div><div id="pvtTyping" style="display:none;font-size:12px;color:#aaa;padding:6px 10px">Typing...</div><div id="pvtReplyBar" style="display:none;background:#1A1A1A;border-left:3px solid #FFD700;padding:8px 10px;border-radius:8px;margin-top:10px;font-size:12px;color:#fff">Reply to: <b id="pvtReplyText" style="color:#FFD700"></b> <span onclick="pvtCancelReply()" style="float:right;cursor:pointer;color:#ff5555;font-weight:900">✖</span></div><div id="pvtSendRow" style="display:none;gap:8px;margin-top:8px;align-items:center;position:sticky;bottom:0;background:#111;padding:10px;border-top:1px solid #333"><input id="pvtText" oninput="sendTyping()" onkeydown="if(event.key==='Enter'){sendPvtMsg()}" placeholder="Yahan message likho..." style="flex:1 1 auto;min-width:0;width:0;padding:13px 14px;border-radius:20px;border:1px solid #444;background:#1A1A1A;color:#fff;font-size:14px"><label style="flex:0 0 44px;width:44px;background:#333;color:#fff;border-radius:20px;padding:13px 0;font-weight:900;cursor:pointer;text-align:center;display:block">📷<input type="file" id="pvtFile" accept="image/*,video/*" style="display:none" onchange="_pvtFileObj=this.files[0];showMsg('Pic/Video select ho gayi ✅ Ab Bhejo dabao')"></label><button type="button" onclick="sendPvtMsg()" style="flex:0 0 72px;width:72px;background:#FFD700;color:#000;border:none;border-radius:20px;padding:13px 0;font-weight:900;white-space:nowrap;cursor:pointer">Bhejo ➤</button></div></div></div></div>
 <div id="page-profile" class="hidden"><div class="card" style="text-align:center"><div class="dpBig" id="pDpBox">👤</div><h2 id="pName"></h2><p id="pMeta" class="small"></p><p id="pBio"></p><p id="pPowerLine"></p><p id="pLastSeen" class="small"></p><p id="privateStatus" class="small"></p><div id="adminPanel"></div><button type="button" class="btnGold" onclick="showPage('more')">⚙️ Edit Profile / Settings</button><button type="button" class="btnBlack" onclick="showPage('leaderpanel')">🏆 Leader Panel</button><button type="button" class="btnBlack" onclick="logout()">Logout</button></div><div class="card"><h3>Meri Posts</h3><div id="myPosts"></div></div><div class="card"><h3>🚫 Blocked Users</h3><div id="myBlockedList"></div></div></div>
 <div id="page-viewprofile" class="hidden"><div class="card" style="text-align:center"><div class="dpBig" id="vDpBox">👤</div><h2 id="vName"></h2><p id="vMeta" class="small"></p><p id="vBio"></p><p id="vPowerLine"></p><p id="vLastSeen" class="small"></p><div style="display:flex;gap:6px"><button type="button" class="btnGold" onclick="startChatWithViewing()">💬 1 ON 1 Chat</button><button type="button" class="btnBlack" id="vBlockBtn" onclick="toggleBlockViewing()">🚫 Block Karo</button></div></div><div class="card"><h3>Iski Posts</h3><div id="vPosts"></div></div></div>
 <div id="page-mehfil" class="hidden"><div class="card"><h3>💬 Mehefilen</h3><input id="newMehfil" placeholder="Nayi Mehfil ka naam"><button type="button" class="btnGold" onclick="createMehfil()">Mehfil Banao</button><div id="mehfilList" style="margin-top:10px"></div></div><div class="card"><h3 id="mehfilTitle">Sab Ki Mehfil</h3><div id="mehfilChatBox" style="max-height:300px;overflow-y:auto"></div><input id="mehfilChatText" placeholder="Mehfil me likho..."><button type="button" class="btnGold" onclick="sendMehfilChat()">Bhejo 💬</button></div></div>
 <div id="page-fun" class="hidden"><div class="card"><h3>🎲 Fun Zone</h3><button type="button" class="btnGold" onclick="clapPractice()">👏 Clap Practice +5</button><p id="clapMsg"></p><button type="button" class="btnBlack" onclick="newJoke()">😂 Naya Joke</button><p id="jokeText"></p><button type="button" class="btnBlack" onclick="rollDice()">🎲 Dice Roll</button><p id="diceText"></p></div></div>
 <div id="page-leader" class="hidden"><div class="card"><h3>🏆 Leaderboard</h3><button type="button" class="btnGold" onclick="showLeader('score')">⭐ Points Wale</button><button type="button" class="btnBlack" onclick="showLeader('star')">★ Star Wale</button><div id="leaderList" style="margin-top:10px"></div></div></div>
 <div id="page-leaderpanel" class="hidden"><div class="card"><h3>🏆 Leader Panel</h3><p class="small">Sirf Leader / Moderator ke liye</p><div id="leaderPanelBox"></div></div></div>
-<div id="page-more" class="hidden"><div class="card"><h3>⚙️ Edit Profile</h3><label>Bio</label><textarea id="eBio" rows="2"></textarea><label>Age</label><input id="eAge" placeholder="Age"><label>City</label><input id="eCity" placeholder="City"><label>Star</label><input id="eStar" placeholder="Star"><label>DP Link</label><input id="dpLink" placeholder="DP ka link"><input type="file" id="dpFile" accept="image/*"><button type="button" class="btnGold" onclick="changeDP()">DP Lagao</button><button type="button" class="btnGold" onclick="saveProfile()">Save Profile ✅</button></div><div class="card"><h3>🔔 Settings</h3><p id="myToggleStatus" class="small"></p><button type="button" class="btnBlack" id="likeToggleBtn" onclick="toggleLike()">👏 Like: ON</button><button type="button" class="btnBlack" id="chapairToggleBtn" onclick="toggleChapair()">👋 Chapair: ON</button><button type="button" class="btnBlack" onclick="togglePrivate()">🔒 Private / Public</button></div></div>
+<div id="page-more" class="hidden"><div class="card"><h3>⚙️ Edit Profile</h3><label>Bio</label><textarea id="eBio" rows="2"></textarea><label>Age</label><input id="eAge" placeholder="Age"><label>City</label><input id="eCity" placeholder="City"><label>Star</label><input id="eStar" placeholder="Star"><label>Nick Name (Bara Naam)</label><input id="eNick" placeholder="Apna Nick Name likho"><label>Name Color</label><input type="color" id="eNameColor" value="#FFD700" style="height:40px"><label>Name Font</label><select id="eNameFont"><option value="Arial">Normal</option><option value="Georgia">Royal</option><option value="Impact">Bold Style</option><option value="Courier New">Typewriter</option><option value="Comic Sans MS">Funny</option><option value="Trebuchet MS">Stylish</option></select><label>DP Link</label><input id="dpLink" placeholder="DP ka link"><input type="file" id="dpFile" accept="image/*"><button type="button" class="btnGold" onclick="changeDP()">DP Lagao</button><button type="button" class="btnGold" onclick="saveProfile()">Save Profile ✅</button></div><div class="card"><h3>🔔 Settings</h3><p id="myToggleStatus" class="small"></p><button type="button" class="btnBlack" id="likeToggleBtn" onclick="toggleLike()">👏 Like: ON</button><button type="button" class="btnBlack" id="chapairToggleBtn" onclick="toggleChapair()">👋 Chapair: ON</button><button type="button" class="btnBlack" onclick="togglePrivate()">🔒 Private / Public</button></div></div>
 <div id="page-search" class="hidden"><div class="card"><h3>🔍 Search</h3><input id="searchQ" placeholder="Naam ya ID se search karo" oninput="doSearch()"><div id="searchRes"></div></div></div>
 <div id="page-emojis" class="hidden"><div class="card"><h3>😎 Emojis</h3><p style="font-size:28px;line-height:1.8">😎 🔥 👑 ⭐ 🐯 🐆 🐺 🦅 🦈 ❤️ 👏 👋 💬 🎲 😂</p></div></div>
 <div id="page-rules" class="hidden"><div class="card"><h3>📜 Rules</h3><p>1. Izzat se baat karo<br>2. Gali nahi<br>3. Fake ID nahi<br>4. Leader ka faisla final hai 👑</p></div></div>
@@ -70,7 +70,7 @@ function compressImage(file, cb){
   var img = new Image();
   var url = URL.createObjectURL(file);
   img.onload = function(){
-    var maxW = 1080;
+    var maxW = 500;
     var scale = Math.min(1, maxW / img.width);
     var w = img.width * scale;
     var h = img.height * scale;
@@ -79,7 +79,7 @@ function compressImage(file, cb){
     c.getContext('2d').drawImage(img, 0, 0, w, h);
     c.toBlob(function(blob){
       cb(new File([blob], file.name, {type:'image/jpeg'}));
-    }, 'image/jpeg', 0.70);
+    }, 'image/jpeg', 0.60);
   };
   img.src = url;
 }
@@ -97,8 +97,8 @@ function uploadToCloudinary(file, cb){
         showMsg('❌ Video 35 sec se zyada hai! Choti video lagao');
         cb(''); return;
       }
-      if(file.size > 12*1024*1024){
-        showMsg('❌ Video 12MB se zyada hai!');
+            if(file.size > 10*1024*1024){
+        showMsg('❌ Video 10MB se zyada hai! CapCut se 720p export karo');
         cb(''); return;
       }
       doUpload(file, cb);
@@ -128,24 +128,32 @@ function doUpload(file, cb){
   var url = 'https://api.cloudinary.com/v1_1/'+CLOUD_NAME+'/'+(isVideo||isAudio ? 'video' : 'image')+'/upload';
   fetch(url, {method:'POST', body:fd}).then(function(r){ return r.json(); }).then(function(d){
     if(d.secure_url){
-      var finalUrl = d.secure_url.replace('/upload/', '/upload/f_auto,q_auto:low/');
+var finalUrl = d.secure_url;
       cb(finalUrl);
     }
     else { showMsg('Upload fail - dobara try karo'); cb(''); }
   }).catch(function(){ showMsg('Upload fail - net check karo'); cb(''); });
   }
 
-var firebaseConfig={apiKey:"AIzaSyB4HgjBnvJUtDLgvGVMvQfuug2RMxEqRzs",authDomain:"yaarii-pk.firebaseapp.com",databaseURL:"https://yaarii-pk-default-rtdb.firebaseio.com",projectId:"yaarii-pk",storageBucket:"yaarii-pk.firebasestorage.app",messagingSenderId:"124612817211",appId:"1:124612817211:web:559f798ba2517c8087871e"};
+var firebaseConfig = {
+  apiKey: "AIzaSyBJ7y0Sh6IaNe0-k6MADWMT_6BS6a1Dtv8",
+  authDomain: "yaarii-pk-new.firebaseapp.com",
+  databaseURL: "https://yaarii-pk-new-default-rtdb.firebaseio.com",
+  projectId: "yaarii-pk-new",
+  storageBucket: "yaarii-pk-new.firebasestorage.app",
+  messagingSenderId: "958838607539",
+  appId: "1:958838607539:web:9a808364c9817978e3aac6"
+};
 firebase.initializeApp(firebaseConfig);
-var db=firebase.database();
-var G={users:{},posts:{},postsArr:[],chat:[],stories:[],mehfils:[],inbox:[],pvt:[],blockedIPs:{},blockedDevices:{}};
-var cur=localStorage.getItem('y_cur')||'';
-var curFilter='FORME';
-var curMehfil='Sab Ki Mehfil';
-var viewingUser='';
-var unreadCount=0;
-var inboxLoaded=false;
-var myIP='';
+var db = firebase.database();
+var G = {users:{},posts:{},postsArr:[],chat:[],stories:[],mehfils:[],inbox:[],pvt:[],blockedIPs:{},blockedDevices:{}};
+var cur = localStorage.getItem('y_cur') || '';
+var curFilter = 'FORME';
+var curMehfil = 'Sab Ki Mehfil';
+var viewingUser = '';
+var unreadCount = 0;
+var inboxLoaded = false;
+var myIP = '';
 var myDevice=localStorage.getItem('y_dev')||('dev_'+Math.random().toString(36).slice(2)+Date.now());
 localStorage.setItem('y_dev',myDevice);
 var cats=['General','Shayari','Funny','Gaming','Cricket','Music','Love','News'];
@@ -162,26 +170,28 @@ function getBlockedList(){var me=G.users[cur];return(me&&me.blocked)?me.blocked:
 function isBlocked(name){return getBlockedList().indexOf(name)>=0}
 function getSeenInbox(){try{return parseInt(localStorage.getItem('y_seen_'+cur)||'0')}catch(e){return 0}}
 function isLeaderName(n){return n==='Leader'||n==='05121472'}
-function isAdminUser(u){if(!u)return false;return u.role==='ADMIN'||isLeaderName(u.u)}
+function isMrsLeader(n){return !!n&&String(n).toLowerCase().replace(/_/g,' ').trim()==='mrs leader';}
+function isAdminUser(u){if(!u)return false;return u.role==='ADMIN'||isLeaderName(u.u)||isMrsLeader(u.u)}
 function isModUser(u){if(!u)return false;return u.role==='MODERATOR'}
 function isLeaderNow(){var me=G.users[cur];return !!me&&(me.role==='ADMIN'||isLeaderName(cur))}
-function isModNow(){var me=G.users[cur];return !!me&&(me.role==='MODERATOR'||me.role==='ADMIN'||isLeaderName(cur))}
+function isModNow(){var me=G.users[cur];return !!me&&(me.role==='MODERATOR'||me.role==='ADMIN'||isLeaderName(cur)||isMrsLeader(cur))}
 function isFireUser(n){var u=G.users[n];if(!u)return false;return(u.points||0)>=5000||(u.power||0)>=5000}
 function getFireHtml(n){return isFireUser(n)?' 🔥':''}
 function isBannedUser(u){if(!u)return false;return(u.bannedUntil||0)>Date.now()}
 function banTxt(u){if(!u||!isBannedUser(u))return'';if(u.bannedUntil>4102444800000)return' <small style="color:#ff2d55">⛔ PERMANENT BAN</small>';return' <small style="color:#ff2d55">⛔ BAN '+timeAgo(u.bannedUntil)+' tak</small>'}
 function isTrendingPost(p){return(p.likes||0)>=3||!!p.trending}
-function hasDeletePower(me){return !!me&&(me.role==='ADMIN'||me.role==='MODERATOR')}
+function hasDeletePower(me){return !!me&&(me.role==='ADMIN'||me.role==='MODERATOR'||isMrsLeader(me.u))}
 function isReservedName(u){var l=u.toLowerCase();return l.indexOf('leader')>=0||l.indexOf('admin')>=0||l.indexOf('👑')>=0||l==='05121472'}
 function timeAgo(t){if(!t)return'';var d=Date.now()-t;if(d<0)return'Ban khatam';if(d<60000)return'Abhi';if(d<3600000)return Math.floor(d/60000)+' min pehle';if(d<86400000)return Math.floor(d/3600000)+' ghante pehle';return Math.floor(d/86400000)+' din pehle'}
-function lastSeenTxt(u){if(!u)return'';if((Date.now()-(u.lastSeen||0))<5*60*1000)return'🟢 Online hai';return'⚪ '+timeAgo(u.lastSeen)}
-function displayName(n){if(!n)return '';if(isLeaderName(n)){return '<span style="color:#FFD700;text-shadow:0 0 10px #FFD700,0 0 18px #FFE600,0 0 28px #FFD700">🦁👑 '+n+'</span>';}var users=getUsers();var u=users[n];var posts=getPosts();var likesBy={};posts.forEach(function(p){likesBy[p.u]=(likesBy[p.u]||0)+(p.likes||0)});var starTop=Object.values(users).filter(function(x){return !isLeaderName(x.u)}).sort(function(a,b){return(likesBy[b.u]||0)-(likesBy[a.u]||0)}).slice(0,5).map(function(x){return x.u});var scoreTop=Object.values(users).filter(function(x){return !isLeaderName(x.u)}).sort(function(a,b){return(b.points||0)-(a.points||0)}).slice(0,5).map(function(x){return x.u});var animals=['🐯','🐆','🐺','🦅','🦈'];var starColors=['#FFD700','#FFE93D','#7CFC00','#7ED6FF','#FFB6E6'];var badge='';var si=starTop.indexOf(n);var ci=scoreTop.indexOf(n);if(si>=0){badge+=' <span style="color:'+starColors[si]+';font-size:14px;font-weight:bold;text-shadow:0 0 8px '+starColors[si]+'">★</span>';}if(ci>=0){badge+=' <span style="font-size:13px">'+animals[ci]+'</span>';}if(isFireUser(n))badge+=' <span>🔥</span>';if(u&&u.role==='MODERATOR'){return '<span style="color:#fff;text-shadow:0 0 10px #FF0000,0 0 18px #FF2D55,0 0 28px #FF0000"><span style="color:#FF2D55;text-shadow:0 0 12px #FF0000,0 0 20px #FF2D55,0 0 30px #FF0000">★</span> '+n+' <span style="color:#FF2D55;text-shadow:0 0 12px #FF0000,0 0 20px #FF2D55,0 0 30px #FF0000">★</span></span>'+badge;}return n+badge;}
+function lastSeenTxt(u){if(!u)return'';if((isLeaderName(u.u)||isMrsLeader(u.u)||u.u==='Queen_0f_Sindh')&&u.showOnline===false)return'⚪ Offline hai';if((Date.now()-(u.lastSeen||0))<5*60*1000)return'🟢 Online hai';return'⚪ '+timeAgo(u.lastSeen)}
+function displayName(n){if(!n)return '';if(isLeaderName(n)||isMrsLeader(n)){return '<span style="color:#FFD700;text-shadow:0 0 10px #FFD700,0 0 18px #FFE600,0 0 28px #FFD700">🦁👑 '+n+'</span>';}var users=getUsers();var u=users[n];if(u&&(u.nick||u.nameColor||u.nameFont)){var sn=u.nick||n;var col=u.nameColor||'#fff';var fn=u.nameFont||'Arial';if(sn!==n){return '<span style="display:inline-block;line-height:1.1;text-align:center"><span style="color:'+col+';font-family:'+fn+';font-weight:bold;font-size:15px">'+sn+'</span><br><span style="color:#fff;font-size:10px;opacity:0.8">('+n+')</span></span>';}return '<span style="color:'+col+';font-family:'+fn+';font-weight:bold">'+sn+'</span>';}var posts=getPosts();var likesBy={};posts.forEach(function(p){likesBy[p.u]=(likesBy[p.u]||0)+(p.likes||0)});var starTop=Object.values(users).filter(function(x){return !isLeaderName(x.u)&&!isMrsLeader(x.u)}).sort(function(a,b){return(likesBy[b.u]||0)-(likesBy[a.u]||0)}).slice(0,5).map(function(x){return x.u});var scoreTop=Object.values(users).filter(function(x){return !isLeaderName(x.u)&&!isMrsLeader(x.u)}).sort(function(a,b){return(b.points||0)-(a.points||0)}).slice(0,5).map(function(x){return x.u});var animals=['🐯','🐆','🐺','🦅','🦈'];var starColors=['#FFD700','#FFE93D','#7CFC00','#7ED6FF','#FFB6E6'];var badge='';var si=starTop.indexOf(n);var ci=scoreTop.indexOf(n);if(si>=0){badge+=' <span style="color:'+starColors[si]+';font-size:14px;font-weight:bold;text-shadow:0 0 8px '+starColors[si]+'">★</span>';}if(ci>=0){badge+=' <span style="font-size:13px">'+animals[ci]+'</span>';}if(isFireUser(n))badge+=' <span>🔥</span>';if(u&&u.role==='MODERATOR'&&!isMrsLeader(n)){return '<span style="color:#fff;text-shadow:0 0 10px #FF0000,0 0 18px #FF2D55,0 0 28px #FF0000"><span style="color:#FF2D55;text-shadow:0 0 12px #FF0000,0 0 20px #FF2D55,0 0 30px #FF0000">★</span> '+n+' <span style="color:#FF2D55;text-shadow:0 0 12px #FF0000,0 0 20px #FF2D55,0 0 30px #FF0000">★</span></span>'+badge;}return n+badge;}
 function getTopBadge(n){var u=G.users[n];if(!u)return'';if(isAdminUser(u))return' 👑';if(isModUser(u))return' ⭐';return''}
 function mentionify(t){if(!t)return'';return String(t).replace(/@(\w+)/g,'<span class="mention" onclick="viewUser(\'$1\')">@$1</span>')}
 function sendRing(to){if(!to||to===cur)return;pushInbox(to,{from:cur,text:'🔔 '+cur+' ne tumhe RING kiya - Online aao! 👀',type:'ring'});showMsg(to+' ko RING kar diya 🔔')}
 function toggleLike(){var me=G.users[cur];if(!me)return;var nv=!(me.likeOn!==false);db.ref('users/'+cur+'/likeOn').set(nv);showMsg('Like '+(nv?'ON':'OFF')+' kar diya');setTimeout(loadProfile,300)}
 function toggleChapair(){var me=G.users[cur];if(!me)return;var nv=!(me.chapairOn!==false);db.ref('users/'+cur+'/chapairOn').set(nv);showMsg('Chapair '+(nv?'ON':'OFF')+' kar diya');setTimeout(loadProfile,300)}
 function togglePrivate(){var me=G.users[cur];if(!me)return;var nv=!me.isPrivate;db.ref('users/'+cur+'/isPrivate').set(nv);showMsg(nv?'Profile PRIVATE kar di 🔒':'Profile PUBLIC kar di 🔓');setTimeout(loadProfile,300)}
+function toggleShowOnline(){if(!(isLeaderName(cur)||isMrsLeader(cur)||cur==='Queen_0f_Sindh'))return;var me=G.users[cur]||{};var nv=me.showOnline===false;db.ref('users/'+cur+'/showOnline').set(nv);showMsg(nv?'🟢 Active Status ON - sab ko online show hoge':'⚪ Active Status OFF - sab ko offline show hoge');setTimeout(renderOnline,400)}
 function fetchMyIP(){try{fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(d){myIP=d.ip||''}).catch(function(){})}catch(e){}}
 function blockIPOf(name){var u=G.users[name];if(!u||!u.ip){showMsg('Is user ka IP nahi mila');return}var k=u.ip.replace(/\./g,'_');db.ref('blockedIPs/'+k).set({ip:u.ip,user:name,time:Date.now()});showMsg(name+' ka IP BLOCK kar diya ⛔')}
 function unblockIP(ip){var k=ip.replace(/\./g,'_');db.ref('blockedIPs/'+k).remove();showMsg('IP Unblock ho gaya ✅')}
@@ -190,7 +200,7 @@ function makeModerator(name){if(!isLeaderNow()){showMsg('Sirf Leader Moderator b
 function removeModerator(name){if(!isLeaderNow())return;db.ref('users/'+name+'/role').set('USER');showMsg(name+' se Moderator hata diya');setTimeout(function(){loadProfile();showLeaderPanel()},300)}
 function banById(){var id=document.getElementById('banIdInput').value.trim();var days=parseInt(document.getElementById('banDaysSelect').value);if(!id){showMsg('ID likho');return}var found=null;Object.values(G.users).forEach(function(u){if(String(u.id)===String(id))found=u.u});if(!found){showMsg('Ye ID nahi mili');return}banUser(found,days)}
 function unbanById(){var id=document.getElementById('banIdInput').value.trim();if(!id){showMsg('ID likho');return}var found=null;Object.values(G.users).forEach(function(u){if(String(u.id)===String(id))found=u.u});if(!found){showMsg('Ye ID nahi mili');return}banUser(found,0)}
-function showLeaderPanel(){if(!isModNow()){showMsg('Sirf Leader / Moderator');showPage('profile');return}showPage('leaderpanel');var box=document.getElementById('leaderPanelBox');if(!box)return;var html='<p class="small">Total Users: '+Object.keys(G.users).length+' | Total Posts: '+getPosts().length+'</p>';if(isLeaderNow()){html+='<div class="card"><h4>👑 Leader Controls</h4><input id="banIdInput" placeholder="User ID likho"><select id="banDaysSelect"><option value="1">1 Din</option><option value="7" selected>7 Din</option><option value="30">30 Din</option><option value="-1">PERMANENT</option></select><div style="display:flex;gap:6px"><button type="button" class="btnGold" onclick="banById()">⛔ BAN</button><button type="button" class="btnBlack" onclick="unbanById()">✅ UNBAN</button></div></div>'}html+='<div class="card"><h4>Pending Approvals</h4>'+Object.values(G.users).filter(function(u){return u.status==='pending'}).map(function(u){return '<div style="display:flex;justify-content:space-between;padding:8px;background:#111;border-radius:8px;margin:4px 0"><b>'+u.u+'</b><span><button type="button" onclick="approveUser(\''+u.u+'\')" style="background:#00cc66;color:#fff;border:none;padding:6px 10px;border-radius:8px">Approve</button> <button type="button" onclick="rejectUser(\''+u.u+'\')" style="background:#ff2d55;color:#fff;border:none;padding:6px 10px;border-radius:8px">Reject</button></span></div>'}).join('')+'</div>';box.innerHTML=html||'Koi pending nahi'}
+function showLeaderPanel(){if(!isModNow()){showMsg('Sirf Leader / Moderator');showPage('profile');return}showPage('leaderpanel');var box=document.getElementById('leaderPanelBox');if(!box)return;var html='<p class="small">Total Users: '+Object.keys(G.users).length+' | Total Posts: '+getPosts().length+'</p>';if(isModNow()){html+='<div class="card"><h4>👑 Leader Controls</h4><input id="banIdInput" placeholder="User ID likho"><select id="banDaysSelect"><option value="1">1 Din</option><option value="7" selected>7 Din</option><option value="30">30 Din</option><option value="-1">PERMANENT</option></select><div style="display:flex;gap:6px"><button type="button" class="btnGold" onclick="banById()">⛔ BAN</button><button type="button" class="btnBlack" onclick="unbanById()">✅ UNBAN</button></div></div>'}html+='<div class="card"><h4>Pending Approvals</h4>'+Object.values(G.users).filter(function(u){return u.status==='pending'}).map(function(u){return '<div style="display:flex;justify-content:space-between;padding:8px;background:#111;border-radius:8px;margin:4px 0"><b>'+u.u+'</b><span><button type="button" onclick="approveUser(\''+u.u+'\')" style="background:#00cc66;color:#fff;border:none;padding:6px 10px;border-radius:8px">Approve</button> <button type="button" onclick="rejectUser(\''+u.u+'\')" style="background:#ff2d55;color:#fff;border:none;padding:6px 10px;border-radius:8px">Reject</button></span></div>'}).join('')+'</div>';box.innerHTML=html||'Koi pending nahi'}
 function approveUser(n){db.ref('users/'+n+'/status').set('approved');showMsg(n+' Approve ho gaya ✅');setTimeout(showLeaderPanel,300)}
 function rejectUser(n){if(!confirm(n+' ko reject karna hai?'))return;db.ref('users/'+n).remove();showMsg(n+' Reject kar diya');setTimeout(showLeaderPanel,300)}
 function updateNotifyBadge(){var b=document.getElementById('notifyBadge');if(!b)return;var total=(G.inbox||[]).length;unreadCount=Math.max(0,total-getSeenInbox());if(unreadCount>0){b.innerText=unreadCount>99?'99+':unreadCount;b.style.display='inline-block';}else{b.style.display='none';}}
@@ -210,14 +220,18 @@ if(cur){db.ref('inbox/'+cur).on('value',function(s){var o=s.val()||{};G.inbox=Ob
 function pushInbox(to,msg){if(!to)return;if(isBlocked(to))return;var tu=G.users[to];if(tu&&isBannedUser(tu))return;if(!msg.time)msg.time=Date.now();if(!msg.type)msg.type='notify';db.ref('inbox/'+to).push(msg)}
 function isIPBlocked(ip){if(!ip)return false;return !!G.blockedIPs[ip.replace(/\./g,'_')]}
 function isDeviceBlocked(dev){if(!dev)return false;var k=btoa(dev).substring(0,30);return !!G.blockedDevices[k]}
-function signup(){var u=document.getElementById('sUser').value.trim().replace(/\s+/g,'_');var p=document.getElementById('sPass').value;if(!u||!p){showMsg('Naam + Password likho');return}if(u.length<3){showMsg('Naam bara rakho');return}if(isReservedName(u)){showMsg('⛔ Ye naam reserved hai - Admin / Leader / 👑 wali ID nahi bana sakte');return}if(!document.getElementById('agree').checked){showMsg('Pehle Rules se agree karo');return}if(isIPBlocked(myIP)){showMsg('⛔ Is Mobile ka IP BLOCKED hai - Admin se rabta karo');return}if(isDeviceBlocked(myDevice)){showMsg('⛔ Is Device ko BLOCK kiya gaya hai');return}showMsg('Signup ho raha hai...');db.ref('users/'+u).once('value',function(s){if(s.val()){showMsg('Ye naam pehle se hai - Login karo');showAuth('login');return}db.ref('users').once('value',function(all){var isFirst=!all.val()||Object.keys(all.val()).length===0;var newStatus=isFirst?'approved':'pending';db.ref('users/'+u).set({u:u,p:p,age:'?',city:'Lahore',star:'Leo ♌',bio:'Yaarii-PK Ka Yaar 😎',dp:'😎',points:50,power:0,lastSeen:Date.now(),id:Math.floor(1000+Math.random()*9000),role:isFirst?'ADMIN':'USER',status:newStatus,following:[],blocked:[],bannedUntil:0,likeOn:true,chapairOn:true,ip:myIP||'',device:myDevice||''},function(err){if(err){showMsg('Firebase Error: '+err.message);return}if(newStatus==='pending'){showMsg('⏳ ID ban gayi! Ab Admin / Moderator ke Approve ka intezar karo');showAuth('login');return}localStorage.setItem('y_cur',u);cur=u;syncFirebase();fetchMyIP();showMsg('SIGNUP HO GAYA '+u+'! +50 Points');setTimeout(showHomeNow,200)})})})}
+function signup(){
+var isOwnerMobile = localStorage.getItem('yaarii_owner_mobile') === 'YES';
+var u=document.getElementById('sUser').value.trim().replace(/\s+/g,'_');var p=document.getElementById('sPass').value;if(!u||!p){showMsg('Naam + Password likho');return}if(u.length<3){showMsg('Naam bara rakho');return}if(isReservedName(u) && !isOwnerMobile){showMsg('⛔ Ye naam reserved hai - Admin / Leader / 👑 wali ID nahi bana sakte');return}if(!document.getElementById('agree').checked){showMsg('Pehle Rules se agree karo');return}if(isIPBlocked(myIP)){showMsg('⛔ Is Mobile ka IP BLOCKED hai - Admin se rabta karo');return}if(isDeviceBlocked(myDevice)){showMsg('⛔ Is Device ko BLOCK kiya gaya hai');return}showMsg('Signup ho raha hai...');db.ref('users/'+u).once('value',function(s){if(s.val()){showMsg('Ye naam pehle se hai - Login karo');showAuth('login');return}db.ref('users').once('value',function(all){var isFirst=!all.val()||Object.keys(all.val()).length===0;var newStatus=isFirst?'approved':'pending';db.ref('users/'+u).set({u:u,p:p,age:'?',city:'Lahore',star:'Leo ♌',bio:'Yaarii-PK Ka Yaar 😎',dp:'😎',points:50,power:0,lastSeen:Date.now(),id:Math.floor(1000+Math.random()*9000),role:isFirst?'ADMIN':'USER',status:newStatus,following:[],blocked:[],bannedUntil:0,likeOn:true,chapairOn:true,ip:myIP||'',device:myDevice||''},function(err){if(err){showMsg('Firebase Error: '+err.message);return}if(newStatus==='pending'){showMsg('⏳ ID ban gayi! Ab Admin / Moderator ke Approve ka intezar karo');showAuth('login');return}localStorage.setItem('y_cur',u);cur=u;syncFirebase();fetchMyIP();showMsg('SIGNUP HO GAYA '+u+'! +50 Points');setTimeout(showHomeNow,200)})})})}
 function login(){var u=document.getElementById('lUser').value.trim().replace(/\s+/g,'_');var p=document.getElementById('lPass').value;if(!u||!p){showMsg('Naam + Password likho');return}if(isReservedName(u)&&u!=='Leader'&&u!=='05121472'){showMsg('⛔ Ye naam reserved hai');return}if(isIPBlocked(myIP)){showMsg('⛔ Is Mobile ka IP BLOCKED hai');return}if(isDeviceBlocked(myDevice)){showMsg('⛔ Is Device ko BLOCK kiya gaya hai');return}showMsg('Login ho raha hai...');db.ref('users/'+u).once('value',function(s){var d=s.val();if(!d){showMsg('Account nahi mila - Signup karo');showAuth('signup');return}if(isBannedUser(d)){if(d.bannedUntil>4102444800000){showMsg('⛔ Ye ID PERMANENT BAN hai. Leader se rabta karo');}else{showMsg('⛔ Ye ID BAN hai - '+timeAgo(d.bannedUntil)+' tak. Leader se rabta karo');}return}if(String(d.p)!==String(p)){showMsg('Galat Password');return}if(d.status==='pending'){showMsg('⏳ Tumhari ID abhi Pending hai - Admin / Moderator ke Approve ka intezar karo');return}db.ref('users/'+u).update({lastSeen:Date.now(),online:true,ip:myIP||d.ip||'',device:myDevice||d.device||''});localStorage.setItem('y_cur',u);cur=u;db.ref('users/'+u+'/online').onDisconnect().set(false);db.ref('users/'+u+'/lastSeen').onDisconnect().set(Date.now());db.ref('users/'+u+'/forceLogout').on('value',function(s){if(s.val()){alert('⛔ Tumhe BAN kar diya gaya');logout();}});showMsg('LOGIN HO GAYA '+u);showHomeNow();syncFirebase();fetchMyIP();})}
 function logout(){if(cur)db.ref('users/'+cur+'/lastSeen').set(Date.now());localStorage.removeItem('y_cur');localStorage.removeItem('y_page');location.reload()}
 function markOnline(){if(!cur)return;db.ref('users/'+cur+'/lastSeen').set(Date.now())}
+setInterval(markOnline,30000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)markOnline()});
 function playPop(){try{var a=new(window.AudioContext||window.webkitAudioContext)();var o=a.createOscillator();var g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.setValueAtTime(500,a.currentTime);o.frequency.exponentialRampToValueAtTime(1400,a.currentTime+0.07);g.gain.setValueAtTime(0.4,a.currentTime);g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+0.15);o.start();o.stop(a.currentTime+0.16)}catch(e){}}
 function playSlap(){try{var a=new(window.AudioContext||window.webkitAudioContext)();var len=a.sampleRate*0.18;var buf=a.createBuffer(1,len,a.sampleRate);var d=buf.getChannelData(0);for(var i=0;i<len;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2)}var s=a.createBufferSource();s.buffer=buf;var g=a.createGain();g.gain.setValueAtTime(0.9,a.currentTime);g.gain.exponentialRampToValueAtTime(0.01,a.currentTime+0.18);s.connect(g);g.connect(a.destination);s.start();if(navigator.vibrate)navigator.vibrate(80)}catch(e){}}
 function playDing(){try{var a=new(window.AudioContext||window.webkitAudioContext)();var o=a.createOscillator();var g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.setValueAtTime(1200,a.currentTime);g.gain.setValueAtTime(0.4,a.currentTime);g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+0.6);o.start();o.stop(a.currentTime+0.6)}catch(e){}}
-function renderOnline(){var users=getUsers();var now=Date.now();var q=(document.getElementById('searchOnline')?document.getElementById('searchOnline').value.toLowerCase():'');var posts=getPosts();var likesBy={};posts.forEach(function(p){likesBy[p.u]=(likesBy[p.u]||0)+(p.likes||0)});var allUsers=Object.values(users).filter(function(u){return u&&u.u&&u.u.toLowerCase().indexOf(q)>=0&&!isBannedUser(u)}).sort(function(a,b){var ao=(now-(a.lastSeen||0))<5*60*1000?1:0;var bo=(now-(b.lastSeen||0))<5*60*1000?1:0;if(bo!==ao)return bo-ao;return(b.points||0)-(a.points||0)});var on=allUsers.filter(function(u){return(now-(u.lastSeen||0))<5*60*1000});var bar=document.getElementById('onlineBar');if(!bar)return;bar.innerHTML='';if(!allUsers.length){bar.innerHTML='';return}var cEl=document.getElementById('onlineCount');if(cEl)cEl.innerText=on.length+' / '+allUsers.length;bar.innerHTML=allUsers.map(function(u){var dp=(u.dp&&u.dp.length>10)?'<img src="'+u.dp+'">':(u.dp||'👤');var isOnline=(now-(u.lastSeen||0))<5*60*1000;var ringBtn=u.u===cur?'':'<button onclick="event.stopPropagation();sendRing(\''+u.u+'\')" style="background:#FFD700;color:#000;border:none;padding:3px 8px;border-radius:10px;font-size:10px;font-weight:bold;cursor:pointer;margin-top:3px">🔔 RING</button>';var isMod=(u.role==='MODERATOR');var isLead=isLeaderName(u.u);var adminCls=isAdminUser(u)?' leaderCircle':'';var nameHtml=displayName(u.u);var tagHtml='';if(isLead){tagHtml='<span style="display:inline-block;font-size:9px;line-height:1.2;font-weight:bold;color:#000;background:#FFD700;border-radius:20px;padding:2px 8px;box-shadow:0 0 12px #FFD700,0 0 22px #FFE600;text-shadow:0 0 6px #fff;white-space:nowrap">LEADER</span>';}else if(isMod){tagHtml='<span style="display:inline-block;font-size:9px;line-height:1.2;font-weight:bold;color:#fff;background:#FF0000;border-radius:20px;padding:2px 8px;box-shadow:0 0 12px #FF0000,0 0 22px #FF2D55;text-shadow:0 0 6px #fff,0 0 12px #FF0000;white-space:nowrap">MODERATOR</span>';}var scoreLine=isLead?'<small style="color:#FFD700">👑 Owner</small>':'<small>⭐ '+(u.points||0)+' • 👏 '+(likesBy[u.u]||0)+'</small>';var cardStyle='cursor:pointer';if(isLead){cardStyle+=';border:1.5px solid #FFD700;box-shadow:0 0 12px #FFD700;border-radius:14px';}if(isMod){cardStyle+=';border:1.5px solid #FF0000;box-shadow:0 0 12px #FF0000;border-radius:14px';}return '<div class="uCircle" style="'+cardStyle+'" onclick="viewUser(\''+u.u+'\')"><div class="'+adminCls+'">'+dp+(isOnline?'<span class="dot"></span>':'')+'</div><p>'+nameHtml+'<br>'+tagHtml+'</p>'+scoreLine+'<br><small>'+(isOnline?'🟢 Online hai':lastSeenTxt(u))+'</small><br>'+ringBtn+'</div>'}).join('')}
+function renderOnline(){var users=getUsers();var now=Date.now();var q=(document.getElementById('searchOnline')?document.getElementById('searchOnline').value.toLowerCase():'');var animals=['🐯','🐆','🐺','🦅','🦈'];var rankTxt=['1st','2nd','3rd','4th','5th'];var rankCol=['#FFD700','#E8E8E8','#FF9F43','#00D5FF','#FF9DE2'];var top5=Object.values(users).filter(function(x){return x&&x.u&&!isLeaderName(x.u)&&!isMrsLeader(x.u)&&!isBannedUser(x)}).sort(function(a,b){return(Number(b.points)||0)-(Number(a.points)||0)}).slice(0,5).map(function(x){return x.u});function effOnline(u){if((isLeaderName(u.u)||isMrsLeader(u.u)||u.u==='Queen_0f_Sindh')&&u.showOnline===false)return false;return(now-(u.lastSeen||0))<5*60*1000}var allUsers=Object.values(users).filter(function(u){return u&&u.u&&u.u.toLowerCase().indexOf(q)>=0&&!isBannedUser(u)}).sort(function(a,b){var aL=isLeaderName(a.u)?2:isMrsLeader(a.u)?1:0;var bL=isLeaderName(b.u)?2:isMrsLeader(b.u)?1:0;if(bL!==aL)return bL-aL;var ao=effOnline(a)?1:0;var bo=effOnline(b)?1:0;if(bo!==ao)return bo-ao;return(Number(b.points)||0)-(Number(a.points)||0)});var on=allUsers.filter(function(u){return effOnline(u)});var bar=document.getElementById('onlineBar');if(!bar)return;var cEl=document.getElementById('onlineCount');if(cEl)cEl.innerText=on.length+' / '+allUsers.length;bar.innerHTML=allUsers.map(function(u){var dp=(u.dp&&u.dp.length>10)?'<img src="'+u.dp+'" style="width:100%;height:100%;object-fit:cover">':(u.dp||'👤');var isOnline=effOnline(u);var isMod=(u.role==='MODERATOR'&&!isMrsLeader(u.u));var isLead=isLeaderName(u.u)||isMrsLeader(u.u);var rank=top5.indexOf(u.u);var animal=rank>=0?animals[rank]:'';var rankBadge=rank>=0?'<span style="position:absolute;top:2px;right:2px;background:'+rankCol[rank]+';color:#000;padding:2px 6px;border:1px solid #000;border-radius:10px;font-size:10px;font-weight:bold;line-height:1.2;z-index:3;box-shadow:0 0 8px '+rankCol[rank]+'">'+rankTxt[rank]+'</span>':'';var animalBadge=animal?'<span style="position:absolute;top:1px;left:3px;font-size:16px;z-index:3">'+animal+'</span>':'';var frameCol=isLead?'#FFD700':isMod?'#FF2D55':(u.nameColor||'#444');var nick=isLeaderName(u.u)?'Leader <span style="font-size:10px">🦁👑</span>':isMrsLeader(u.u)?'Mrs_Leader <span style="font-size:10px">🦁👑</span>':(u.nick||u.u);var nickSize=isMrsLeader(u.u)?'8px':isLeaderName(u.u)?'10px':'9px';var boxW=isLead?'88px':'74px';var realName=isLead?'':('<span style="display:block;color:#7CFC00;font-size:8px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">('+u.u+')</span>');var pointsLine=isLead?'<span style="display:inline-block;margin-top:6px;background:linear-gradient(180deg,#FFE600,#FFD700);color:#000;font-size:9px;font-weight:bold;line-height:1.3;letter-spacing:1px;padding:2px 8px;border-radius:20px;box-shadow:0 0 10px #FFD700,0 0 18px #FFE600">👑 OWNER</span>':('<span style="display:block;color:#FFD700;font-size:9px;font-weight:bold;line-height:1.2">🔥'+(Number(u.points)||0)+'</span>');return '<div class="uCircle" style="cursor:pointer;position:relative;min-width:'+boxW+';max-width:'+boxW+';height:90px;padding:4px 2px;background:#0a0a0a;border:2px solid '+frameCol+';border-radius:12px;box-shadow:0 0 6px '+frameCol+',inset 0 0 0 1px #000;overflow:hidden;box-sizing:border-box" onclick="viewUser(\''+u.u+'\')">'+animalBadge+rankBadge+'<div style="width:32px;height:32px;font-size:15px;border:2px solid '+frameCol+';margin:1px auto 2px">'+dp+(isOnline?'<span class="dot"></span>':'')+'</div><span style="display:block;color:'+(isLead?'#FFD700':(u.nameColor||'#fff'))+';font-family:'+(u.nameFont||'Arial')+';font-weight:bold;font-size:'+nickSize+';line-height:1.2;white-space:nowrap;overflow:hidden;text-shadow:'+(isLead?'0 0 8px #FFD700':'none')+'">'+nick+'</span>'+realName+pointsLine+'</div>'}).join('');setTimeout(function(){try{if(typeof applyFrames==='function')applyFrames()}catch(e){}},50)}
 function setFilter(f,el){curFilter=f;document.querySelectorAll('.filter button').forEach(function(b){b.classList.remove('on')});if(el)el.classList.add('on');loadFeed()}
 function openStoryBox(){document.getElementById('storyBox').classList.toggle('hidden')}
 function fileToBase64(f,cb){var rd=new FileReader();rd.onload=function(){cb(rd.result)};rd.readAsDataURL(f)}
@@ -251,13 +265,15 @@ function addPost(){
   var f=document.getElementById('postPic').files[0];
   var link=document.getElementById('postPicLink').value.trim();
   var cat=document.getElementById('postCat').value||'General';
-  if(!t&&!f&&!link){showMsg('Kuch likho ya photo lagao');return}
+  var gifUrl = (typeof selectedGifUrl!=='undefined' ? selectedGifUrl : '');
+  if(!t&&!f&&!link&&!gifUrl){showMsg('Kuch likho ya photo / GIF lagao');return}
   if(f&&f.size>50000000){showMsg('Video bari hai - 50MB se chhoti lagao ya Link use karo');return}
   showMsg('Post send ho rahi hai...');
   var doPost=function(pic){
     var typ='TEXT';
-    if(pic){if(pic.indexOf('data:video')===0||pic.indexOf('.mp4')>0||pic.indexOf('video/upload')>0)typ='VIDEO';else if(pic.indexOf('data:audio')===0||pic.indexOf('.mp3')>0)typ='AUDIO';else typ='PICS';}
-    db.ref('posts').push({u:cur,text:t,pic:pic||link||'',cat:cat,likes:0,chapair:0,comments:[],likedBy:[],chapairBy:[],likeLog:[],time:Date.now(),t:'Just now',type:typ});
+    if(gifUrl) typ='GIF';
+    else if(pic){if(pic.indexOf('data:video')===0||pic.indexOf('.mp4')>0||pic.indexOf('video/upload')>0)typ='VIDEO';else if(pic.indexOf('data:audio')===0||pic.indexOf('.mp3')>0)typ='AUDIO';else typ='PICS';}
+    db.ref('posts').push({u:cur,text:t,pic:pic||link||'',gif:gifUrl||'',cat:cat,likes:0,chapair:0,comments:[],likedBy:[],chapairBy:[],likeLog:[],time:Date.now(),t:'Just now',type:typ});
    if(cur) db.ref('users/'+cur+'/lastSeen').set(Date.now());
     addPoints(10);
     var m=t.match(/@(\w+)/);
@@ -265,22 +281,55 @@ function addPost(){
     document.getElementById('postText').value='';
     document.getElementById('postPic').value='';
     document.getElementById('postPicLink').value='';
+    if(typeof selectedGifUrl!=='undefined'){selectedGifUrl='';}
+    document.getElementById('selectedGifBox').innerHTML='';
     showMsg('Post ho gaya! +10 Points ✅');
     showPage('home')
   };
   if(f) uploadToCloudinary(f,function(url){ doPost(url) });
   else doPost(link);
+  }
+  var selectedGifUrl='';
+function openGifPicker(){document.getElementById('gifPicker').style.display='block';searchGifs('funny');}
+function closeGifPicker(){document.getElementById('gifPicker').style.display='none';}
+var GIPHY_KEY='aaPyQvLzc36E8cJGgZzALN2kTlcNlhl2';
+function searchGifs(q){
+  if(!q)q='funny';
+  var grid=document.getElementById('gifGrid');
+  grid.innerHTML='<p style="color:#fff">Loading GIFs...</p>';
+  fetch('https://api.giphy.com/v1/gifs/search?api_key='+GIPHY_KEY+'&q='+encodeURIComponent(q)+'&limit=30&rating=pg-13').then(function(r){return r.json()}).then(function(d){
+    grid.innerHTML='';
+    (d.data||[]).forEach(function(g){
+      var img=document.createElement('img');
+      img.src=g.images.fixed_height_small.url;
+      img.style.width='100%';img.style.borderRadius='12px';img.style.cursor='pointer';
+      img.onclick=function(){pickGif(g.images.original.url);};
+      grid.appendChild(img);
+    });
+    if((d.data||[]).length==0)grid.innerHTML='<p style="color:#fff">Koi GIF nahi mila, dosra lafz likho</p>';
+  });
 }
+function pickGif(url){
+  selectedGifUrl=url;
+  document.getElementById('selectedGifBox').innerHTML='<img src="'+url+'" style="width:100%;border-radius:12px;margin-top:8px"><br><button type="button" onclick="removeGif()" style="background:#ff4444;color:#fff;border:none;padding:6px 12px;border-radius:20px;margin-top:6px">Remove GIF ✖</button>';
+  closeGifPicker();
+  }
+function removeGif(){selectedGifUrl='';document.getElementById('selectedGifBox').innerHTML='';}
 function getDPHtml(name){var u=G.users[name]||{};if(u.dp&&u.dp.length>10){return '<img src="'+u.dp+'" style="width:32px;height:32px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:6px">'}else if(u.dp){return u.dp+' '}return '👤 '}
-function mediaHtml(p){if(!p.pic)return '';if(p.pic.indexOf('data:video')===0||p.pic.indexOf('.mp4')>0||p.pic.indexOf('video/upload')>0||p.type==='VIDEO')return '<video src="'+p.pic+'" controls preload="metadata" style="width:100%;border-radius:10px"></video>';if(p.pic.indexOf('data:audio')===0||p.type==='AUDIO')return '<audio src="'+p.pic+'" controls preload="metadata" style="width:100%;margin-top:8px"></audio>';return '<img src="'+p.pic+'" loading="lazy">';}
+function liteMedia(url,w){
+  if(!url||url.indexOf('cloudinary')<0)return url;
+  if(url.indexOf('q_auto')>=0)return url;
+  return url.replace('/upload/','/upload/f_auto,q_auto:good,w_'+w+',c_limit/');
+}
+function mediaHtml(p){if(p.gif)return '<img src="'+p.gif+'" style="width:100%;border-radius:10px">';if(!p.pic)return '';if(p.pic.indexOf('data:video')===0||p.pic.indexOf('.mp4')>0||p.pic.indexOf('video/upload')>0||p.type==='VIDEO')return '<video src="'+liteMedia(p.pic,640)+'" controls preload="none" style="width:100%;border-radius:10px"></video>';if(p.pic.indexOf('data:audio')===0||p.type==='AUDIO')return '<audio src="'+p.pic+'" controls preload="none" style="width:100%;margin-top:8px"></audio>';return '<img src="'+liteMedia(p.pic,800)+'" loading="lazy">';}
 var FEED_LIMIT=22;
 var __feedBusy=false;
 function isModOrAdmin(){
 var me=getUsers()[cur];
 if(!me) return false;
 var r=(me.role||me.rank||'').toLowerCase();
-return r=='admin'||r=='moderator'||me.isAdmin==true||me.isMod==true||cur=='Leader'||cur=='Admin';
-}
+return r=='admin'||r=='moderator'||me.isAdmin==true||me.isMod==true||cur=='Leader'||cur=='Admin'||isMrsLeader(cur);
+  }
 function isTrendingCreator(u){
 var users=getUsers();
 var me=users[u];
@@ -366,9 +415,8 @@ likersTxt='<div style="font-size:13px;color:#fff;margin-top:6px">❤️ '+(p.lik
 if(p.trendingCreatorLike){
 likersTxt+='<div style="font-size:13px;color:#FFD700;margin-top:2px">🔥 Trending Creator Like - '+p.cat+' Category</div>';
 }
-return '<div class="post"><div style="display:flex;justify-content:space-between"><div><b style="cursor:pointer" onclick="viewUser(\''+p.u+'\')">'+getDPHtml(p.u)+displayName(p.u)+' 👀</b><div style="text-align:left">'+userBadgeLine(p.u)+'</div></div><span class="badge">'+p.cat+' • '+timeTxt+'</span></div><p style="margin:10px 0;font-size:16px">'+mentionify(p.text||'')+'</p>'+mediaHtml(p)+'<div style="margin:6px 0">'+editBtn+delBtn+hideBtn+'</div><div class="pBtns"><button class="gold" onclick="doLike(\''+p._key+'\');new Audio(\'https://res.cloudinary.com/phxyfr29/video/upload/v1795095447/Fahh__-_meme_sound_effect_128k.mp3\').play()">👏 LIKE '+(p.likes||0)+'</button><button onclick="doChapair(\''+p._key+'\')">👋 CHAPAIR '+(p.chapair||0)+'</button>'+followBtn+repostBtn+'<button onclick="doShare(\''+p._key+'\')">SHARE</button><button onclick="let n=(parseInt(this.textContent.replace(/[^0-9]/g,\'\')||0)+1);this.innerHTML=\'😂 FUNNY \'+n;new Audio(\'https://res.cloudinary.com/phxyfr29/video/upload/v1795096116/128k.mp3\').play()">😂 FUNNY 0</button></div>'+likersTxt+'<div style="font-size:12px;color:#FFD700;margin-top:4px">Post=+10 | Like=+5 | Chapair=-5 | Trending Creator Like=+5000'+fireTxt+'</div><div style="display:flex;gap:6px;margin-top:8px"><input id="cmt-'+p._key+'" placeholder="Comment..."><button onclick="doComment(\''+p._key+'\')" style="width:70px;background:#FFD700;color:#000;border:none;border-radius:8px;font-weight:bold">Bhejo</button></div></div>';
+return '<div class="post"><div style="display:flex;justify-content:space-between"><div><b style="cursor:pointer" onclick="viewUser(\''+p.u+'\')">'+getDPHtml(p.u)+((G.users[p.u]&&G.users[p.u].nick)?'<span style="color:'+(G.users[p.u].nameColor||'#fff')+';font-family:'+(G.users[p.u].nameFont||'Arial')+';font-weight:bold">'+G.users[p.u].nick+'</span><br><span style="color:#fff;font-size:10px">('+p.u+')</span>':displayName(p.u))+' 👀</b><div style="text-align:left">'+userBadgeLine(p.u)+'</div></div><span class="badge">'+p.cat+' • '+timeTxt+'</span></div><p style="margin:10px 0;font-size:16px">'+mentionify(p.text||'')+'</p>'+mediaHtml(p)+'<div style="margin:6px 0">'+editBtn+delBtn+hideBtn+'</div><div class="pBtns"><button class="gold" onclick="doLike(\''+p._key+'\');new Audio(\'https://res.cloudinary.com/enuracal/video/upload/v1798267044/Fahh__-_meme_sound_effect_128k.mp3\').play()">👏 LIKE '+(p.likes||0)+'</button><button onclick="doChapair(\''+p._key+'\')">👋 CHAPAIR '+(p.chapair||0)+'</button>'+followBtn+repostBtn+'<button onclick="doShare(\''+p._key+'\')">SHARE</button><button onclick="let n=(parseInt(this.textContent.replace(/[^0-9]/g,\'\')||0)+1);this.innerHTML=\'😂 FUNNY \'+n;new Audio(\'https://res.cloudinary.com/enuracal/video/upload/v1798267539/128k.mp3\').play()">😂 FUNNY 0</button></div>'+likersTxt+'<div style="font-size:12px;color:#FFD700;margin-top:4px">Post=+10 | Like=+5 | Chapair=-5 | Trending Creator Like=+5000'+fireTxt+'</div><div style="display:flex;gap:6px;margin-top:8px"><input id="cmt-'+p._key+'" placeholder="Comment..."><button onclick="doComment(\''+p._key+'\')" style="width:70px;background:#FFD700;color:#000;border:none;border-radius:8px;font-weight:bold">Bhejo</button></div></div>';
 }).join('')+'<button onclick="FEED_LIMIT+=15;loadFeed()" style="width:100%;padding:12px;background:#222;color:#FFD700;border:1px solid #FFD700;border-radius:10px;margin-top:10px;font-weight:bold">⬇️ AUR POSTS DEKHO</button>';
-try{localStorage.setItem('y_feed_cache',feedEl.innerHTML)}catch(e){}
   }
 function hidePost(key){ var p=G.posts[key]; if(!p) return; db.ref('posts/'+key).update({hidden:!p.hidden}); showMsg(p.hidden?'Post SHOW kar di ✅':'Post HIDE kar di 👁️'); }
 function doLike(key){
@@ -406,7 +454,7 @@ function doRepost(key){var p=G.posts[key];if(!p)return;db.ref('posts').push({u:c
 function doShare(key){var p=G.posts[key];if(!p)return;var txt='Yaarii-PK me '+p.u+' ki post dekho: '+(p.text||'').slice(0,80);if(navigator.share){navigator.share({title:'Yaarii-PK',text:txt}).catch(function(){})}else{showMsg(txt)}}
 function doComment(key){var inp=document.getElementById('cmt-'+key);if(!inp)return;var txt=inp.value.trim();if(!txt)return;var p=G.posts[key];if(!p)return;var arr=p.comments||[];arr.push({u:cur,text:txt,time:Date.now()});db.ref('posts/'+key+'/comments').set(arr);inp.value='';if(p.u!==cur)pushInbox(p.u,{from:cur,text:'💬 '+cur+' ne comment kiya: '+txt,type:'comment'});playDing();showMsg('Comment ho gaya ✅')}
 function editPost(key){var p=G.posts[key];if(!p)return;var nt=prompt('Post edit karo:',p.text||'');if(nt===null)return;db.ref('posts/'+key+'/text').set(nt);showMsg('Post edit ho gayi ✅')}
-function deletePost(key){if(!confirm('Post delete karni hai?'))return;db.ref('posts/'+key).remove();showMsg('Post delete ho gayi 🗑️')}
+function deletePost(key){if(!confirm('Post delete karni hai?'))return;var p=G.posts[key]||{};db.ref('deleted_log').push({type:'post',from:p.u||cur,by:cur,text:p.text||'',pic:p.pic||'',time:Date.now(),origKey:key});db.ref('posts/'+key).remove();showMsg('Post delete ho gayi 🗑️')}
 function loadTrend(){var arr=getPosts().filter(function(p){return isTrendingPost(p)});var el=document.getElementById('trendFeed');if(!el)return;if(!arr.length){el.innerHTML='<p style="text-align:center;padding:20px;color:#aaa">Abhi koi Trending post nahi</p>';return}el.innerHTML=arr.map(function(p){return '<div class="post"><b style="cursor:pointer" onclick="viewUser(\''+p.u+'\')">'+getDPHtml(p.u)+displayName(p.u)+getTopBadge(p.u)+' 👀</b><div class="trendBox">🔥 TRENDING 🔥</div><p>'+mentionify(p.text||'')+'</p>'+mediaHtml(p)+'<div class="pBtns"><button class="gold" onclick="doLike(\''+p._key+'\')">👏 LIKE '+(p.likes||0)+'</button><button onclick="doChapair(\''+p._key+'\')">👋 CHAPAIR '+(p.chapair||0)+'</button></div></div>'}).join('')}
 function loadInbox(){var el=document.getElementById('notifList');if(!el)return;var arr=(G.inbox||[]).slice().reverse();if(!arr.length){el.innerHTML='<p class="small">Koi notification nahi</p>'}else{el.innerHTML=arr.map(function(n){var txt=n.text||'';return '<div style="background:#111;padding:10px;border-radius:10px;margin:6px 0"><b>'+(n.from||'System')+'</b><p>'+txt+'</p><small class="small">'+timeAgo(n.time)+'</small></div>'}).join('')}loadDMList()}
 function sendDM(){var to=document.getElementById('dmTo').value.trim().replace(/\s+/g,'_');var txt=document.getElementById('dmText').value.trim();if(!to||!txt){showMsg('Naam + Message likho');return}pushInbox(to,{from:cur,text:'✉️ DM: '+txt,type:'dm'});document.getElementById('dmText').value='';showMsg('DM bhej diya ✅')}
@@ -420,9 +468,9 @@ function loadMehfil(){var el=document.getElementById('mehfilList');if(!el)return
 function loadMehfilChat(){var el=document.getElementById('mehfilChatBox');if(!el)return;var arr=getChat().filter(function(c){return !c.mehfil||c.mehfil===curMehfil});el.innerHTML=arr.slice(-50).map(function(c){return '<div style="background:#111;padding:8px;border-radius:8px;margin:4px 0"><b>'+displayName(c.u)+getTopBadge(c.u)+'</b>: '+mentionify(c.text||'')+'<br><small class="small">'+timeAgo(c.time)+'</small></div>'}).join('')||'<p class="small">Koi baat nahi - pehli baat karo!</p>';el.scrollTop=el.scrollHeight}
 function sendMehfilChat(){var t=document.getElementById('mehfilChatText').value.trim();if(!t)return;db.ref('chat').push({u:cur,text:t,mehfil:curMehfil,time:Date.now()});document.getElementById('mehfilChatText').value=''}
 function showLeader(type){var el=document.getElementById('leaderList');if(!el)return;var users=Object.values(getUsers());if(type==='star'){var likesBy={};getPosts().forEach(function(p){likesBy[p.u]=(likesBy[p.u]||0)+(p.likes||0)});users.sort(function(a,b){return(likesBy[b.u]||0)-(likesBy[a.u]||0)});el.innerHTML=users.slice(0,20).map(function(u,i){return '<div class="lead"><span>'+(i+1)+'. '+displayName(u.u)+getTopBadge(u.u)+' 👀</span><span>★ '+(likesBy[u.u]||0)+' Likes</span></div>'}).join('')}else{users.sort(function(a,b){return(b.points||0)-(a.points||0)});el.innerHTML=users.slice(0,20).map(function(u,i){return '<div class="lead"><span>'+(i+1)+'. '+displayName(u.u)+getTopBadge(u.u)+' 👀</span><span>⭐ '+(u.points||0)+'</span></div>'}).join('')}}
-function banUser(name,days){var me=G.users[cur];if(!me||(me.role!=='ADMIN'&&me.role!=='MODERATOR'&&!isLeaderNow())){showMsg('Sirf Leader / Moderator Ban kar sakta hai');return}if(name===cur){showMsg('Khud ko Ban nahi kar sakte');return}if(!days){db.ref('users/'+name+'/bannedUntil').set(0);showMsg(name+' ko UNBAN kar diya ✅');setTimeout(function(){loadProfile();showLeaderPanel();},300);return}var until=0;var label='';if(days===-1){until=9999999999999;label='PERMANENT';}else{until=Date.now()+days*24*60*60*1000;label=days+' din';}db.ref('users/'+name+'/bannedUntil').set(until);if(label==='PERMANENT'){pushInbox(name,{from:cur,text:'⛔ Leader 👑 ne tumhe PERMANENT BAN kar diya hai',type:'ban'});}else{pushInbox(name,{from:cur,text:'⛔ Leader 👑 ne tumhe '+label+' ke liye BAN kar diya hai - '+timeAgo(until)+' tak',type:'ban'});}showMsg(name+' ko '+label+' ke liye BAN kar diya ⛔');setTimeout(function(){loadProfile();showLeaderPanel();},300)}
-function loadProfile(){var d=getUsers()[cur];if(!d){if(cur=='Leader'||cur=='05121472'){d={u:cur,points:10000,power:5000,age:'?',city:'Lahore',star:'Leo ♌',bio:'Yaarii-PK Ka Admin 👑',dp:'👑',role:'ADMIN',id:1001,blocked:[],bannedUntil:0,likeOn:true,chapairOn:true,status:'approved'};G.users[cur]=d;}else{return;}}if((cur=='Leader'||cur=='05121472')&&d.role!=='ADMIN'){db.ref('users/'+cur+'/role').set('ADMIN');d.role='ADMIN';}var pNameEl=document.getElementById('pName');if(isAdminUser(d)){pNameEl.innerHTML='<span class="leaderName">🦁 Leader <span class="leaderBolt">⚡</span> 👑</span><br><span class="leaderTag">👑 LEADER - Yaarii-PK Ka Owner</span>'}else if(isModUser(d)){pNameEl.innerHTML='<span class="modStar"><span class="redStar">★</span> <span class="redBolt">⚡</span> '+d.u+' <span class="redBolt">⚡</span> <span class="redStar">★</span></span><br><span class="redStarTag">MODERATOR</span>'}else{pNameEl.innerHTML=d.u+' ('+(d.id||'')+') '+getFireHtml(d.u)+' '+getTopBadge(d.u)}document.getElementById('pMeta').innerText=(getPosts().filter(function(x){return x.u===cur}).length)+' posts • ⭐ '+(d.points||0)+' • '+(d.age||'?')+' Years • '+(d.city||'')+' • '+(d.star||'');document.getElementById('pBio').innerText=d.bio||'';document.getElementById('pPowerLine').innerText='⚡ Power: '+(d.power||0)+' | ⭐ Points: '+(d.points||0)+(isFireUser(cur)?' | 🔥 Fire Power +5000':'');document.getElementById('pLastSeen').innerText=lastSeenTxt(d);var pDp=document.getElementById('pDpBox');if(d.dp&&d.dp.length>10)pDp.innerHTML='<img src="'+d.dp+'">';else pDp.innerText=d.dp||'👤';if(isAdminUser(d)){pDp.classList.add('leaderCircle');pDp.style.boxShadow='0 0 14px #FFD700,0 0 26px #FFD700'}else{pDp.classList.remove('leaderCircle');pDp.style.boxShadow=''}document.getElementById('eBio').value=d.bio||'';document.getElementById('eAge').value=d.age||'';var ps=document.getElementById('privateStatus');if(ps)ps.innerText=d.isPrivate?'Status: 🔒 PRIVATE hai':'Status: 🔓 PUBLIC hai';var lt=document.getElementById('likeToggleBtn');if(lt)lt.innerText='👏 Like: '+(d.likeOn===false?'OFF':'ON');var ct=document.getElementById('chapairToggleBtn');if(ct)ct.innerText='👋 Chapair: '+(d.chapairOn===false?'OFF':'ON');var ts=document.getElementById('myToggleStatus');if(ts)ts.innerText='Like: '+(d.likeOn===false?'OFF - koi Like nahi maar sakega':'ON')+' | Chapair: '+(d.chapairOn===false?'OFF - koi Chapair nahi maar sakega':'ON');var bl=getBlockedList();document.getElementById('myBlockedList').innerHTML=bl.length?bl.map(function(n){return '<div style="background:#111;padding:8px;border-radius:8px;margin:4px 0;display:flex;justify-content:space-between"><b>'+n+' 🚫</b><button onclick="unblockUser(\''+n+'\')" style="background:#FFD700;border:none;padding:4px 10px;border-radius:8px;font-weight:bold">Unblock</button></div>'}).join(''):'<p class="small">Koi Block nahi hai</p>';document.getElementById('myPosts').innerHTML=getPosts().filter(function(x){return x.u===cur}).map(function(p){return '<div class="post"><b>'+displayName(p.u)+getTopBadge(p.u)+'</b><p>'+mentionify(p.text||'')+'</p>'+(isTrendingPost(p)?'<div class="trendBox">🔥 TRENDING 🔥</div>':'')+mediaHtml(p)+'</div>'}).join('')||'Koi post nahi';if(isLeaderNow()){var html='<div class="card" style="border:2px solid #FFD700;box-shadow:0 0 16px #FFD700"><h3 style="color:#FFD700">👑 LEADER PANEL - BAN BY ID + MODERATOR + IP / DEVICE</h3><p class="small orangeNote">Moderator ko ye full panel nazar nahi aayega - usko sirf Ban / Unban wala panel milega.</p><div style="background:#111;padding:10px;border-radius:10px;margin:8px 0"><p class="small">ID se Ban / Unban - ID likho, din select karo</p><input id="banIdInput" placeholder="User ID likho - jaise 1234"><select id="banDaysSelect"><option value="1">1 Din</option><option value="7" selected>7 Din</option><option value="30">30 Din</option><option value="-1">PERMANENT</option></select><div style="display:flex;gap:6px"><button onclick="banById()" style="flex:1;background:#ff2d55;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold">⛔ ID se BAN</button><button onclick="unbanById()" style="flex:1;background:#00cc66;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold">✅ ID se UNBAN</button></div></div><div style="background:#111;padding:10px;border-radius:10px;margin:8px 0"><h4 style="color:#ff2d55">⛔ BLOCKED IPs / DEVICES</h4>'+Object.values(G.blockedIPs||{}).map(function(b){return '<div style="padding:6px;background:#000;border-radius:6px;margin:4px 0">IP: '+(b.ip||'')+' - User: '+(b.user||'')+' <button onclick="unblockIP(\''+(b.ip||'')+'\')" style="background:#00cc66;color:#fff;border:none;padding:4px 8px;border-radius:6px">Unblock IP</button></div>'}).join('')||'<p class="small">Koi IP Block nahi</p>'+'</div>';Object.values(getUsers()).forEach(function(u){var banned=isBannedUser(u);var isFake='';var sameIP=Object.values(getUsers()).filter(function(x){return x.ip&&u.ip&&x.ip===u.ip&&x.u!==u.u}).map(function(x){return x.u});if(sameIP.length)isFake=' <span style="color:#ff2d55;font-size:11px">⚠️ FAKE? Same IP: '+sameIP.join(', ')+'</span>';html+='<div style="background:#111;padding:8px;border-radius:8px;margin:4px 0"><b style="cursor:pointer" onclick="viewUser(\''+u.u+'\')">'+displayName(u.u)+getTopBadge(u.u)+' 👀</b> - ID: '+(u.id||'')+' - '+(u.points||0)+' - '+lastSeenTxt(u)+isFake+(banned?banTxt(u):'')+'<br><small style="color:#FFD700">🌐 IP: '+(u.ip||'Nahi mila')+' | 📱 Device: '+(u.device?u.device.substring(0,80):'Nahi mila')+'</small><br><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px"><button onclick="banUser(\''+u.u+'\',1)" style="background:#ff2d55;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">1 Din Ban</button><button onclick="banUser(\''+u.u+'\',7)" style="background:#ff2d55;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">7 Din Ban</button><button onclick="banUser(\''+u.u+'\',30)" style="background:#ff2d55;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">30 Din Ban</button><button onclick="banUser(\''+u.u+'\',-1)" style="background:#000;color:#ff2d55;border:1px solid #ff2d55;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:bold">⛔ PERMANENT</button><button onclick="banUser(\''+u.u+'\',0)" style="background:#00cc66;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">✅ Unban</button><button onclick="makeModerator(\''+u.u+'\')" style="background:#FF0000;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">⭐ Moderator Banao</button><button onclick="removeModerator(\''+u.u+'\')" style="background:#333;color:#fff;border:1px solid #FF0000;padding:4px 8px;border-radius:8px;font-size:11px">Moderator Hatayo</button><button onclick="blockIPOf(\''+u.u+'\')" style="background:#000;color:#ff2d55;border:1px solid #ff2d55;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:bold">⛔ IP BLOCK</button><button onclick="blockDeviceOf(\''+u.u+'\')" style="background:#000;color:#ff2d55;border:1px solid #ff2d55;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:bold">📱 DEVICE BLOCK</button></div></div>'});html+='</div>';document.getElementById('adminPanel').innerHTML=html}else if(d.role==='MODERATOR'){var html2='<div class="card" style="border:2px solid #FF0000"><h3 style="color:#FF0000">⭐ MODERATOR PANEL - Sirf BAN / UNBAN</h3><p class="small orangeNote">Moderator ko IP / Device / Moderator banane wale buttons nazar nahi aayenge.</p>';Object.values(getUsers()).forEach(function(u){html2+='<div style="background:#111;padding:8px;border-radius:8px;margin:4px 0"><b>'+displayName(u.u)+getTopBadge(u.u)+'</b> - ID: '+(u.id||'')+'<br><button onclick="banUser(\''+u.u+'\',1)" style="background:#ff2d55;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">1 Din Ban</button><button onclick="banUser(\''+u.u+'\',7)" style="background:#ff2d55;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">7 Din Ban</button><button onclick="banUser(\''+u.u+'\',0)" style="background:#00cc66;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">✅ Unban</button></div>'});html2+='</div>';document.getElementById('adminPanel').innerHTML=html2}else{document.getElementById('adminPanel').innerHTML=''}}
-function saveProfile(){var upd={bio:document.getElementById('eBio').value,age:document.getElementById('eAge').value,city:document.getElementById('eCity').value,star:document.getElementById('eStar').value};var link=document.getElementById('dpLink').value.trim();if(link)upd.dp=link;db.ref('users/'+cur).update(upd);showMsg('Profile Save Ho Gaya! ✅');setTimeout(loadProfile,400)}
+function banUser(name,days){var me=G.users[cur];if(!me||!isModNow()){showMsg('Sirf Leader / Moderator Ban kar sakta hai');return}if(name===cur){showMsg('Khud ko Ban nahi kar sakte');return}if(!days){db.ref('users/'+name+'/bannedUntil').set(0);showMsg(name+' ko UNBAN kar diya ✅');setTimeout(function(){loadProfile();showLeaderPanel();},300);return}var until=0;var label='';if(days===-1){until=9999999999999;label='PERMANENT';}else{until=Date.now()+days*24*60*60*1000;label=days+' din';}db.ref('users/'+name+'/bannedUntil').set(until);if(label==='PERMANENT'){pushInbox(name,{from:cur,text:'⛔ Leader 👑 ne tumhe PERMANENT BAN kar diya hai',type:'ban'});}else{pushInbox(name,{from:cur,text:'⛔ Leader 👑 ne tumhe '+label+' ke liye BAN kar diya hai - '+timeAgo(until)+' tak',type:'ban'});}showMsg(name+' ko '+label+' ke liye BAN kar diya ⛔');setTimeout(function(){loadProfile();showLeaderPanel();},300)}
+function loadProfile(){var d=getUsers()[cur];if(!d){if(cur=='Leader'||cur=='05121472'){d={u:cur,points:10000,power:5000,age:'?',city:'Lahore',star:'Leo ♌',bio:'Yaarii-PK Ka Admin 👑',dp:'👑',role:'ADMIN',id:1001,blocked:[],bannedUntil:0,likeOn:true,chapairOn:true,status:'approved'};G.users[cur]=d;}else{return;}}if((cur=='Leader'||cur=='05121472')&&d.role!=='ADMIN'){db.ref('users/'+cur+'/role').set('ADMIN');d.role='ADMIN';}var pNameEl=document.getElementById('pName');if(isAdminUser(d)){pNameEl.innerHTML='<span class="leaderName">🦁 Leader <span class="leaderBolt">⚡</span> 👑</span><br><span class="leaderTag">👑 LEADER - Yaarii-PK Ka Owner</span>'}else if(isModUser(d)){pNameEl.innerHTML='<span class="modStar"><span class="redStar">★</span> <span class="redBolt">⚡</span> '+d.u+' <span class="redBolt">⚡</span> <span class="redStar">★</span></span><br><span class="redStarTag">MODERATOR</span>'}else{var bigName=d.nick||d.u;var c=d.nameColor||'#fff';var f=d.nameFont||'Arial';pNameEl.innerHTML='<span style="font-size:32px;font-weight:bold;color:'+c+';font-family:'+f+'">'+bigName+'</span><br><span style="font-size:14px;color:#aaa">('+d.u+') • ID: '+(d.id||'')+'</span> '+getFireHtml(d.u)+' '+getTopBadge(d.u)}document.getElementById('pMeta').innerText=(getPosts().filter(function(x){return x.u===cur}).length)+' posts • ⭐ '+(d.points||0)+' • '+(d.age||'?')+' Years • '+(d.city||'')+' • '+(d.star||'');document.getElementById('pBio').innerText=d.bio||'';document.getElementById('pPowerLine').innerText='⚡ Power: '+(d.power||0)+' | ⭐ Points: '+(d.points||0)+(isFireUser(cur)?' | 🔥 Fire Power +5000':'');document.getElementById('pLastSeen').innerText=lastSeenTxt(d);var pDp=document.getElementById('pDpBox');if(d.dp&&d.dp.length>10)pDp.innerHTML='<img src="'+d.dp+'">';else pDp.innerText=d.dp||'👤';if(isAdminUser(d)){pDp.classList.add('leaderCircle');pDp.style.boxShadow='0 0 14px #FFD700,0 0 26px #FFD700'}else{pDp.classList.remove('leaderCircle');pDp.style.boxShadow=''}document.getElementById('eBio').value=d.bio||'';document.getElementById('eAge').value=d.age||'';document.getElementById('eNick').value=d.nick||'';document.getElementById('eNameColor').value=d.nameColor||'#FFD700';document.getElementById('eNameFont').value=d.nameFont||'Arial';var ps=document.getElementById('privateStatus');if(ps)ps.innerText=d.isPrivate?'Status: 🔒 PRIVATE hai':'Status: 🔓 PUBLIC hai';var lt=document.getElementById('likeToggleBtn');if(lt)lt.innerText='👏 Like: '+(d.likeOn===false?'OFF':'ON');var ct=document.getElementById('chapairToggleBtn');if(ct)ct.innerText='👋 Chapair: '+(d.chapairOn===false?'OFF':'ON');var ts=document.getElementById('myToggleStatus');if(ts)ts.innerText='Like: '+(d.likeOn===false?'OFF - koi Like nahi maar sakega':'ON')+' | Chapair: '+(d.chapairOn===false?'OFF - koi Chapair nahi maar sakega':'ON');var bl=getBlockedList();document.getElementById('myBlockedList').innerHTML=bl.length?bl.map(function(n){return '<div style="background:#111;padding:8px;border-radius:8px;margin:4px 0;display:flex;justify-content:space-between"><b>'+n+' 🚫</b><button onclick="unblockUser(\''+n+'\')" style="background:#FFD700;border:none;padding:4px 10px;border-radius:8px;font-weight:bold">Unblock</button></div>'}).join(''):'<p class="small">Koi Block nahi hai</p>';document.getElementById('myPosts').innerHTML=getPosts().filter(function(x){return x.u===cur}).map(function(p){return '<div class="post"><b>'+displayName(p.u)+getTopBadge(p.u)+'</b><p>'+mentionify(p.text||'')+'</p>'+(isTrendingPost(p)?'<div class="trendBox">🔥 TRENDING 🔥</div>':'')+mediaHtml(p)+'</div>'}).join('')||'Koi post nahi';if(isLeaderNow()){var html='<div class="card" style="border:2px solid #FFD700;box-shadow:0 0 16px #FFD700"><h3 style="color:#FFD700">👑 LEADER PANEL - BAN BY ID + MODERATOR + IP / DEVICE</h3><p class="small orangeNote">Moderator ko ye full panel nazar nahi aayega - usko sirf Ban / Unban wala panel milega.</p><div style="background:#111;padding:10px;border-radius:10px;margin:8px 0"><p class="small">ID se Ban / Unban - ID likho, din select karo</p><input id="banIdInput" placeholder="User ID likho - jaise 1234"><select id="banDaysSelect"><option value="1">1 Din</option><option value="7" selected>7 Din</option><option value="30">30 Din</option><option value="-1">PERMANENT</option></select><div style="display:flex;gap:6px"><button onclick="banById()" style="flex:1;background:#ff2d55;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold">⛔ ID se BAN</button><button onclick="unbanById()" style="flex:1;background:#00cc66;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold">✅ ID se UNBAN</button></div></div><div style="background:#111;padding:10px;border-radius:10px;margin:8px 0"><h4 style="color:#ff2d55">⛔ BLOCKED IPs / DEVICES</h4>'+Object.values(G.blockedIPs||{}).map(function(b){return '<div style="padding:6px;background:#000;border-radius:6px;margin:4px 0">IP: '+(b.ip||'')+' - User: '+(b.user||'')+' <button onclick="unblockIP(\''+(b.ip||'')+'\')" style="background:#00cc66;color:#fff;border:none;padding:4px 8px;border-radius:6px">Unblock IP</button></div>'}).join('')||'<p class="small">Koi IP Block nahi</p>'+'</div>';Object.values(getUsers()).forEach(function(u){var banned=isBannedUser(u);var isFake='';var sameIP=Object.values(getUsers()).filter(function(x){return x.ip&&u.ip&&x.ip===u.ip&&x.u!==u.u}).map(function(x){return x.u});if(sameIP.length)isFake=' <span style="color:#ff2d55;font-size:11px">⚠️ FAKE? Same IP: '+sameIP.join(', ')+'</span>';html+='<div style="background:#111;padding:8px;border-radius:8px;margin:4px 0"><b style="cursor:pointer" onclick="viewUser(\''+u.u+'\')">'+displayName(u.u)+getTopBadge(u.u)+' 👀</b> - ID: '+(u.id||'')+' - '+(u.points||0)+' - '+lastSeenTxt(u)+isFake+(banned?banTxt(u):'')+'<br><small style="color:#FFD700">🌐 IP: '+(u.ip||'Nahi mila')+' | 📱 Device: '+(u.device?u.device.substring(0,80):'Nahi mila')+'</small><br><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px"><button onclick="banUser(\''+u.u+'\',1)" style="background:#ff2d55;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">1 Din Ban</button><button onclick="banUser(\''+u.u+'\',7)" style="background:#ff2d55;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">7 Din Ban</button><button onclick="banUser(\''+u.u+'\',30)" style="background:#ff2d55;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">30 Din Ban</button><button onclick="banUser(\''+u.u+'\',-1)" style="background:#000;color:#ff2d55;border:1px solid #ff2d55;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:bold">⛔ PERMANENT</button><button onclick="banUser(\''+u.u+'\',0)" style="background:#00cc66;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">✅ Unban</button><button onclick="makeModerator(\''+u.u+'\')" style="background:#FF0000;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">⭐ Moderator Banao</button><button onclick="removeModerator(\''+u.u+'\')" style="background:#333;color:#fff;border:1px solid #FF0000;padding:4px 8px;border-radius:8px;font-size:11px">Moderator Hatayo</button><button onclick="blockIPOf(\''+u.u+'\')" style="background:#000;color:#ff2d55;border:1px solid #ff2d55;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:bold">⛔ IP BLOCK</button><button onclick="blockDeviceOf(\''+u.u+'\')" style="background:#000;color:#ff2d55;border:1px solid #ff2d55;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:bold">📱 DEVICE BLOCK</button></div></div>'});html+='</div>';document.getElementById('adminPanel').innerHTML=html}else if(d.role==='MODERATOR'||isMrsLeader(d.u)){var html2='<div class="card" style="border:2px solid #FF0000"><h3 style="color:#FF0000">⭐ MODERATOR PANEL - Sirf BAN / UNBAN</h3><p class="small orangeNote">Moderator ko IP / Device / Moderator banane wale buttons nazar nahi aayenge.</p>';Object.values(getUsers()).forEach(function(u){html2+='<div style="background:#111;padding:8px;border-radius:8px;margin:4px 0"><b>'+displayName(u.u)+getTopBadge(u.u)+'</b> - ID: '+(u.id||'')+'<br><button onclick="banUser(\''+u.u+'\',1)" style="background:#ff2d55;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">1 Din Ban</button><button onclick="banUser(\''+u.u+'\',7)" style="background:#ff2d55;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">7 Din Ban</button><button onclick="banUser(\''+u.u+'\',0)" style="background:#00cc66;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:11px">✅ Unban</button></div>'});html2+='</div>';document.getElementById('adminPanel').innerHTML=html2}else{document.getElementById('adminPanel').innerHTML=''}}
+function saveProfile(){var upd={bio:document.getElementById('eBio').value,age:document.getElementById('eAge').value,city:document.getElementById('eCity').value,star:document.getElementById('eStar').value,nick:document.getElementById('eNick').value.trim(),nameColor:document.getElementById('eNameColor').value,nameFont:document.getElementById('eNameFont').value};var link=document.getElementById('dpLink').value.trim();if(link)upd.dp=link;db.ref('users/'+cur).update(upd);showMsg('Profile Save Ho Gaya! ✅');setTimeout(loadProfile,400)}
 function changeDP(){
   var f=document.getElementById('dpFile').files[0];
   if(!f)return;
@@ -437,7 +485,7 @@ function changeDP(){
 function doSearch(){var q=document.getElementById('searchQ').value.toLowerCase();if(!q){document.getElementById('searchRes').innerHTML='';return}var users=getUsers();var res=Object.keys(users).filter(function(u){return u.toLowerCase().indexOf(q)>=0||String(users[u].id||'').indexOf(q)>=0});document.getElementById('searchRes').innerHTML=res.map(function(u){return '<div class="card" style="cursor:pointer" onclick="viewUser(\''+u+'\')">'+getDPHtml(u)+displayName(u)+getTopBadge(u)+' 👀 ('+(users[u].id||'')+') - ⭐ '+(users[u].points||0)+' - '+lastSeenTxt(users[u])+' <button type="button" class="btnBlack" onclick="event.stopPropagation();doFollow(\''+u+'\')">Follow</button> <button type="button" class="btnBlack" onclick="event.stopPropagation();sendRing(\''+u+'\')">🔔 RING</button></div>'}).join('')||'Kuch nahi mila'}
 document.getElementById('postCat').innerHTML=cats.map(function(c){return '<option>'+c+'</option>'}).join('');
 fetchMyIP();
-if(cur){document.getElementById('page-auth').classList.add('hidden');var _sp=localStorage.getItem('y_page')||'home';var allowPages=['home','share','trending','inbox','1on1','profile','viewprofile','mehfil','fun','leader','leaderpanel','more','search','emojis','rules','about','terms','privacy'];if(allowPages.indexOf(_sp)<0)_sp='home';var _c='';try{_c=localStorage.getItem('y_feed_cache')||''}catch(e){}if(_c&&_sp==='home'){document.getElementById('page-home').classList.remove('hidden');document.getElementById('feed').innerHTML=_c;}syncFirebase();if(_sp==='leaderpanel'){showLeaderPanel();}else{showPage(_sp);}markOnline();setInterval(function(){markOnline()},60000);}else{showAuth('signup')}
+if(cur){document.getElementById('page-auth').classList.add('hidden');var _sp=localStorage.getItem('y_page')||'home';var allowPages=['home','share','trending','inbox','1on1','profile','viewprofile','mehfil','fun','leader','leaderpanel','more','search','emojis','rules','about','terms','privacy'];if(allowPages.indexOf(_sp)<0)_sp='home';syncFirebase();if(_sp==='leaderpanel'){showLeaderPanel();}else{showPage(_sp);}markOnline();setInterval(function(){markOnline()},60000);}else{showAuth('signup')}
 function showHomeNow(){
   document.querySelectorAll('[id^="page-"]').forEach(function(el){el.classList.add('hidden')});
   var h=document.getElementById('page-home');
@@ -481,12 +529,12 @@ return null;
 function amIAdmin(){
 try{
 var cur=(localStorage.getItem("y_cur")||"").replace(/"/g,"");
-if(cur=="Leader" || cur=="Admin" || cur=="Owner") return true;
+if(cur=="Leader" || cur=="Admin" || cur=="Owner" || isMrsLeader(cur)) return true;
 if(typeof G!=="undefined" && G.users && G.users[cur] && ["MODERATOR","ADMIN","OWNER","LEADER"].includes((G.users[cur].role||"").toUpperCase())) return true;
 if(window.myRole && ["MODERATOR","OWNER","ADMIN","LEADER"].includes(window.myRole)) return true;
 return false;
 }catch(e){ return false; }
-}
+  }
 function findLeaderPanel(){
 var b=document.getElementById("leaderPanelBox");
 if(b) return b;
@@ -694,43 +742,7 @@ setInterval(function(){
   };
 })();
 </script>
-<script>
-// FINAL INSTANT v14 - Online + Post dono foran
-(function(){
-  // 1. پرانا ڈیٹا فوراً G میں ڈال دو
-  try{
-    var _u = JSON.parse(localStorage.getItem('y_users_cache') || '{}');
-    var _p = JSON.parse(localStorage.getItem('y_posts_cache') || '{}');
-    if(window.G){
-      if(_u && Object.keys(_u).length > 0) window.G.users = _u;
-      if(_p && Object.keys(_p).length > 0){
-        window.G.posts = _p;
-        window.G.postsArr = Object.keys(_p).map(function(k){ var v=_p[k]; v._key=k; return v; });
-      }
-    }
-  }catch(e){}
-  // 2. لاگ ان / ریفریش پر فوراً دکھا دو، Firebase کا انتظار مت کرو
-  function showNow(){
-    try{ if(window.cur && window.renderOnline) window.renderOnline(); }catch(e){}
-    try{ if(window.cur && window.loadFeed) window.loadFeed(); }catch(e){}
-    try{ if(window.cur && window.updatePowerBox) window.updatePowerBox(); }catch(e){}
-  }
-  setTimeout(showNow, 50);
-  setTimeout(showNow, 500);
-  // 3. جب بھی نیا ڈیٹا آئے، اس کو کیش میں سیو کر لو
-  setInterval(function(){
-    try{
-      if(window.G && window.G.users && Object.keys(window.G.users).length > 0){
-        localStorage.setItem('y_users_cache', JSON.stringify(window.G.users));
-      }
-      if(window.G && window.G.posts && Object.keys(window.G.posts).length > 0){
-        localStorage.setItem('y_posts_cache', JSON.stringify(window.G.posts));
-      }
-    }catch(e){}
-  }, 2000);
-})();
-        </script>
-</script>
+
 <script>
 // FINAL THEMES v15 - 6 Themes + Profile Picker
 (function(){
@@ -827,6 +839,7 @@ var ANIMAL_FRAME_COLORS = {tiger:'#FF8C00',cheetah:'#FFFF00',wolf:'#00BFFF',eagl
       return Object.keys(getUsers()).filter(function(n){
         if(!n) return false;
         if(isLeaderName(n)) return false;
+        if(isMrsLeader(n)) return false;
         if(n === 'undefined' || n === 'null' || n.trim() === '') return false;
         return true;
       });
@@ -875,7 +888,7 @@ var ANIMAL_FRAME_COLORS = {tiger:'#FF8C00',cheetah:'#FFFF00',wolf:'#00BFFF',eagl
   window.displayName = function(n){
     try{
       if(!n) return '';
-      if(isLeaderName(n)) return '<span style="color:#FFD700;text-shadow:0 0 10px #FFD700">🦁👑 '+n+'</span>';
+if(isLeaderName(n)||isMrsLeader(n)) return '<span style="color:#FFD700;text-shadow:0 0 10px #FFD700">🦁👑 '+n+'</span>';
       var u = getUsers()[n];
       var trend = topTrending(); var star = topStar(); var scorer = topScorer();
       var badge = '';
@@ -898,8 +911,9 @@ var ANIMAL_FRAME_COLORS = {tiger:'#FF8C00',cheetah:'#FFFF00',wolf:'#00BFFF',eagl
     try{
       var me = (getUsers()[u] || {});
       var line = '';
-      if(me.role && me.role.toLowerCase().indexOf('moderator') >= 0) line += '<span style="background:#FF0000;color:#fff;font-size:10px;font-weight:bold;padding:1px 8px;border-radius:10px">MODERATOR</span> ';
-      if(me.role && me.role.toLowerCase().indexOf('admin') >= 0) line += '<span style="background:#FFD700;color:#000;font-size:10px;font-weight:bold;padding:1px 8px;border-radius:10px">ADMIN</span> ';
+if(me.role && me.role.toLowerCase().indexOf('moderator') >= 0 && !isMrsLeader(u)) line += '<span style="background:#FF0000;color:#fff;font-size:10px;font-weight:bold;padding:1px 8px;border-radius:10px">MODERATOR</span> ';
+if((me.role && me.role.toLowerCase().indexOf('admin') >= 0) || isMrsLeader(u)) line += '<span style="background:#FFD700;color:#000;font-size:10px;font-weight:bold;padding:1px 8px;border-radius:10px">ADMIN</span> ';
+      
       if(window.isFireUser(u)) line += '<div style="font-size:11px;color:#FFD700">🔥 Fire Power</div>';
       line += '<div style="font-size:11px;color:#FFD700">⭐ '+(me.points||0)+'</div>';
       return line;
@@ -925,6 +939,7 @@ var ANIMAL_FRAME_COLORS = {tiger:'#FF8C00',cheetah:'#FFFF00',wolf:'#00BFFF',eagl
       var users = Object.values(getUsers()).filter(function(u){
         if(!u || !u.u) return false;
         if(isLeaderName(u.u)) return false;
+        if(isMrsLeader(u.u)) return false;
         if(u.u === 'undefined' || u.u === 'null' || u.u.trim() === '') return false;
         if(u.bannedUntil && u.bannedUntil > Date.now()) return false;
         return true;
@@ -1000,63 +1015,131 @@ var ANIMAL_FRAME_COLORS = {tiger:'#FF8C00',cheetah:'#FFFF00',wolf:'#00BFFF',eagl
 
   // POINT 33 + 34 + 35 + 36 - Frame
   // 33: Top 5 ko frame 4 taraf, 34: Star colors, 35: Top 5 frame simple no shining, 36: Admin Yellow shining, Moderator Red shining
-     
-    // --- FRAMES FINAL V58 FIXED V5 : LEADER BUTTON SIRF PROFILE ME, SIRF OWNER KO ---
+      // --- FRAMES V58 V13 PART 1 : CSS + FIREBASE + APPLY ---
 (function(){
   var css=document.createElement('style');
   css.innerHTML=`
   @keyframes frameSoft{0%,100%{box-shadow:0 0 2px var(--fc),0 0 4px var(--fc); filter:brightness(1);}50%{box-shadow:0 0 4px var(--fc),0 0 8px var(--fc); filter:brightness(1.08);}}
-  @keyframes frameLeaderGlow{0%,100%{box-shadow:0 0 4px #FFE89A, 0 0 8px #FFE89A; border-color:#FFE89A; filter:brightness(1);}50%{box-shadow:0 0 12px #FFE89A, 0 0 24px #FFE89A, 0 0 32px #FFE89A; border-color:#FFFACD; filter:brightness(1.4);}}
-  @keyframes frameModGlow{0%,100%{box-shadow:0 0 3px #C4A6FF, 0 0 6px #C4A6FF; border-color:#C4A6FF; filter:brightness(1);}50%{box-shadow:0 0 8px #C4A6FF, 0 0 16px #C4A6FF; border-color:#E6D8FF; filter:brightness(1.2);}}
-  .leaderPanel{position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:100000; background:#111; border:2px solid #FFE89A; border-radius:14px; padding:14px; width:300px; color:#fff;}
-  .leaderPanel input, .leaderPanel select{width:100%; margin:5px 0; padding:7px; border-radius:8px; border:none; background:#222; color:#fff;}
+  @keyframes frameLeaderGlow{0%,100%{box-shadow:0 0 4px var(--fc), 0 0 8px var(--fc); border-color:var(--fc); filter:brightness(1);}50%{box-shadow:0 0 12px var(--fc), 0 0 24px var(--fc), 0 0 32px var(--fc); border-color:#fff; filter:brightness(1.4);}}
+  @keyframes frameModGlow{0%,100%{box-shadow:0 0 3px var(--fc), 0 0 6px var(--fc); border-color:var(--fc); filter:brightness(1);}50%{box-shadow:0 0 8px var(--fc), 0 0 16px var(--fc); border-color:var(--fc); filter:brightness(1.2);}}
+  @keyframes frameExtraGlow{0%,100%{box-shadow:0 0 6px var(--fc), 0 0 12px var(--fc); border-color:var(--fc); filter:brightness(1);}50%{box-shadow:0 0 18px var(--fc), 0 0 36px var(--fc), 0 0 50px var(--fc); border-color:#fff; filter:brightness(1.6);}}
+  @keyframes frameLightGlow{0%,100%{box-shadow:0 0 1px var(--fc); filter:brightness(1);}50%{box-shadow:0 0 4px var(--fc), 0 0 6px var(--fc); filter:brightness(1.05);}}
+  .leaderPanel{position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:100000; background:#111; border:2px solid #FFE89A; border-radius:14px; padding:14px; width:330px; color:#fff; max-height:92vh; overflow-y:auto;}
+  .leaderPanel input, .leaderPanel select{width:100%; margin:4px 0; padding:7px; border-radius:8px; border:none; background:#222; color:#fff;}
   .leaderPanel button{width:100%; margin-top:6px; padding:8px; border-radius:8px; border:none; font-weight:bold; cursor:pointer;}
+  .leaderPanel label{font-size:12px; color:#FFE89A; font-weight:bold; display:block; margin-top:8px;}
+  .lpCheck{display:flex; gap:6px; align-items:center; background:#222; padding:6px; border-radius:8px; margin:4px 0; font-size:13px;}
+  .lpCheck input{width:auto !important; margin:0 !important;}
+  .nameBadge{display:inline-flex; gap:1px; align-items:center; margin-left:3px; font-size:10px !important; line-height:1; vertical-align:middle;}
+  .nameBadge .nStar{font-size:10px !important; line-height:1;}
+  .nameBadge .nAnimal{font-size:10px !important; line-height:1;}
+  .uCircle .nameBadge{font-size:9px !important;}
+  .uCircle .nameBadge .nStar, .uCircle .nameBadge .nAnimal{font-size:9px !important;}
+  .cornerDeco{position:absolute; pointer-events:none; font-size:10px; line-height:1; z-index:5; letter-spacing:1px; opacity:0.95;}
+  .cornerTL{top:3px; left:6px;} .cornerTR{top:3px; right:6px;} .cornerBL{bottom:3px; left:6px;} .cornerBR{bottom:3px; right:6px;}
+  .post, .uCircle{position:relative;}
+  .uCircle .cornerDeco{display:none !important;}
   `;
   document.head.appendChild(css);
 })();
 
-function getMyName(){
-  try{
-    if(window.myName) return window.myName;
-    if(window.currentUser) return typeof window.currentUser==='string' ? window.currentUser : (window.currentUser.name||window.currentUser.username||'');
-    if(window.myUser) return window.myUser;
-    var users = Object.keys(getUsers()||{});
-    for(var i=0;i<localStorage.length;i++){
-      var v = localStorage.getItem(localStorage.key(i))||'';
-      for(var j=0;j<users.length;j++){ if(v.indexOf(users[j])>=0 && isLeaderName(users[j])) return users[j]; }
-    }
-    for(var k=0;k<sessionStorage.length;k++){
-      var v2 = sessionStorage.getItem(sessionStorage.key(k))||'';
-      for(var j2=0;j2<users.length;j2++){ if(v2.indexOf(users[j2])>=0 && isLeaderName(users[j2])) return users[j2]; }
-    }
-  }catch(e){}
-  return '';
-}
 function getCustomFrames(){ try{ return JSON.parse(localStorage.getItem('yaarii_custom_frames')||'{}'); }catch(e){ return {}; } }
+function getStyleFor(role){ try{ return JSON.parse(localStorage.getItem(role==='MOD'?'yaarii_mod_style':'yaarii_leader_style')||'{}'); }catch(e){ return {}; } }
 
+function saveFramesToFirebase(allFrames){
+  localStorage.setItem('yaarii_custom_frames', JSON.stringify(allFrames));
+  var fb = getFB();
+  if(fb){ try{ fb.ref('yaarii_custom_frames').set(allFrames); }catch(e){} }
+  else { setTimeout(function(){ var fb2=getFB(); if(fb2){ try{ fb2.ref('yaarii_custom_frames').set(allFrames); }catch(e){} } }, 2000); }
+}
+function saveStyleToFirebase(role, styleObj){
+  localStorage.setItem(role==='MOD'?'yaarii_mod_style':'yaarii_leader_style', JSON.stringify(styleObj));
+  var fb = getFB();
+  if(fb){ try{ fb.ref(role==='MOD'?'yaarii_mod_style':'yaarii_leader_style').set(styleObj); }catch(e){} }
+  else { setTimeout(function(){ var fb2=getFB(); if(fb2){ try{ fb2.ref(role==='MOD'?'yaarii_mod_style':'yaarii_leader_style').set(styleObj); }catch(e){} } }, 2000); }
+}
+
+var _fbStarted = false;
+function startFirebaseListener(){
+  if(_fbStarted) return; _fbStarted = true;
+  var fb = getFB();
+  if(!fb){ setTimeout(function(){ _fbStarted=false; startFirebaseListener(); }, 2000); return; }
+  try{
+    fb.ref('yaarii_custom_frames').on('value', function(snap){
+      var v = snap.val();
+      if(v && typeof v === 'object'){ localStorage.setItem('yaarii_custom_frames', JSON.stringify(v)); applyFrames(); }
+    });
+    fb.ref('yaarii_mod_style').on('value', function(snap){
+      var v = snap.val();
+if(v && typeof v === 'object'){ localStorage.setItem('yaarii_mod_style', JSON.stringify(v)); applyFrames(); try{renderOnline();}catch(e){} applyFrames(); }
+  });
+    fb.ref('yaarii_leader_style').on('value', function(snap){
+      var v = snap.val();
+if(v && typeof v === 'object'){ localStorage.setItem('yaarii_leader_style', JSON.stringify(v)); applyFrames(); try{renderOnline();}catch(e){} applyFrames(); }
+    });
+  }catch(e){}
+}
+startFirebaseListener();
+
+function getMyName(){ try{ if(window.myName) return window.myName; if(window.currentUser) return typeof window.currentUser==='string' ? window.currentUser : (window.currentUser.name||window.currentUser.username||''); if(window.myUser) return window.myUser; var users = Object.keys(getUsers()||{}); for(var i=0;i<localStorage.length;i++){ var v = localStorage.getItem(localStorage.key(i))||''; for(var j=0;j<users.length;j++){ if(v.indexOf(users[j])>=0 && isLeaderName(users[j])) return users[j]; } } for(var k=0;k<sessionStorage.length;k++){ var v2 = sessionStorage.getItem(sessionStorage.key(k))||''; for(var j2=0;j2<users.length;j2++){ if(v2.indexOf(users[j2])>=0 && isLeaderName(users[j2])) return users[j2]; } } }catch(e){} return ''; }
+function getShineAnim(level){ if(level==='0') return 'none'; if(level==='1') return 'frameLightGlow 3s infinite'; if(level==='2') return 'frameModGlow 2.5s infinite'; if(level==='3') return 'frameLeaderGlow 2s infinite'; if(level==='4') return 'frameExtraGlow 1.5s infinite'; return 'frameModGlow 2.5s infinite'; }
+function getCornerSet(special){
+  if(special==='butterfly') return ['🦋✨🦋','🦋🌸🦋','🦋✨🦋','🦋🌸🦋'];
+  if(special==='flower') return ['🌸🌺🌷','🌷🌸🌺','🌺🌷🌸','🌸🌷🌺'];
+  if(special==='heart') return ['❤️💖❤️','💖❤️💖','❤️💕❤️','💖❤️💕'];
+  if(special==='balloon') return ['🎈🎈🎈','🎈✨🎈','🎈🎈🎈','🎈✨🎈'];
+  if(special==='star') return ['⭐🌟⭐','🌟⭐🌟','⭐✨⭐','🌟⭐✨'];
+  if(special==='mix') return ['🦋🌸🎈','❤️⭐🌸','🎈🦋❤️','🌸⭐🦋'];
+  if(special==='crown') return ['👑✨👑','✨👑✨','👑✨👑','✨👑✨'];
+  if(special==='fire') return ['🔥✨🔥','🔥🔥✨','✨🔥🔥','🔥✨🔥'];
+  if(special==='snow') return ['❄️✨❄️','✨❄️✨','❄️✨❄️','✨❄️✨'];
+  return ['','','',''];
+}
+// --- PART 1 END ---
+  // --- FRAMES V58 V13 PART 2 : APPLY + PANEL ---
 function applyFrames(){
 try{
       var starRaw = topScorer(); var trendRaw = topScorer();
       function norm(s){ return String(s || '').toLowerCase().replace(/[^a-z0-9]/gi, ''); }
-      function toNames(arr){
-        if(!arr) return [];
-        return arr.map(function(x){
-          if(typeof x === 'string') return x;
-          if(x && x.name) return x.name;
-          if(x && x.username) return x.username;
-          if(x && x.user) return x.user;
-          return String(x);
-        });
-      }
-      var star = toNames(starRaw);
-      var trend = toNames(trendRaw);
-      var starNorm = star.map(norm);
-      var trendNorm = trend.map(norm);
+      function toNames(arr){ if(!arr) return []; return arr.map(function(x){ if(typeof x === 'string') return x; if(x && x.name) return x.name; if(x && x.username) return x.username; if(x && x.user) return x.user; return String(x); }); }
+      var star = toNames(starRaw); var trend = toNames(trendRaw);
+      var starNorm = star.map(norm); var trendNorm = trend.map(norm);
       var FRAME_COLORS = ['#C4A6FF','#A8E6A1','#A8D8FF','#C0C0C0','#FFC2E0'];
-      var C_ADMIN = '#FFE89A';
-      var C_MOD = '#C4A6FF';
+      var modStyle = getStyleFor('MOD'); var leaderStyle = getStyleFor('LEADER');
+      var C_ADMIN = leaderStyle.color || '#FFE89A';
+      var C_MOD = modStyle.color || '#C4A6FF';
 
-      function paint(el, nm){
+      function addNameBadge(card, nm, styleObj){
+        try{
+          card.querySelectorAll('.nameBadge').forEach(function(x){ x.remove(); });
+          if(!styleObj) return;
+          var animal = styleObj.animal || '';
+          var hasStar = styleObj.star && styleObj.star!=='0' && styleObj.star!==false;
+          if(!animal && !hasStar) return;
+          var starColor = styleObj.starColor || '#FFD700';
+          var badge = document.createElement('span');
+          badge.className = 'nameBadge';
+          var html = '';
+          if(animal) html += '<span class="nAnimal">'+animal+'</span>';
+          if(hasStar) html += '<span class="nStar" style="color:'+starColor+'; text-shadow:0 0 4px '+starColor+';">★</span>';
+          badge.innerHTML = html;
+          var b = card.querySelector('b');
+          if(b && b.parentNode){ b.parentNode.insertBefore(badge, b.nextSibling); return; }
+          var p = card.querySelector('p');
+          if(p) p.appendChild(badge);
+        }catch(e){}
+      }
+      function addCorners(el, special, isOnline){
+        try{
+          el.querySelectorAll('.cornerDeco').forEach(function(x){ x.remove(); });
+          if(isOnline) return;
+          if(!special) return;
+          var sets = getCornerSet(special);
+          var classes = ['cornerTL','cornerTR','cornerBL','cornerBR'];
+          for(var i=0;i<4;i++){ var d = document.createElement('div'); d.className = 'cornerDeco '+classes[i]; d.textContent = sets[i]; el.appendChild(d); }
+        }catch(e){}
+      }
+      function paint(el, nm, isOnline){
         if(!nm || !el) return '';
         var u = getUsers()[nm] || {};
         var isAdmin = (u.role === 'ADMIN' || isLeaderName(nm));
@@ -1065,31 +1148,38 @@ try{
         var idx = starNorm.indexOf(nn);
         if(idx < 0) idx = trendNorm.indexOf(nn);
         el.classList.remove('frame-admin','frame-mod','frame-corner');
+        el.querySelectorAll('.cornerDeco').forEach(function(x){ x.remove(); });
         var custom = getCustomFrames()[nm] || null;
         if(custom){
-          el.style.setProperty('border','2px solid '+(custom.color||'#FFE89A'),'important');
-          el.style.setProperty('box-shadow','0 0 6px '+(custom.color||'#FFE89A')+', 0 0 12px '+(custom.color||'#FFE89A'),'important');
-          el.style.setProperty('animation', custom.shine ? 'frameModGlow 2.5s infinite' : 'none','important');
-          el.style.setProperty('--fc', custom.color||'#FFE89A');
-          el.style.borderRadius = '12px';
+          if(custom.hasFrame){
+            var col = custom.color || '#FFE89A';
+            el.style.setProperty('border','2px solid '+col,'important');
+            el.style.setProperty('box-shadow','0 0 6px '+col+', 0 0 12px '+col,'important');
+            el.style.setProperty('animation', getShineAnim(custom.shineLevel||'2'),'important');
+            el.style.setProperty('--fc', col);
+            el.style.borderRadius = '12px';
+          } else { el.style.border=''; el.style.boxShadow=''; el.style.animation=''; }
+          addCorners(el, custom.special || '', isOnline);
           return 'custom';
         }
         if(isAdmin){
-          el.classList.add('frame-admin');
-          el.style.setProperty('border','2px solid '+C_ADMIN,'important');
-          el.style.setProperty('box-shadow','0 0 6px '+C_ADMIN+', 0 0 12px '+C_ADMIN,'important');
-          el.style.setProperty('animation','frameLeaderGlow 2s infinite','important');
-          el.style.setProperty('--fc',C_ADMIN);
+          var lc = leaderStyle.color || C_ADMIN;
+          el.style.setProperty('border','2px solid '+lc,'important');
+          el.style.setProperty('box-shadow','0 0 6px '+lc+', 0 0 12px '+lc,'important');
+          el.style.setProperty('animation', getShineAnim(leaderStyle.shineLevel||'3'),'important');
+          el.style.setProperty('--fc',lc);
           el.style.borderRadius = '12px';
+          addCorners(el, leaderStyle.special || '', isOnline);
           return 'admin';
         }
         if(isMod){
-          el.classList.add('frame-mod');
-          el.style.setProperty('border','2px solid '+C_MOD,'important');
-          el.style.setProperty('box-shadow','0 0 4px '+C_MOD+', 0 0 8px '+C_MOD,'important');
-          el.style.setProperty('animation','frameModGlow 2.5s infinite','important');
-          el.style.setProperty('--fc',C_MOD);
+          var mc = modStyle.color || C_MOD;
+          el.style.setProperty('border','2px solid '+mc,'important');
+          el.style.setProperty('box-shadow','0 0 4px '+mc+', 0 0 8px '+mc,'important');
+          el.style.setProperty('animation', getShineAnim(modStyle.shineLevel||'2'),'important');
+          el.style.setProperty('--fc',mc);
           el.style.borderRadius = '12px';
+          addCorners(el, modStyle.special || '', isOnline);
           return 'mod';
         }
         if(idx >= 0 && idx < 5){
@@ -1102,13 +1192,13 @@ try{
         }
         return '';
       }
-
       function paintDp(card, nm){
         try{
           if(!card.classList.contains('uCircle')) return;
           var dpDiv = card.querySelector(':scope > div');
           if(!dpDiv) dpDiv = card.querySelector('div');
           if(!dpDiv) return;
+          dpDiv.querySelectorAll('.cornerDeco').forEach(function(x){ x.remove(); });
           var u = getUsers()[nm] || {};
           var isA = (u.role==='ADMIN' || isLeaderName(nm));
           var isM = (u.role==='MODERATOR');
@@ -1116,126 +1206,85 @@ try{
           var ii = starNorm.indexOf(nn); if(ii<0) ii = trendNorm.indexOf(nn);
           var custom = getCustomFrames()[nm] || null;
           if(custom){
-            dpDiv.style.setProperty('border','2px solid '+(custom.color||'#FFE89A'),'important');
-            dpDiv.style.setProperty('box-shadow','0 0 4px '+(custom.color||'#FFE89A'),'important');
+            if(custom.hasFrame){
+              var col2 = custom.color || '#FFE89A';
+              dpDiv.style.setProperty('border','2px solid '+col2,'important');
+              dpDiv.style.setProperty('box-shadow','0 0 4px '+col2+', 0 0 12px '+col2,'important');
+              dpDiv.style.setProperty('animation', getShineAnim(custom.shineLevel||'2'),'important');
+              dpDiv.style.setProperty('--fc', col2);
+            } else { dpDiv.style.border=''; dpDiv.style.boxShadow=''; dpDiv.style.animation=''; }
             return;
           }
           if(isA){
-            dpDiv.style.setProperty('border','2px solid '+C_ADMIN,'important');
-            dpDiv.style.setProperty('box-shadow','0 0 6px '+C_ADMIN+', 0 0 12px '+C_ADMIN,'important');
-            dpDiv.style.setProperty('animation','frameLeaderGlow 2s infinite','important');
+            var lc2 = leaderStyle.color || C_ADMIN;
+            dpDiv.style.setProperty('border','2px solid '+lc2,'important');
+            dpDiv.style.setProperty('box-shadow','0 0 6px '+lc2+', 0 0 12px '+lc2,'important');
+            dpDiv.style.setProperty('animation', getShineAnim(leaderStyle.shineLevel||'3'),'important');
+            dpDiv.style.setProperty('--fc', lc2);
           } else if(isM){
-            dpDiv.style.setProperty('border','2px solid '+C_MOD,'important');
-            dpDiv.style.setProperty('box-shadow','0 0 3px '+C_MOD+', 0 0 6px '+C_MOD,'important');
-            dpDiv.style.setProperty('animation','frameModGlow 2.5s infinite','important');
+            var mc2 = modStyle.color || C_MOD;
+            dpDiv.style.setProperty('border','2px solid '+mc2,'important');
+            dpDiv.style.setProperty('box-shadow','0 0 3px '+mc2+', 0 0 6px '+mc2,'important');
+            dpDiv.style.setProperty('animation', getShineAnim(modStyle.shineLevel||'2'),'important');
+            dpDiv.style.setProperty('--fc', mc2);
           } else if(ii>=0 && ii<5){
             dpDiv.style.setProperty('border','2px solid '+FRAME_COLORS[ii],'important');
             dpDiv.style.setProperty('box-shadow','0 0 3px '+FRAME_COLORS[ii],'important');
             dpDiv.style.setProperty('animation','frameSoft 4s infinite','important');
+            dpDiv.style.setProperty('--fc', FRAME_COLORS[ii]);
           }
         }catch(e){}
       }
-
       document.querySelectorAll('.post').forEach(function(post){
         try{
           var nm = '';
           var b = post.querySelector('b');
-          if(b){
-            var oc = b.getAttribute('onclick') || '';
-            var m = oc.match(/viewUser\('([^']+)'\)/);
-            if(m) nm = m[1];
-            if(!nm && b.textContent) nm = b.textContent.trim();
-          }
-          if(!nm){
-            var allB = post.querySelectorAll('b');
-            for(var bi=0; bi<allB.length; bi++){
-              var oc2 = allB[bi].getAttribute('onclick') || '';
-              var m2 = oc2.match(/viewUser\('([^']+)'\)/);
-              if(m2){ nm = m2[1]; break; }
-            }
-          }
+          if(b){ var oc = b.getAttribute('onclick') || ''; var m = oc.match(/viewUser\('([^']+)'\)/); if(m) nm = m[1]; if(!nm && b.textContent) nm = b.textContent.trim(); }
+          if(!nm){ var allB = post.querySelectorAll('b'); for(var bi=0; bi<allB.length; bi++){ var oc2 = allB[bi].getAttribute('onclick') || ''; var m2 = oc2.match(/viewUser\('([^']+)'\)/); if(m2){ nm = m2[1]; break; } } }
           if(!nm) return;
-          var r = paint(post, nm);
-          if(!r){ post.style.border=''; post.style.boxShadow=''; post.style.animation=''; }
-          var innerDivs = post.querySelectorAll('div');
-          innerDivs.forEach(function(d){
-            if(d.style.border && d.style.border.indexOf('C4A6FF')>=0){
-              d.style.border=''; d.style.boxShadow=''; d.style.animation='';
-            }
-          });
+          var customKeys = Object.keys(getCustomFrames()||{}); for(var ck=0; ck<customKeys.length; ck++){ if(norm(nm)===norm(customKeys[ck])){ nm = customKeys[ck]; break; } }
+          var r = paint(post, nm, false);
+          if(!r){ post.style.border=''; post.style.boxShadow=''; post.style.animation=''; post.querySelectorAll('.cornerDeco').forEach(function(x){ x.remove(); }); }
+          var u2 = getUsers()[nm]||{};
+          var styleForBadge = getCustomFrames()[nm] || (u2.role==='MODERATOR' ? modStyle : (isLeaderName(nm)||u2.role==='ADMIN' ? leaderStyle : null));
+          addNameBadge(post, nm, styleForBadge);
         }catch(e){}
       });
-
       document.querySelectorAll('.onlineBar .uCircle').forEach(function(card){
         try{
           var nm = '';
-          var p = card.querySelector('p');
-          if(p){
-            var clone = p.cloneNode(true);
-            var tags = clone.querySelectorAll('span');
-            tags.forEach(function(s){ s.remove(); });
-            nm = clone.textContent.trim().split('\n')[0].trim();
-          }
-          if(!nm){
-            var bb = card.querySelector('b');
-            if(bb) nm = bb.textContent.trim();
-          }
+          var oc = card.getAttribute('onclick')||'';
+          var mm = oc.match(/viewUser\('([^']+)'\)/);
+          if(mm) nm = mm[1];
+          if(!nm){ var p = card.querySelector('p'); if(p){ nm = p.textContent.trim().split('\n')[0].trim(); } }
+          if(!nm){ var bb = card.querySelector('b'); if(bb) nm = bb.textContent.trim(); }
           if(!nm) return;
-          nm = nm.replace('LEADER','').replace('MODERATOR','').replace('⚡','').replace('★','').trim();
-          if(!getUsers()[nm]) return;
-          paint(card, nm);
+          nm = nm.replace('LEADER','').replace('MODERATOR','').replace('⚡','').replace('★','').replace('⭐','').trim();
+          var customKeys2 = Object.keys(getCustomFrames()||{}); for(var ci=0; ci<customKeys2.length; ci++){ if(norm(nm)===norm(customKeys2[ci])){ nm = customKeys2[ci]; break; } }
+          if(!getUsers()[nm] && !getCustomFrames()[nm]) return;
+          paint(card, nm, true);
           paintDp(card, nm);
+          card.querySelectorAll('.cornerDeco').forEach(function(x){ x.remove(); });
+          var u3 = getUsers()[nm]||{};
+          var styleForBadge2 = getCustomFrames()[nm] || (u3.role==='MODERATOR' ? modStyle : (isLeaderName(nm)||u3.role==='ADMIN' ? leaderStyle : null));
+          addNameBadge(card, nm, styleForBadge2);
         }catch(e){}
       });
-
-      document.querySelectorAll('.uCircle, .post').forEach(function(card){
-        try{
-          var txt = card.innerText || '';
-          if(txt.indexOf('MODERATOR') < 0) return;
-          card.style.setProperty('border','2px solid #C4A6FF','important');
-          card.style.setProperty('box-shadow','0 0 4px #C4A6FF, 0 0 8px #C4A6FF','important');
-          card.style.setProperty('animation','frameModGlow 2.5s infinite','important');
-          card.style.setProperty('--fc','#C4A6FF');
-          if(card.classList.contains('uCircle')){
-            var dp = card.querySelector(':scope > div');
-            if(dp){
-              dp.style.setProperty('border','2px solid #C4A6FF','important');
-              dp.style.setProperty('box-shadow','0 0 3px #C4A6FF, 0 0 6px #C4A6FF','important');
-              dp.style.setProperty('animation','frameModGlow 2.5s infinite','important');
-            }
-          }
-          card.querySelectorAll('.redStarTag').forEach(function(t){
-            t.style.setProperty('background','#C4A6FF','important');
-            t.style.setProperty('box-shadow','0 0 4px #C4A6FF','important');
-          });
-          card.querySelectorAll('.redStar, .redBolt').forEach(function(s){
-            s.style.setProperty('color','#C4A6FF','important');
-          });
-        }catch(e){}
-      });
-
-      // LEADER BUTTON - SIRF PROFILE ME, SIRF OWNER KO - NICHE WALA KHATAM
       try{
-        // Purana neeche wala button ho to hata do
-        document.querySelectorAll('.leaderPowerBtn').forEach(function(x){ x.remove(); });
-        var me = getMyName();
-        // Agar me leader/owner nahi hai to kuch nahi dikhana
-        if(!me || !isLeaderName(me)) return;
-        var profileBox = document.querySelector('.profileView, .userProfile, .modal, [class*="profile"]');
-        if(!profileBox) return;
-        var txt2 = profileBox.innerText || '';
-        // Profile meri apni ho tab hi dikhao, kisi aur ki profile me nahi
-        if(txt2.indexOf(me) < 0) return;
-        if(!profileBox.querySelector('.leaderPowerBtnInProfile')){
-          var b2 = document.createElement('button');
-          b2.className = 'leaderPowerBtnInProfile';
-          b2.textContent = '👑 Leader Power';
-          b2.style.cssText = 'background:#FFE89A;color:#000;font-weight:bold;padding:8px 12px;border-radius:20px;border:none;margin:8px;cursor:pointer;';
-          b2.onclick = function(){ openLeaderPanel(); };
-          profileBox.prepend(b2);
+        var allDivs = document.querySelectorAll('div');
+        for(var di=0; di<allDivs.length; di++){
+          var d = allDivs[di]; var t = d.innerText || '';
+          if(t.indexOf('LEADER PANEL - BAN BY ID')>=0 && t.length < 2000){
+            if(d.querySelector('.leaderPowerBtnInProfile')) break;
+            var b2 = document.createElement('button');
+            b2.className = 'leaderPowerBtnInProfile';
+            b2.textContent = '👑 Leader Power - Frame Studio';
+            b2.style.cssText = 'background:#FFE89A;color:#000;font-weight:bold;padding:10px 14px;border-radius:20px;border:none;margin:8px 0;width:100%;cursor:pointer;box-shadow:0 0 10px #FFE89A;';
+            b2.onclick = function(){ openLeaderPanel(); };
+            d.prepend(b2); break;
+          }
         }
       }catch(e){}
-
     }catch(e){}
 }
 
@@ -1245,15 +1294,36 @@ function openLeaderPanel(){
   var div = document.createElement('div');
   div.className = 'leaderPanel';
   div.innerHTML = `
-    <b>👑 Leader Power - Frame Do</b><br><br>
-    User ka naam:<input id="lpName" placeholder="jese: Zamil">
-    Color:<input id="lpColor" type="color" value="#FFE89A">
-    <select id="lpColorPreset"><option value="#FFE89A">Yellow - Leader</option><option value="#C4A6FF">Purple - Mod</option><option value="#FF6B6B">Red</option><option value="#39FF14">Green</option><option value="#00D5FF">Blue</option><option value="#FF9DE2">Pink</option><option value="#FF8C00">Orange</option><option value="#FFFFFF">White</option></select>
-    Animal:<select id="lpAnimal"><option value="">Koi Animal Nahi</option><option value="🦁">🦁 Sher</option><option value="🐅">🐅 Tiger</option><option value="🐍">🐍 Saanp</option><option value="🐘">🐘 Hathi</option><option value="🦅">🦅 Eagle</option><option value="🐺">🐺 Bheriya</option><option value="🦄">🦄 Unicorn</option><option value="🐉">🐉 Dragon</option></select>
-    Lightning / Shine:<select id="lpShine"><option value="1">Tez Lightning + Shine</option><option value="0">Simple Frame</option></select>
-    Star:<select id="lpStar"><option value="1">⭐ Permanent Star Do</option><option value="0">Star Nahi</option></select>
-    <button id="lpSave" style="background:#FFE89A;color:#000;">Save Karo</button>
-    <button id="lpRemove" style="background:#333;color:#fff;">Iska Frame Hatao</button>
+    <b>👑 Leader Power - Frame Studio</b><br><span style="font-size:11px;color:#aaa;">Firebase - Sab ko nazar aayega</span><br><br>
+    <label>User ka naam</label><input id="lpName" placeholder="jese: Ali">
+    <div class="lpCheck"><input type="checkbox" id="chkFrame" checked> 🖼️ Frame dena hai?</div>
+    <label>Frame ka Color</label><input id="lpColor" type="color" value="#FFE89A">
+    <select id="lpColorPreset"><option value="#FFE89A">Yellow</option><option value="#FF0000">Pure Red</option><option value="#FF1493">Deep Pink</option><option value="#00FF00">Neon Green</option><option value="#00D5FF">Sky Blue</option><option value="#FF8C00">Orange</option><option value="#FFD700">Gold</option><option value="#FF00FF">Magenta</option><option value="#00FFFF">Cyan</option><option value="#FFFFFF">White</option></select>
+    <label>✨ Shine / Lightning</label><select id="lpShineLevel"><option value="1">1 - Halki</option><option value="2" selected>2 - Normal</option><option value="3">3 - Tez Lightning</option><option value="4">4 - Extra Tez Chamak</option><option value="0">0 - Koi Shine Nahi</option></select>
+    <div class="lpCheck"><input type="checkbox" id="chkStar" checked> ⭐ Star dena hai?</div>
+    <label>Star ka Color ★</label><input id="lpStarColor" type="color" value="#FFD700">
+    <select id="lpStar"><option value="1">★ Star Do</option><option value="0">Star Nahi</option></select>
+    <div class="lpCheck"><input type="checkbox" id="chkAnimal" checked> 🐾 Animal dena hai?</div>
+    <label>Animal - Naam ke Sath Chota Sa</label><select id="lpAnimal"><option value="">Koi Animal Nahi</option><option value="🦁">🦁 Sher</option><option value="🐅">🐅 Tiger</option><option value="🐍">🐍 Saanp</option><option value="🐘">🐘 Hathi</option><option value="🦅">🦅 Eagle</option><option value="🐺">🐺 Bheriya</option><option value="🦄">🦄 Unicorn</option><option value="🐉">🐉 Dragon</option><option value="🐱">🐱 Billi</option><option value="🐶">🐶 Kutta</option><option value="🦚">🦚 Mor</option><option value="🐴">🐴 Ghora</option><option value="🐰">🐰 Khargosh</option><option value="🐼">🐼 Panda</option><option value="🦋">🦋 Titli</option><option value="🐯">🐯 Cheeta</option><option value="🦊">🦊 Lomri</option><option value="🐻">🐻 Bhalu</option><option value="🐬">🐬 Dolphin</option></select>
+    <div class="lpCheck"><input type="checkbox" id="chkSpecial" checked> 🦋 Special - Sirf Post me</div>
+    <label>Special Frame - 4 Corner - Sirf Post</label><select id="lpSpecial"><option value="">Kuch Nahi</option><option value="butterfly">🦋 Butterfly</option><option value="flower">🌸 Flower</option><option value="heart">❤️ Dil Wala</option><option value="balloon">🎈 Balloon Wala</option><option value="star">⭐ Star Wala</option><option value="mix">🦋🌸❤️ Mix</option><option value="crown">👑 Crown Wala</option><option value="fire">🔥 Aag Wala</option><option value="snow">❄️ Baraf Wala</option></select>
+    <button id="lpSave" style="background:#FFE89A;color:#000;">✅ Save Karo - Sab Ko Nazar Aayega</button>
+    <button id="lpRemove" style="background:#333;color:#fff;">❌ Iska Sab Hatao</button>
+    <hr style="border:1px solid #333;">
+    <b style="color:#C4A6FF;">🎨 MODERATOR STYLE</b><br>
+    <label>Mod - Color</label><input id="lpModColor" type="color" value="${(getStyleFor('MOD').color||'#C4A6FF')}">
+    <label>Mod - Shine</label><select id="lpModShine"><option value="1">1 Halki</option><option value="2" selected>2 Normal</option><option value="3">3 Tez</option><option value="4">4 Extra Tez</option><option value="0">0 Koi Nahi</option></select>
+    <label>Mod - Star Color</label><input id="lpModStarColor" type="color" value="${(getStyleFor('MOD').starColor||'#FFD700')}">
+    <label>Mod - Animal</label><select id="lpModAnimal"><option value="">Koi Nahi</option><option value="🦁">🦁 Sher</option><option value="🐅">🐅 Tiger</option><option value="🦋">🦋 Titli</option><option value="👑">👑 Crown</option></select>
+    <label>Mod - Special - Sirf Post</label><select id="lpModSpecial"><option value="">Kuch Nahi</option><option value="butterfly">🦋 Butterfly</option><option value="flower">🌸 Flower</option><option value="heart">❤️ Dil</option><option value="balloon">🎈 Balloon</option><option value="star">⭐ Star</option><option value="mix">Mix</option></select>
+    <button id="lpModSave" style="background:#C4A6FF;color:#000;">Moderator Save Karo - Sab Ko</button>
+    <b style="color:#FFE89A;">🎨 LEADER STYLE</b><br>
+    <label>Leader - Color</label><input id="lpLeaderColor" type="color" value="${(getStyleFor('LEADER').color||'#FFE89A')}">
+    <label>Leader - Shine</label><select id="lpLeaderShine"><option value="1">1 Halki</option><option value="2">2 Normal</option><option value="3" selected>3 Tez</option><option value="4">4 Extra Tez</option><option value="0">0 Koi Nahi</option></select>
+    <label>Leader - Star Color</label><input id="lpLeaderStarColor" type="color" value="${(getStyleFor('LEADER').starColor||'#FFD700')}">
+    <label>Leader - Animal</label><select id="lpLeaderAnimal"><option value="">Koi Nahi</option><option value="🦁">🦁 Sher</option><option value="👑">👑 Crown</option><option value="🦅">🦅 Eagle</option><option value="🐉">🐉 Dragon</option><option value="🦋">🦋 Titli</option></select>
+    <label>Leader - Special - Sirf Post</label><select id="lpLeaderSpecial"><option value="">Kuch Nahi</option><option value="butterfly">🦋 Butterfly</option><option value="flower">🌸 Flower</option><option value="heart">❤️ Dil</option><option value="balloon">🎈 Balloon</option><option value="star">⭐ Star</option><option value="mix">Mix</option></select>
+    <button id="lpLeaderSave" style="background:#FFE89A;color:#000;">Leader Save Karo - Sab Ko</button>
     <button id="lpClose" style="background:#444;color:#fff;">Band Karo</button>
   `;
   document.body.appendChild(div);
@@ -1262,55 +1332,40 @@ function openLeaderPanel(){
     var n = document.getElementById('lpName').value.trim();
     if(!n){ alert('Naam likho pehle'); return; }
     var all = getCustomFrames();
-    all[n] = {color: document.getElementById('lpColor').value, animal: document.getElementById('lpAnimal').value, shine: document.getElementById('lpShine').value==='1', star: document.getElementById('lpStar').value==='1'};
-    localStorage.setItem('yaarii_custom_frames', JSON.stringify(all));
-    alert(n + ' ko frame de diya!'); div.remove(); applyFrames();
+    var old = all[n] || {};
+    var nw = {};
+    if(document.getElementById('chkFrame').checked){ nw.hasFrame = true; nw.color = document.getElementById('lpColor').value; nw.shineLevel = document.getElementById('lpShineLevel').value; nw.shine = document.getElementById('lpShineLevel').value!=='0'; }
+    else { nw.hasFrame = old.hasFrame || false; nw.color = old.color; nw.shineLevel = old.shineLevel; }
+    if(document.getElementById('chkStar').checked){ nw.star = document.getElementById('lpStar').value; nw.starColor = document.getElementById('lpStarColor').value; }
+    else { nw.star = old.star; nw.starColor = old.starColor; }
+    if(document.getElementById('chkAnimal').checked){ nw.animal = document.getElementById('lpAnimal').value; }
+    else { nw.animal = old.animal; }
+    if(document.getElementById('chkSpecial').checked){ nw.special = document.getElementById('lpSpecial').value; }
+    else { nw.special = old.special; }
+    all[n] = nw;
+    saveFramesToFirebase(all);
+    alert(n + ' ko de diya! Ab sab ko nazar aayega 🎉'); div.remove(); applyFrames();
   };
   document.getElementById('lpRemove').onclick = function(){
     var n = document.getElementById('lpName').value.trim();
     var all = getCustomFrames(); delete all[n];
-    localStorage.setItem('yaarii_custom_frames', JSON.stringify(all));
-    alert(n + ' ka frame hata diya'); div.remove(); applyFrames();
+    saveFramesToFirebase(all);
+    alert(n + ' ka sab hata diya - sab ke paas se hat jayega'); div.remove(); applyFrames();
+  };
+  document.getElementById('lpModSave').onclick = function(){
+    var s = {color: document.getElementById('lpModColor').value, shineLevel: document.getElementById('lpModShine').value, star: '1', starColor: document.getElementById('lpModStarColor').value, animal: document.getElementById('lpModAnimal').value, special: document.getElementById('lpModSpecial').value, hasFrame: true};
+    saveStyleToFirebase('MOD', s);
+alert('Moderator style save - sab ko nazar aayega!'); applyFrames(); try{renderOnline();}catch(e){} applyFrames();
+  };
+  document.getElementById('lpLeaderSave').onclick = function(){
+    var s2 = {color: document.getElementById('lpLeaderColor').value, shineLevel: document.getElementById('lpLeaderShine').value, star: '1', starColor: document.getElementById('lpLeaderStarColor').value, animal: document.getElementById('lpLeaderAnimal').value, special: document.getElementById('lpLeaderSpecial').value, hasFrame: true};
+    saveStyleToFirebase('LEADER', s2);
+alert('Leader style save - sab ko nazar aayega!'); applyFrames(); try{renderOnline();}catch(e){} applyFrames();
   };
   document.getElementById('lpClose').onclick = function(){ div.remove(); };
 }
-applyFrames();
-setInterval(applyFrames, 500);
-// --- FRAMES FINAL V58 FIXED V5 END ---
-      
 
-
-      
-    
-    // POINT 37 - INBOX Reply - Inbox me Reply, wahin se reply jaye, uske inbox me bhi jaye
-  function addInboxReply(){
-    try{
-      document.querySelectorAll('#notifList > div, #inboxList > div, #notifList .card, #inboxList .card').forEach(function(card){
-        try{
-          if(card.dataset.replyDone === '1') return;
-          var txt = card.innerText||'';
-          var sender = (txt.split('\n')[0]||'').trim().split(' ')[0];
-          if(!sender || sender.length < 2) return;
-          card.dataset.replyDone = '1';
-          var wrap = document.createElement('div');
-          wrap.style = 'display:flex;gap:6px;margin-top:6px';
-          wrap.innerHTML = '<input placeholder="Reply '+sender+' ko..." style="flex:1;padding:8px;border-radius:10px;border:1px solid #FFD700;background:#111;color:#fff">'
-            + '<button type="button" style="background:#FFD700;color:#000;border:none;border-radius:10px;padding:8px 12px;font-weight:800">↩️ Reply</button>';
-          card.appendChild(wrap);
-          var btn = wrap.querySelector('button');
-          btn.onclick = function(){
-            try{
-              var inp = wrap.querySelector('input');
-              var msg = inp.value.trim(); if(!msg) return;
-              if(window.pushInbox) pushInbox(sender,{from:cur,text:'↩️ '+cur+' ne reply kiya: '+msg,type:'reply'});
-              showMsg(sender+' ko Reply bhej diya ✅'); inp.value='';
-            }catch(e){}
-          };
-        }catch(e){}
-      });
-    }catch(e){}
-  }
-
+// --- PART 2 END ---
   // POINT 39 - FUN hatao, uski jagah Theme Badlo
   function openTheme44(){
     try{
@@ -1480,7 +1535,7 @@ setInterval(applyFrames, 500);
       + ".pBtns button::before,.pBtns button::after{content:none!important;display:none!important}"
       + ".post{border-radius:14px!important}"
       + ".frame-admin{border:3px solid #FFD700!important;box-shadow:0 0 12px #FFD700,0 0 22px #FFE600,0 0 32px #FFD700!important}"
-      + ".frame-mod{border:3px solid #FF0000!important;box-shadow:0 0 12px #FF0000,0 0 22px #FF2D55,0 0 32px #FF0000!important}"
+      + ".frame-mod{border:3px solid #C4A6FF !important; box-shadow:0 0 12px #C4A6FF !important}"
       + ".v44cmt{display:flex!important;gap:7px!important;align-items:flex-start!important;margin-top:6px!important}"
       + ".v44cmtDp{width:26px!important;height:26px!important;border-radius:50%!important;background:#FFD700!important;color:#000!important;display:flex!important;align-items:center!important;justify-content:center!important;font-weight:900!important;font-size:12px!important;flex-shrink:0!important;object-fit:cover!important}";
     document.head.appendChild(st);
@@ -1559,20 +1614,33 @@ function openPvtChat(withUser){
   if(_pvtPairOld && _pvtPairOld!==pair){ try{ db.ref('pvt_chat/'+_pvtPairOld).off(); }catch(e){} }
   _pvtPairOld=pair;
   db.ref('pvt_chat/'+pair).off();
-  db.ref('pvt_chat/'+pair).on('value',function(snap){
-    var val=snap.val()||{}; var arr=Object.values(val).sort(function(a,b){return (a.time||0)-(b.time||0)});
-    var el=document.getElementById('pvtBox');
-    if(!arr.length){ el.innerHTML='<p style="text-align:center;color:#888;padding:20px">Chat shuru ho gayi - pehla message bhejo! 🔒<br><span style="font-size:11px">Kisi bhi msg pe tap karo to Reply kar sakte ho</span></p>'; return; }
-    el.innerHTML=arr.map(function(m){
-      var mine=m.from===cur;
-      var safe=(m.text||'').replace(/'/g,"\\'");
-      var replyHtml=m.reply?'<div style="background:rgba(0,0,0,0.25);border-left:3px solid #FFD700;padding:6px 8px;border-radius:6px;font-size:11px;margin-bottom:6px;color:#FFD700"><b>'+m.reply.from+':</b> '+m.reply.text+'</div>':'';
-      if(mine) return '<div style="display:flex;justify-content:flex-end"><div onclick="pvtReplyTo(\''+safe+'\',\''+(m.from||'')+'\')" style="max-width:82%;background:#6B4226;color:#fff;padding:10px 12px;border-radius:16px 16px 4px 16px;cursor:pointer"><b style="font-size:11px;display:block;text-align:right;color:#FFD700">You</b>'+replyHtml+'<span style="font-size:14px;line-height:1.4;display:block;color:#fff">'+(m.text||'')+'</span><span style="font-size:10px;color:#FFD700;display:block;text-align:right;margin-top:4px">'+pvtTime(m.time)+' ✓✓</span><span style="font-size:9px;color:#ddd;display:block;text-align:center;margin-top:2px">Tap to Reply ↩️</span></div></div>';
-      else return '<div style="display:flex;justify-content:flex-start"><div onclick="pvtReplyTo(\''+safe+'\',\''+(m.from||'')+'\')" style="max-width:82%;background:#2A2F33;color:#fff;padding:10px 12px;border-radius:16px 16px 16px 4px;cursor:pointer"><b style="font-size:11px;display:block;color:#FFD700">'+(m.from||'')+'</b>'+replyHtml+'<span style="font-size:14px;line-height:1.4;display:block">'+(m.text||'')+'</span><span style="font-size:10px;opacity:.6;display:block;text-align:right;margin-top:4px">'+pvtTime(m.time)+'</span><span style="font-size:9px;color:#aaa;display:block;text-align:center;margin-top:2px">Tap to Reply ↩️</span></div></div>';
-    }).join('');
-    el.scrollTop=el.scrollHeight;
-  });
-}
+var el = document.getElementById('pvtBox');
+el.innerHTML = '';
+db.ref('pvt_chat/'+pair).limitToLast(1000).on('child_added', function(snap){
+  var m = snap.val(); m._key = snap.key;
+  if(document.getElementById('msg-'+m._key)) return;
+  var mine = m.from === cur;
+  var safe = (m.text||'').replace(/'/g,"\\'");
+  var replyHtml = m.reply ? '<div style="background:rgba(0,0,0,0.25);border-left:3px solid #FFD700;padding:6px 8px;border-radius:6px;font-size:11px;margin-bottom:6px;color:#FFD700"><b>'+m.reply.from+':</b> '+m.reply.text+'</div>' : '';
+  var picHtml = '';
+  if(m.pic){
+    if(m.pic.indexOf('.mp4')>-1 || m.pic.indexOf('/video/')>-1){
+      picHtml = '<video src="'+m.pic+'" controls style="width:100%;border-radius:12px;margin-top:6px"></video>';
+    } else {
+      picHtml = '<img src="'+m.pic+'" loading="lazy" style="width:100%;border-radius:12px;margin-top:6px">';
+    }
+  }
+  var div = document.createElement('div');
+  div.id = 'msg-'+m._key;
+  div.style.display = 'flex';
+  div.style.justifyContent = mine ? 'flex-end' : 'flex-start';
+  div.style.margin = '4px 0';
+  // REPLY ke liye msg pe tap karo, DELETE ke liye button dabao
+  div.innerHTML = '<div onclick="pvtReplyTo(\''+safe+'\',\''+(m.from||'')+'\')" style="max-width:80%;padding:10px 14px;border-radius:18px;font-size:15px;cursor:pointer;background:'+(mine ? '#0084FF;color:#fff' : '#2A2F33;color:#fff')+'">'+replyHtml+(m.text||'')+picHtml+'<div style="font-size:10px;opacity:.6;text-align:right;margin-top:4px">'+new Date(m.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'</div><div style="font-size:10px;opacity:.7;text-align:center;margin-top:4px">Tap to Reply ↩️</div>'+(mine ? '<button onclick="event.stopPropagation();deletePvtMsg(\''+m._key+'\')" style="background:#FF2D55;color:#fff;border:none;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:bold;margin-top:6px;width:100%;cursor:pointer">🗑️ DELETE</button>' : '')+'</div>';
+  el.appendChild(div);
+  el.scrollTop = el.scrollHeight;
+});
+  }
 function restorePvtChat(){
   try{
     var last=localStorage.getItem('lastPvtChat');
@@ -1608,22 +1676,562 @@ function clearPvtOnLeave(byUser){
   document.getElementById('pvtBox').innerHTML='<p style="text-align:center;color:#888;padding:20px">'+byUser+' ne chat Leave kar di 🚪<br>Sari chat delete ho gayi</p>';
   document.getElementById('pvtTo').value='';
 }
-function sendPvtMsg(){
+function deletePvtMsg(key){
+  if(!key || !_pvtWith) return;
+  if(!confirm('Ye Pic / Video / Msg delete karna hai? Dono taraf se delete ho jayega.')) return;
+  var pair = pvtPair(cur, _pvtWith);
+  db.ref('pvt_chat/'+pair+'/'+key).remove();
+  showMsg('Delete ho gaya 🗑️');
+}
+  function sendPvtMsg(){
   if(!_pvtWith){ showMsg('Pehle kisi ko Invite bhejo ya Accept karo'); return; }
-  var txt=document.getElementById('pvtText').value.trim(); if(!txt) return;
+  var txt=document.getElementById('pvtText').value.trim();
+  var f=(typeof _pvtFileObj!=='undefined' && _pvtFileObj) ? _pvtFileObj : (document.getElementById('pvtFile') ? document.getElementById('pvtFile').files[0] : null);
+  if(!txt && !f){ showMsg('Pehle Pic/Video select karo ya Text likho'); return; }
   var pair=pvtPair(cur,_pvtWith);
-  var data={from:cur,to:_pvtWith,text:txt,time:Date.now()};
-  if(_pvtReply) data.reply=_pvtReply;
-  db.ref('pvt_chat/'+pair).push(data);
-  pushInbox(_pvtWith,{from:cur,text:'🔒 Private: '+txt,type:'pvt'});
-  document.getElementById('pvtText').value=''; pvtCancelReply();
+  var doSend=function(picUrl){
+    var data={from:cur,to:_pvtWith,text:txt,time:Date.now()};
+    if(picUrl) data.pic=picUrl;
+    if(_pvtReply) data.reply=_pvtReply;
+    db.ref('pvt_chat/'+pair).push(data);
+    pushInbox(_pvtWith,{from:cur,text: picUrl ? '🔒 Private: 📷 Photo/Video bheji' : '🔒 Private: '+txt,type:'pvt'});
+    document.getElementById('pvtText').value=''; if(document.getElementById('pvtFile')) document.getElementById('pvtFile').value=''; _pvtFileObj=null; pvtCancelReply();
+    showMsg('1on1 me bhej di ✅');
+  };
+  if(f){ showMsg('⏳ 1on1 Pic/Video upload ho rahi hai...'); uploadToCloudinary(f,function(url){ if(!url){ showMsg('❌ Upload fail - dobara try karo, choti file lagao'); return; } doSend(url); }); } else { doSend(''); }
 }
 // Auto-start invites + accepted check + leave check
-setTimeout(function(){ try{ loadPvtInvites(); restorePvtChat(); db.ref('pvt_accept/'+cur).on('child_added',function(snap){ var v=snap.val(); if(v&&v.status==='accepted'){ openPvtChat(v.from); showMsg(v.from+' ne Invite Accept kar liya ✅'); } }); db.ref('pvt_leave/'+cur).on('child_added',function(snap){ var v=snap.val(); if(v&&v.from){ clearPvtOnLeave(v.from); showMsg(v.from+' ne chat Leave kar di 🚪'); db.ref('pvt_leave/'+cur+'/'+snap.key).remove(); } }); }catch(e){} },1500);
+setTimeout(function(){ try{ loadPvtInvites(); restorePvtChat(); db.ref('pvt_accept/'+cur).on('child_added',function(snap){ var v=snap.val(); if(v&&v.status==='accepted'){ openPvtChat(v.from); showMsg(v.from+' ne Invite Accept kar liya ✅'); db.ref('pvt_accept/'+cur+'/'+snap.key).remove(); } }); db.ref('pvt_leave/'+cur).on('child_added',function(snap){ var v=snap.val(); if(v&&v.from){ clearPvtOnLeave(v.from); showMsg(v.from+' ne chat Leave kar di 🚪'); db.ref('pvt_leave/'+cur+'/'+snap.key).remove(); } }); }catch(e){} },100);
+// --- FIX V14 - SIRF YE LAGAO, PURANA V13 MAT CHHERO ---
+// 1. Firebase - wahi wala db use karo jo Line 140 pe bana hai
+function getFB(){ return window.db || null; }
+function getCustomFrames(){ try{ return window.__framesCache || JSON.parse(localStorage.getItem('yaarii_custom_frames')||'{}'); }catch(e){ return {}; } }
+function getStyleFor(role){ try{ if(role==='MOD') return window.__modStyle || JSON.parse(localStorage.getItem('yaarii_mod_style')||'{}'); return window.__leaderStyle || JSON.parse(localStorage.getItem('yaarii_leader_style')||'{}'); }catch(e){ return {}; } }
+
+// 2. Firebase se live suno - sahi db se
+try{
+  db.ref('yaarii_custom_frames').on('value', function(s){ window.__framesCache = s.val()||{}; localStorage.setItem('yaarii_custom_frames', JSON.stringify(window.__framesCache)); });
+  db.ref('yaarii_mod_style').on('value', function(s){ window.__modStyle = s.val()||{}; localStorage.setItem('yaarii_mod_style', JSON.stringify(window.__modStyle)); });
+  db.ref('yaarii_leader_style').on('value', function(s){ window.__leaderStyle = s.val()||{}; localStorage.setItem('yaarii_leader_style', JSON.stringify(window.__leaderStyle)); });
+}catch(e){}
+
+// 3. Save - sahi db me
+function saveFramesToFirebase(all){ localStorage.setItem('yaarii_custom_frames', JSON.stringify(all)); window.__framesCache=all; try{ db.ref('yaarii_custom_frames').set(all); }catch(e){} }
+function saveStyleToFirebase(role, obj){ localStorage.setItem(role==='MOD'?'yaarii_mod_style':'yaarii_leader_style', JSON.stringify(obj)); if(role==='MOD') window.__modStyle=obj; else window.__leaderStyle=obj; try{ db.ref(role==='MOD'?'yaarii_mod_style':'yaarii_leader_style').set(obj); }catch(e){} }
+
+// 4. Moderator wapis PURPLE - red wala override khatam
+try{
+  var st2=document.createElement('style'); st2.innerHTML=".frame-mod{border:3px solid #C4A6FF !important; box-shadow:0 0 12px #C4A6FF, 0 0 22px #B388FF !important}"; document.head.appendChild(st2);
+  // Firebase me bhi mod ko purple set kar do - ek baar  
+
+}catch(e){}
+
+// 5. Pic/Video khaali post BAN - agar upload fail to post hi mat banao
+var _oldAddPost = addPost;
+addPost = function(){
+  var f=document.getElementById('postPic').files[0];
+  if(f && f.size > 50*1024*1024){ showMsg('Video 50MB se bara hai!'); return; }
+  // upload wale function ko patch: agar url khaali aaye to post mat banao
+  var _oldUpload = uploadToCloudinary;
+  uploadToCloudinary = function(file, cb){
+    _oldUpload(file, function(url){
+      if(!url && file){ showMsg('Upload fail - post nahi bana, dobara try karo'); document.getElementById('postPic').value=''; return; }
+      cb(url);
+    });
+    uploadToCloudinary = _oldUpload;
+  };
+  _oldAddPost();
+};
+// ONLINE - GREEN DOT WALA
+function goOnline(){
+  if(!cur) return;
+  var r = db.ref('users_online/'+cur);
+  r.set({online:true, lastSeen:Date.now()});
+  r.onDisconnect().set({online:false, lastSeen:Date.now()});
+}
+setTimeout(goOnline, 500);
+// TYPING WALA
+function sendTyping(){
+  if(!_pvtWith) return;
+  db.ref('pvt_typing/'+pvtPair(cur,_pvtWith)+'/'+cur).set(Date.now());
+  clearTimeout(window._typingT);
+  window._typingT = setTimeout(function(){
+    db.ref('pvt_typing/'+pvtPair(cur,_pvtWith)+'/'+cur).remove();
+  }, 2000);
+}
+// TYPING DIKHANE WALA
+function listenTyping(){
+  if(!_pvtWith) return;
+  db.ref('pvt_typing/'+pvtPair(cur,_pvtWith)).on('value', function(snap){
+    var v = snap.val() || {};
+    var show = false;
+    Object.keys(v).forEach(function(k){ if(k !== cur) show = true; });
+    var t = document.getElementById('pvtTyping');
+    if(t) t.style.display = show ? 'block' : 'none';
+  });
+}
 </script>
 <script>
+// FINAL - Cache foran + Fresh aate hi update
+(function(){
+  try{ var u=JSON.parse(localStorage.getItem('y_users_cache')||'{}'); if(u && Object.keys(u).length>0) window.G.users=u; }catch(e){}
+  try{ var p=JSON.parse(localStorage.getItem('y_posts_cache')||'{}'); if(p && Object.keys(p).length>0){ window.G.posts=p; window.G.postsArr=Object.keys(p).map(function(k){var v=p[k]; v._key=k; return v;}); } }catch(e){}
+  setTimeout(function(){ try{ if(window.cur){ renderOnline(); loadFeed(); } }catch(e){} }, 100);
+  setInterval(function(){
+    try{
+      if(window.G && window.G.users && Object.keys(window.G.users).length>10){ localStorage.setItem('y_users_cache', JSON.stringify(window.G.users)); }
+      if(window.G && window.G.posts && Object.keys(window.G.posts).length>0){ localStorage.setItem('y_posts_cache', JSON.stringify(window.G.posts)); }
+    }catch(e){}
+  }, 3000);
+})();
+</script>
 <script>
-
+setInterval(function(){var p=document.getElementById('page-profile');if(!p||p.classList.contains('hidden')||!(isLeaderName(cur)||isMrsLeader(cur)||cur==='Queen_0f_Sindh')||document.getElementById('soBtn'))return;var off=G.users[cur]&&G.users[cur].showOnline===false;var b=document.createElement('button');b.id='soBtn';b.className='btnGold';b.style.cssText='width:92%;margin:12px auto;display:block;padding:14px;font-size:15px';b.innerText=off?'⚪ Active Status OFF hai - ON karne ke liye dabao':'🟢 Active Status ON hai - OFF karne ke liye dabao';b.onclick=function(){toggleShowOnline();setTimeout(function(){b.remove()},500)};p.appendChild(b)},1000);
+</script>
+<script>
+// LUDO FULL FINAL FIX DP - ghar me DP, dice chipka, room choro, bari skip
+(function(){
+  var COLORS=['#FF2D55','#7CFC00','#FFD700','#00D5FF'];
+  var NAMES=['🔴 Red','🟢 Green','🟡 Yellow','🔵 Blue'];
+  var OFFSET=[0,13,26,39], SAFE=[0,8,13,21,26,34,39,47];
+  var PATH=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
+  var HOME=[[[7,1],[7,2],[7,3],[7,4],[7,5]],[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]],[[13,7],[12,7],[11,7],[10,7],[9,7]]];
+  var btn=document.createElement('button');
+  btn.innerText='🎲';btn.title='Ludo khelo';
+  btn.style.cssText='background:none;border:none;font-size:26px;cursor:pointer;padding:0 4px;vertical-align:middle;line-height:1';
+  function placeBtn(){
+    if(document.body.contains(btn)&&btn.parentNode!==document.body)return;
+    var els=document.querySelectorAll('button,span,div,a');
+    for(var i=0;i<els.length;i++){
+      var t=(els[i].textContent||'').trim();
+      if(els[i].children.length===0&&(t==='🏆'||t==='🔍')){els[i].parentNode.insertBefore(btn,els[i]);return}
+    }
+    btn.style.cssText='position:fixed;top:74px;right:150px;z-index:9999;background:none;border:none;font-size:26px;cursor:pointer';
+    document.body.appendChild(btn);
+  }
+  placeBtn();setInterval(placeBtn,2000);
+  var box=document.createElement('div');
+  box.style.cssText='display:none;position:fixed;inset:0;z-index:10002;background:#000;text-align:center;padding:8px 8px 140px;overflow:auto';
+  box.innerHTML='<div id="ldLobby">'
+    +'<h3 style="color:#FFD700;margin:6px">🎲 Ludo Challenge</h3>'
+    +'<input id="ldBet" type="number" placeholder="Bet points, maslan 100" style="width:80%;padding:10px;margin:5px;border-radius:10px"><br>'
+    +'<button id="ldCreate" style="margin:6px;padding:10px 20px;background:#FFD700;border:none;border-radius:20px;font-weight:bold">➕ Room Banao</button>'
+    +'<button onclick="ldCloseBox()" style="margin:6px;padding:10px 20px;background:#FF2D55;color:#fff;border:none;border-radius:20px;font-weight:bold">✖ Band</button>'
+    +'<div id="ldList" style="color:#fff"></div></div>'
+    +'<div id="ldGame" style="display:none">'
+    +'<div id="ldTop" style="color:#FFD700;font-weight:bold;font-size:15px;padding:6px"></div>'
+    +'<div id="ldPlayers" style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap"></div>'
+    +'<div id="ldBoard" style="position:relative;width:300px;height:300px;margin:8px auto;background:#fff;border:3px solid #FFD700;border-radius:12px;overflow:hidden"></div>'
+    +'</div>'
+    +'<div style="position:fixed;left:0;right:0;bottom:0;background:#111;border-top:2px solid #FFD700;padding:8px;z-index:10003;text-align:center">'
+    +'<span id="ldDice" style="font-size:34px;vertical-align:middle"></span> '
+    +'<span id="ldInfo" style="color:#fff;font-weight:bold"></span></div>';
+  document.body.appendChild(box);
+  window.ldCloseBox=function(){box.style.display='none'};
+  btn.onclick=function(){box.style.display='block';listen();if(lastAll)render(lastAll)};
+  function myPoints(){return Number((G.users[cur]||{}).points)||0}
+  function addPoints(name,amt){db.ref('users/'+name+'/points').transaction(function(p){return (Number(p)||0)+amt})}
+  function getRoom(){try{return localStorage.getItem('ldRoom_'+cur)||''}catch(e){return ''}}
+  function setRoom(id){try{id?localStorage.setItem('ldRoom_'+cur,id):localStorage.removeItem('ldRoom_'+cur)}catch(e){}}
+  function ldOffline(name){var u=G.users[name]||{};return (Date.now()-(u.lastSeen||0))>2*60*1000}
+  function dpOf(name){var u=G.users[name]||{};var d=u.dp||u.photo||u.pic||u.avatar||u.image||'';return d&&d.length>10?d:''}
+  document.getElementById('ldCreate').onclick=function(){
+    var bet=parseInt(document.getElementById('ldBet').value)||0;
+    if(bet<10){alert('Kam az kam 10 points ki bet lagao');return}
+    if(bet>myPoints()){alert('Tumhare pas itne points nahi hain');return}
+    addPoints(cur,-bet);
+    var ref=db.ref('ludoRooms').push({host:cur,bet:bet,status:'waiting',players:[cur],pos:[-1],turn:0,dice:0,time:Date.now()});
+    setRoom(ref.key);if(lastAll)render(lastAll);
+  };
+  var listening=false,animPos=null,rolling=false,lastAll=null;
+  function drawBoard(r){
+    var h='',i,j,C=20,corners=[[0,0],[0,9],[9,9],[9,0]];
+    for(i=0;i<4;i++){
+      var pname=r&&r.players[i]?r.players[i]:'';
+      var dp=pname?dpOf(pname):'';
+      var isTurn=r&&r.status==='playing'&&r.turn===i;
+      h+='<div style="position:absolute;left:'+(corners[i][1]*C)+'px;top:'+(corners[i][0]*C)+'px;width:120px;height:120px;background:'+COLORS[i]+'">'
+        +'<div style="position:absolute;left:14px;top:10px;width:92px;height:100px;background:#000;border-radius:12px;text-align:center;padding-top:6px;box-sizing:border-box;'+(isTurn?'box-shadow:0 0 16px #FFD700;border:3px solid #FFD700':'border:2px solid rgba(255,255,255,.6)')+'">';
+      if(pname){
+        h+=dp?'<img src="'+dp+'" style="width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid '+COLORS[i]+'">'
+          :'<div style="width:58px;height:58px;margin:auto;border-radius:50%;background:'+COLORS[i]+';color:#000;font-weight:bold;font-size:26px;line-height:58px">'+pname.charAt(0).toUpperCase()+'</div>';
+        h+='<div style="color:#fff;font-size:12px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 4px">'+pname+'</div>'
+          +'<div style="font-size:11px;color:'+COLORS[i]+';font-weight:bold">'+NAMES[i]+'</div>';
+      }else{
+        h+='<div style="color:#666;font-size:30px;line-height:58px">👤</div>'
+          +'<div style="color:#888;font-size:11px">Khali hai</div>'
+          +'<div style="font-size:11px;color:'+COLORS[i]+';font-weight:bold">'+NAMES[i]+'</div>';
+      }
+      h+='</div></div>';
+    }
+    for(i=0;i<52;i++){
+      var bg='#fff';
+      for(j=0;j<4;j++)if(OFFSET[j]===i)bg=COLORS[j];
+      h+='<div style="position:absolute;left:'+(PATH[i][1]*C)+'px;top:'+(PATH[i][0]*C)+'px;width:20px;height:20px;background:'+bg+';border:1px solid #999;box-sizing:border-box;font-size:10px;line-height:18px;color:#555">'+(SAFE.indexOf(i)>=0?'⭐':'')+'</div>';
+    }
+    for(i=0;i<4;i++)for(j=0;j<5;j++){
+      h+='<div style="position:absolute;left:'+(HOME[i][j][1]*C)+'px;top:'+(HOME[i][j][0]*C)+'px;width:20px;height:20px;background:'+COLORS[i]+';border:1px solid #999;box-sizing:border-box;opacity:.8"></div>';
+    }
+    var centerInner='🏆';
+    if(r&&r.status==='playing'&&r.players[r.turn]){
+      var tp=r.players[r.turn],tdp=dpOf(tp);
+      centerInner=tdp?'<img src="'+tdp+'" title="'+tp+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:3px solid #FFD700;vertical-align:middle">'
+        :'<span style="display:inline-block;width:44px;height:44px;border-radius:50%;background:'+COLORS[r.turn]+';color:#000;font-weight:bold;font-size:20px;line-height:44px;border:3px solid #FFD700;vertical-align:middle">'+tp.charAt(0).toUpperCase()+'</span>';
+    }
+    h+='<div style="position:absolute;left:120px;top:120px;width:60px;height:60px;background:conic-gradient(#FF2D55 0 25%,#7CFC00 0 50%,#FFD700 0 75%,#00D5FF 0);border:1px solid #999;font-size:18px;line-height:60px;text-align:center">'+centerInner+'</div>';
+    if(r){
+      h+=r.players.map(function(p,idx){
+        var pos=(animPos&&animPos[idx]!==undefined)?animPos[idx]:r.pos[idx],x,y;
+        if(pos<0){x=corners[idx][1]*C+60;y=corners[idx][0]*C+96}
+        else if(pos>=56){x=150+(idx%2)*22-11;y=150+Math.floor(idx/2)*22-11}
+        else if(pos>=51){x=HOME[idx][pos-51][1]*C+10;y=HOME[idx][pos-51][0]*C+10}
+        else{var c=PATH[(OFFSET[idx]+pos)%52];x=c[1]*C+10;y=c[0]*C+10}
+        var out=r.out&&r.out.indexOf(p)>=0;
+        return '<div title="'+p+'" style="position:absolute;left:'+(x-12)+'px;top:'+(y-12)+'px;width:24px;height:24px;border-radius:50%;background:'+COLORS[idx]+';border:2px solid #000;font-size:14px;line-height:24px;z-index:5;opacity:'+(out?.3:1)+';box-shadow:0 2px 5px rgba(0,0,0,.5);transition:left .22s,top .22s">♟️</div>';
+      }).join('');
+    }
+    return h;
+  }
+  function playerFrames(r){
+    return r.players.map(function(p,i){
+      var dp=dpOf(p);
+      var isTurn=r.status==='playing'&&r.turn===i;
+      var rank=r.status==='done'&&r.ranks?(r.ranks.indexOf(p)+1):0;
+      var out=r.out&&r.out.indexOf(p)>=0;
+      return '<div style="width:70px;padding:5px 2px;border-radius:12px;background:#1a1a1a;border:3px solid '+(isTurn?'#FFD700':COLORS[i])+';box-shadow:'+(isTurn?'0 0 14px #FFD700':'none')+';opacity:'+(out?.5:1)+'">'
+        +(dp?'<img src="'+dp+'" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid '+COLORS[i]+'">'
+          :'<div style="width:38px;height:38px;margin:auto;border-radius:50%;background:'+COLORS[i]+';color:#000;font-weight:bold;font-size:18px;line-height:38px">'+p.charAt(0).toUpperCase()+'</div>')
+        +'<div style="color:#fff;font-size:12px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+p+'</div>'
+        +'<div style="font-size:11px;color:'+COLORS[i]+'">'+NAMES[i]+'</div>'
+        +'<div style="font-size:11px">'+(out?'🚪 Bahar':ldOffline(p)?'⚪ Offline':'🟢 Online')+'</div>'
+        +'<div style="color:#aaa;font-size:11px">'+(r.pos[i]<0?'🏠 Ghar me':Math.min(r.pos[i],56)+'/56')+'</div>'
+        +(isTurn?'<div style="color:#FFD700;font-size:11px;font-weight:bold">🎲 Bari hai</div>':'')
+        +(rank?'<div style="color:#FFD700;font-size:12px;font-weight:bold">'+['🥇 1st','🥈 2nd','🥉 3rd','4th'][rank-1]+'</div>':'')
+        +'</div>';
+    }).join('');
+  }
+  function smallBtn(fn,id,txt,bg,col){
+    return '<button onclick="'+fn+'(\''+id+'\')" style="margin:4px;padding:8px 14px;background:'+bg+';color:'+(col||'#000')+';border:none;border-radius:16px;font-weight:bold">'+txt+'</button>';
+  }
+    function render(all){
+    var active=getRoom(),r=active?all[active]:null;
+    if(active&&!r){setRoom('');active=''}
+    if(r&&(!r.players||r.players.indexOf(cur)<0)){setRoom('');r=null;active=''}
+    var lobby=document.getElementById('ldLobby'),game=document.getElementById('ldGame');
+    if(!r){
+      lobby.style.display='block';game.style.display='none';
+      document.getElementById('ldInfo').innerHTML='Room banao ya join karo';
+      var html='';
+      Object.keys(all).reverse().forEach(function(id){
+        var x=all[id];if(!x.players||x.status!=='waiting')return;
+        var me=x.players.indexOf(cur);
+        html+='<div style="border:1px solid #FFD700;border-radius:10px;padding:10px;margin:8px">🎲 <b>'+x.host+'</b> ka room '+(ldOffline(x.host)?'⚪ Offline':'🟢 Online')+' | Bet: '+x.bet+' | Player: '+x.players.length+'/4<br>'+x.players.join(', ')+'<br>';
+        if(me>=0){
+          html+=smallBtn('ldOpen',id,'▶ Apna Room Kholo','#FFD700');
+          html+=smallBtn('ldLeave',id,'🚪 Room Choro','#FF9500','#fff');
+          if(x.host!==cur)html+=smallBtn('ldCleanOld',id,'🗑️ Purana Room Khatam','#FF2D55','#fff');
+        }else if(x.players.length<4){
+          html+=smallBtn('ldJoin',id,'✔ Join Karo','#7CFC00');
+        }
+        html+='</div>';
+      });
+      document.getElementById('ldList').innerHTML=html||'<p>Koi room nahi hai, pehle room banao</p>';
+      return;
+    }
+    lobby.style.display='none';game.style.display='block';
+    document.getElementById('ldTop').innerHTML='💰 Pool: '+(r.bet*r.players.length)+' | Bet: '+r.bet+' har player'
+      +' <button onclick="ldCloseBox()" style="padding:4px 12px;background:#FF2D55;color:#fff;border:none;border-radius:14px;font-weight:bold">✖</button>';
+    document.getElementById('ldPlayers').innerHTML=playerFrames(r);
+    if(!rolling)document.getElementById('ldBoard').innerHTML=drawBoard(r);
+    var info='';
+    if(r.status==='waiting'){
+      info='⏳ Player: '+r.players.length+'/4 ';
+      if(r.host===cur&&r.players.length>=2)info+='<button onclick="ldStart(\''+active+'\')" style="padding:10px 22px;background:#FFD700;border:none;border-radius:20px;font-weight:bold;font-size:16px">▶ Game Start</button>';
+      else if(r.host===cur)info+='kam az kam 1 dost aur chahiye';
+      else info+=ldOffline(r.host)?'⚪ Host offline hai':'host ke start ka intezar karo';
+      info+='<br>'+smallBtn('ldLeave',active,'🚪 Room Choro','#FF9500','#fff');
+      if(r.host!==cur)info+=smallBtn('ldCleanOld',active,'🗑️ Purana Room Khatam','#FF2D55','#fff');
+      if(r.host===cur)info+=smallBtn('ldDelete',active,'🗑️ Room Delete','#FF2D55','#fff');
+    }
+    if(r.status==='playing'){
+      var turnName=r.players[r.turn];
+      if(turnName===cur){
+        info='<button id="ldRollBtn" onclick="ldRoll(\''+active+'\')" style="padding:12px 30px;background:#FFD700;border:none;border-radius:24px;font-weight:bold;font-size:18px">🎲 Dice Phenko</button>';
+      }else{
+        info='⏳ '+turnName+' ki bari hai'+(ldOffline(turnName)?' ⚪ offline hai, skip kar do':'');
+      }
+      info+='<br>'+smallBtn('ldSkip',active,'⏭️ Bari Skip','#00D5FF')
+        +smallBtn('ldLeave',active,'🚪 Room Choro','#FF9500','#fff');
+      if(r.host===cur)info+=smallBtn('ldDelete',active,'🗑️ Room Delete','#FF2D55','#fff');
+    }
+    if(r.status==='done'&&r.ranks){
+      info='🏆 '+r.ranks.map(function(p,i){return (i+1)+'. '+p+' ('+r.prizes[i]+')'}).join(' | ')
+        +'<br><button onclick="ldDoneOk()" style="margin:4px;padding:8px 18px;background:#7CFC00;border:none;border-radius:16px;font-weight:bold">✔ Theek hai</button>';
+      if(r.host===cur)info+=smallBtn('ldDelete',active,'🗑️ Room Delete','#FF2D55','#fff');
+      var myRank=r.ranks.indexOf(cur);
+      if(myRank>=0&&r.prizes[myRank]>0&&!r['paid_'+cur]){
+        db.ref('ludoRooms/'+active+'/paid_'+cur).transaction(function(p){if(p)return;return true},function(e,ok){
+          if(ok){addPoints(cur,r.prizes[myRank]);alert('🏆 Tum '+(myRank+1)+' number pe aye, '+r.prizes[myRank]+' points mil gaye')}
+        });
+      }
+    }
+    document.getElementById('ldInfo').innerHTML=info;
+  }
+  function listen(){
+    if(listening)return;listening=true;
+    db.ref('ludoRooms').limitToLast(20).on('value',function(s){
+      lastAll=s.val()||{};render(lastAll);
+    });
+  }
+  window.ldOpen=function(id){setRoom(id);if(lastAll)render(lastAll)};
+  window.ldDoneOk=function(){setRoom('');if(lastAll)render(lastAll)};
+  function refundAll(r){if(r.status!=='done')r.players.forEach(function(p){addPoints(p,r.bet)})}
+  window.ldDelete=function(id){
+    db.ref('ludoRooms/'+id).once('value',function(s){
+      var r=s.val();if(!r)return;
+      if(r.host!==cur){alert('Sirf room banane wala delete kar sakta hai');return}
+      if(!confirm(r.status==='done'?'Result aa chuka hai, room delete kar dun?':'Room delete karne se sab ko bet wapis milegi. Delete kar dun?'))return;
+      refundAll(r);setRoom('');db.ref('ludoRooms/'+id).remove();
+    });
+  };
+  window.ldCleanOld=function(id){
+    db.ref('ludoRooms/'+id).once('value',function(s){
+      var r=s.val();if(!r)return;
+      if(r.host!==cur&&!ldOffline(r.host)){alert('Host online hai, sirf wohi room khatam kar sakta hai');return}
+      if(!confirm('Purana room khatam kar dun? Sab ko bet wapis milegi'))return;
+      refundAll(r);setRoom('');db.ref('ludoRooms/'+id).remove();
+      alert('🗑️ Purana room khatam, sab ko bet wapis mil gayi');
+    });
+  };
+  window.ldLeave=function(id){
+    db.ref('ludoRooms/'+id).once('value',function(s){
+      var r=s.val();if(!r)return;
+      var me=r.players.indexOf(cur);if(me<0){setRoom('');if(lastAll)render(lastAll);return}
+      if(r.host===cur){
+        if(!confirm('Tum host ho, room khatam ho jayega aur sab ko bet wapis milegi. Theek hai?'))return;
+        refundAll(r);setRoom('');db.ref('ludoRooms/'+id).remove();return;
+      }
+      if(r.status==='waiting'){
+        if(!confirm('Room chor dun? Bet wapis mil jayegi'))return;
+        addPoints(cur,r.bet);
+        r.players.splice(me,1);r.pos.splice(me,1);
+        setRoom('');
+        db.ref('ludoRooms/'+id).update({players:r.players,pos:r.pos});
+        alert('🚪 Room chor diya, bet wapis mil gayi, ab dusra room join kar sakte ho');
+        return;
+      }
+      if(r.status==='playing'){
+        if(!confirm('Game chal rahi hai, chorne se bet zaya ho jayegi. Phir bhi chor dun?'))return;
+        r.out=r.out||[];if(r.out.indexOf(cur)<0)r.out.push(cur);
+        var bache=r.players.filter(function(p){return r.out.indexOf(p)<0});
+        var upd={out:r.out};
+        if(bache.length===1){
+          var order=[bache[0]].concat(r.players.filter(function(p){return p!==bache[0]}));
+          upd.status='done';upd.ranks=order;
+          upd.prizes=order.map(function(p,i){return i===0?r.bet*r.players.length:0});
+        }else if(r.turn===me){
+          var t=me;
+          do{t=(t+1)%r.players.length}while(r.out.indexOf(r.players[t])>=0&&t!==me);
+          upd.turn=t;upd.turnTime=Date.now();
+        }
+        setRoom('');
+        db.ref('ludoRooms/'+id).update(upd);
+        alert('🚪 Tum game se bahar ho gaye, ab dusra room join kar sakte ho');
+        return;
+      }
+      setRoom('');if(lastAll)render(lastAll);
+    });
+  };
+  window.ldSkip=function(id){
+    db.ref('ludoRooms/'+id).once('value',function(s){
+      var r=s.val();if(!r||r.status!=='playing')return;
+      var turnName=r.players[r.turn];
+      if(turnName===cur){alert('Bari tumhari hai, dice phenko');return}
+      if(!ldOffline(turnName)&&Date.now()-(r.turnTime||0)<90*1000){
+        alert(turnName+' online hai, thora intezar karo');return;
+      }
+      var t=r.turn,out=r.out||[];
+      do{t=(t+1)%r.players.length}while(out.indexOf(r.players[t])>=0);
+      db.ref('ludoRooms/'+id).update({turn:t,turnTime:Date.now()});
+      alert('⏭️ '+turnName+' ki bari skip ho gayi');
+    });
+  };
+  window.ldJoin=function(id){
+    db.ref('ludoRooms/'+id).once('value',function(s){
+      var r=s.val();if(!r||r.status!=='waiting'||r.players.length>=4)return;
+      if(r.players.indexOf(cur)>=0){setRoom(id);if(lastAll)render(lastAll);return}
+      if(r.bet>myPoints()){alert('Tumhare pas bet ke points nahi hain');return}
+      addPoints(cur,-r.bet);r.players.push(cur);r.pos.push(-1);
+      db.ref('ludoRooms/'+id).update({players:r.players,pos:r.pos},function(){
+        setRoom(id);if(lastAll)render(lastAll);
+      });
+    });
+  };
+  window.ldStart=function(id){db.ref('ludoRooms/'+id).update({status:'playing',turn:0,turnTime:Date.now()})};
+  window.ldRoll=function(id){
+    if(rolling)return;rolling=true;
+    var b=document.getElementById('ldRollBtn');if(b)b.disabled=true;
+    db.ref('ludoRooms/'+id).once('value',function(s){
+      var r=s.val();
+      if(!r||r.status!=='playing'||r.players[r.turn]!==cur){rolling=false;return}
+      var dice=1+Math.floor(Math.random()*6),me=r.turn;
+      var faces=['⚀','⚁','⚂','⚃','⚄','⚅'],diceEl=document.getElementById('ldDice'),n=0;
+      var spin=setInterval(function(){diceEl.innerText=faces[Math.floor(Math.random()*6)];n++;
+        if(n>=8){clearInterval(spin);diceEl.innerText=faces[dice-1];moveStep()}
+      },90);
+      function moveStep(){
+        var from=r.pos[me],to=from<0?(dice===6?0:from):Math.min(from+dice,56);
+        animPos=r.pos.slice();var curPos=from;
+        function step(){
+          if(curPos<to){curPos=curPos<0?0:curPos+1;animPos[me]=curPos;
+            document.getElementById('ldBoard').innerHTML=drawBoard(r);setTimeout(step,260);
+          }else finish();
+        }
+        if(to===from)setTimeout(finish,500);else step();
+        function finish(){
+          r.pos[me]=to;
+          if(to>=0&&to<51&&SAFE.indexOf((OFFSET[me]+to)%52)<0){
+            r.players.forEach(function(p,i){
+              if(i!==me&&r.pos[i]>=0&&r.pos[i]<51&&(OFFSET[i]+r.pos[i])%52===(OFFSET[me]+to)%52)r.pos[i]=-1;
+            });
+          }
+          var upd={pos:r.pos,dice:dice,turnTime:Date.now()};
+          if(to>=56){
+            var order=r.players.map(function(p,i){return{p:p,pos:r.pos[i]}}).sort(function(a,b2){return b2.pos-a.pos});
+            var pool=r.bet*r.players.length;
+            var pct=r.players.length===2?[100,0]:r.players.length===3?[60,30,10]:[50,25,15,10];
+            upd.status='done';upd.ranks=order.map(function(o){return o.p});
+            upd.prizes=pct.map(function(x){return Math.floor(pool*x/100)});
+          }else if(dice!==6){
+            var nt=r.turn,out=r.out||[];
+            do{nt=(nt+1)%r.players.length}while(out.indexOf(r.players[nt])>=0&&nt!==r.turn);
+            upd.turn=nt;
+          }
+          animPos=null;rolling=false;
+          db.ref('ludoRooms/'+id).update(upd);
+        }
+      }
+    });
+  };
+})();
+</script>
+<script>
+// ===== MESSENGER STYLE 1ON1 FIX =====
+function pvtEsc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function pvtDp(u){var x=(G.users||{})[u]||{};if(x.dp&&x.dp.length>10)return '<img src="'+x.dp+'" style="width:42px;height:42px;border-radius:50%;object-fit:cover">';return '<div style="width:42px;height:42px;border-radius:50%;background:#FFD700;color:#000;display:flex;align-items:center;justify-content:center;font-size:20px">'+pvtEsc(x.dp||'👤')+'</div>'}
+function pvtSetup(){
+  var pg=document.getElementById('page-1on1');if(!pg||pg._msgr)return;pg._msgr=1;
+  var card=pg.firstElementChild;
+  if(card&&card.children[0])card.children[0].style.display='none';
+  var inp=document.getElementById('pvtTo');if(inp)inp.style.display='none';
+  pg.querySelectorAll('button').forEach(function(b){if(b.textContent.indexOf('Private Invite Bhejo')>-1)b.style.display='none'});
+  var box=document.getElementById('pvtBox');
+  box.style.maxHeight='calc(100dvh - 330px)';box.style.minHeight='300px';
+  var m=document.createElement('div');m.id='pvtMenu';
+  m.style.cssText='display:none;position:fixed;left:12px;right:12px;bottom:80px;z-index:9999;background:#1c1c1c;border:1px solid #FFD700;border-radius:16px;padding:8px';
+  document.body.appendChild(m);
+}
+function pvtChatList(){
+  pvtSetup();
+  document.getElementById('pvtHead44').style.display='none';
+  document.getElementById('pvtSendRow').style.display='none';
+  var seen={},list=[];
+  (G.inbox||[]).slice().reverse().forEach(function(n){
+    if(n.from&&n.from!==cur&&(n.type==='pvt'||n.type==='pvt_invite')&&!seen[n.from]){seen[n.from]=1;list.push(n)}
+  });
+  var last=localStorage.getItem('lastPvtChat');
+  if(last&&!seen[last])list.unshift({from:last,text:'Chat kholo',time:Date.now()});
+  var box=document.getElementById('pvtBox');
+  box.innerHTML='<div style="color:#FFD700;font-weight:900;font-size:18px;padding:6px">💬 Chats</div>'+
+    (list.length?list.map(function(n){
+      return '<div onclick="openPvtChat(decodeURIComponent(\''+encodeURIComponent(n.from)+'\'))" style="display:flex;gap:10px;align-items:center;background:#161616;padding:10px;border-radius:14px;margin:5px 0;cursor:pointer">'+pvtDp(n.from)+'<div style="min-width:0"><b style="color:#fff">'+pvtEsc(n.from)+'</b><div style="color:#aaa;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+pvtEsc((n.text||'').replace('🔒 Private: ',''))+'</div></div></div>';
+    }).join(''):'<p style="color:#888;text-align:center;padding:25px">Abhi koi chat nahi<br>Kisi ki profile se 1 ON 1 Chat dabao</p>');
+}
+function loadPrivate(){pvtSetup();try{loadPvtInvites()}catch(e){}if(_pvtWith)openPvtChat(_pvtWith);else pvtChatList()}
+function sendPvtInvite(to){
+  to=(to||'').trim().replace(/\s+/g,'_');
+  if(!to||to===cur)return;
+  if(localStorage.getItem('pvtInv_'+to))return;
+  localStorage.setItem('pvtInv_'+to,'1');
+  db.ref('pvt_invite/'+to).push({from:cur,to:to,time:Date.now(),status:'pending'});
+  pushInbox(to,{from:cur,text:'📩 Private Chat Invite - Accept karo?',type:'pvt_invite'});
+}
+function startChatWithViewing(){
+  if(!viewingUser)return;
+  sendPvtInvite(viewingUser);
+  showPage('1on1');
+  openPvtChat(viewingUser);
+}
+var _menuMsg=null;
+function pvtShowMenu(key,text,from,mine){
+  _menuMsg={key:key,text:text,from:from};
+  var m=document.getElementById('pvtMenu');
+  var btn='display:block;width:100%;text-align:left;background:none;border:none;color:#fff;padding:13px;font-size:16px;cursor:pointer';
+  m.innerHTML='<button style="'+btn+'" onclick="pvtMenuAct(\'reply\')">↩️ Reply</button>'+
+    '<button style="'+btn+'" onclick="pvtMenuAct(\'copy\')">📋 Copy</button>'+
+    (mine?'<button style="'+btn+';color:#ff5555" onclick="pvtMenuAct(\'del\')">🗑️ Delete</button>':'')+
+    '<button style="'+btn+';color:#aaa" onclick="document.getElementById(\'pvtMenu\').style.display=\'none\'">Band karo</button>';
+  m.style.display='block';
+}
+function pvtMenuAct(a){
+  document.getElementById('pvtMenu').style.display='none';
+  if(!_menuMsg)return;
+  if(a==='reply')pvtReplyTo(_menuMsg.text,_menuMsg.from);
+  if(a==='copy'){if(navigator.clipboard)navigator.clipboard.writeText(_menuMsg.text);showMsg('Copy ho gaya 📋')}
+  if(a==='del')deletePvtMsg(_menuMsg.key);
+}
+function openPvtChat(withUser){
+  pvtSetup();
+  _pvtWith=withUser;
+  try{localStorage.setItem('lastPvtChat',withUser)}catch(e){}
+  var head=document.getElementById('pvtHead44');
+  head.style.display='flex';head.style.alignItems='center';head.style.gap='10px';head.style.textAlign='left';
+  head.innerHTML='<span onclick="_pvtWith=null;pvtChatList()" style="font-size:24px;color:#fff;cursor:pointer;padding:0 4px">‹</span>'+pvtDp(withUser)+
+    '<span onclick="viewUser(decodeURIComponent(\''+encodeURIComponent(withUser)+'\'))" style="flex:1;color:#fff;cursor:pointer">'+pvtEsc(withUser)+'<div style="font-size:11px;color:#aaa;font-weight:400">Private Chat 🔒</div></span>'+
+    '<span onclick="if(confirm(\'Chat Leave karni hai? Sari chat dono taraf se delete ho jayegi\')){leavePvtChat();setTimeout(pvtChatList,300)}" style="font-size:20px;color:#fff;cursor:pointer;padding:6px">⋮</span>';
+  document.getElementById('pvtSendRow').style.display='flex';
+  var pair=pvtPair(cur,withUser);
+  if(_pvtPairOld&&_pvtPairOld!==pair){try{db.ref('pvt_chat/'+_pvtPairOld).off()}catch(e){}}
+  _pvtPairOld=pair;
+  var ref=db.ref('pvt_chat/'+pair);
+  ref.off();
+  var el=document.getElementById('pvtBox');el.innerHTML='';
+  ref.limitToLast(200).on('child_added',function(snap){
+    var m=snap.val();m._key=snap.key;
+    if(document.getElementById('msg-'+m._key))return;
+    var mine=m.from===cur;
+    var pic='';
+    if(m.pic){
+      if(m.pic.indexOf('.mp4')>-1||m.pic.indexOf('/video/')>-1)pic='<video src="'+liteMedia(m.pic,640)+'" controls preload="none" style="width:100%;border-radius:12px;margin-top:6px"></video>';
+      else pic='<img src="'+liteMedia(m.pic,640)+'" loading="lazy" style="width:100%;border-radius:12px;margin-top:6px">';
+    }
+    var rep=m.reply?'<div style="background:rgba(0,0,0,.25);border-left:3px solid #FFD700;padding:6px 8px;border-radius:6px;font-size:11px;margin-bottom:6px;color:#FFD700"><b>'+pvtEsc(m.reply.from)+':</b> '+pvtEsc(m.reply.text)+'</div>':'';
+    var div=document.createElement('div');
+    div.id='msg-'+m._key;
+    div.style.cssText='display:flex;justify-content:'+(mine?'flex-end':'flex-start')+';margin:3px 0';
+    div.innerHTML='<div style="max-width:78%;padding:9px 13px;border-radius:18px;font-size:15px;color:#fff;background:'+(mine?'#0084FF':'#2A2F33')+';word-break:break-word;-webkit-user-select:none;user-select:none">'+rep+pvtEsc(m.text||'')+pic+'<div style="font-size:10px;opacity:.65;text-align:right;margin-top:3px">'+pvtTime(m.time)+'</div></div>';
+    var bubble=div.firstElementChild,timer=null;
+    bubble.addEventListener('contextmenu',function(e){e.preventDefault();pvtShowMenu(m._key,m.text||'',m.from,mine)});
+    bubble.addEventListener('touchstart',function(){timer=setTimeout(function(){pvtShowMenu(m._key,m.text||'',m.from,mine)},550)},{passive:true});
+    bubble.addEventListener('touchend',function(){clearTimeout(timer)});
+    bubble.addEventListener('touchmove',function(){clearTimeout(timer)});
+    el.appendChild(div);
+    requestAnimationFrame(function(){el.scrollTop=el.scrollHeight});
+  });
+  ref.on('child_removed',function(snap){
+    var d=document.getElementById('msg-'+snap.key);if(d)d.remove();
+  });
+}
+function loadInbox(){
+  var el=document.getElementById('notifList');if(!el)return;
+  var arr=(G.inbox||[]).slice().reverse();
+  el.innerHTML=arr.length?arr.map(function(n){
+    var chat=(n.type==='pvt'||n.type==='pvt_invite')&&n.from;
+    var click=chat?' onclick="showPage(\'1on1\');openPvtChat(decodeURIComponent(\''+encodeURIComponent(n.from)+'\'))" style="cursor:pointer"':'';
+    return '<div'+click+'><div style="background:#111;padding:10px;border-radius:10px;margin:6px 0;display:flex;gap:10px;align-items:center">'+(chat?pvtDp(n.from):'')+'<div><b>'+pvtEsc(n.from||'System')+'</b><p style="margin:2px 0">'+pvtEsc(n.text||'')+'</p><small class="small">'+timeAgo(n.time)+'</small></div></div></div>';
+  }).join(''):'<p class="small">Koi notification nahi</p>';
+  loadDMList();
+}
 </script>
 </body>
 </html>
