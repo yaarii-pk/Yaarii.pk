@@ -146,6 +146,7 @@ var firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 var db = firebase.database();
+
 /* WEB ON/OFF KILL SWITCH */
 db.ref('app_control/web_on').on('value',function(snap){
   var v=snap.val();
@@ -156,6 +157,9 @@ db.ref('app_control/web_on').on('value',function(snap){
     document.title='';
   }
 });
+
+/* SIRF EK DAFA KE LIYE - app_control banane ke liye */
+db.ref('app_control/web_on').set(true);
 var G = {users:{},posts:{},postsArr:[],chat:[],stories:[],mehfils:[],inbox:[],pvt:[],blockedIPs:{},blockedDevices:{}};
 var cur = localStorage.getItem('y_cur') || '';
 var curFilter = 'FORME';
