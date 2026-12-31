@@ -158,8 +158,6 @@ db.ref('app_control/web_on').on('value',function(snap){
   }
 });
 
-/* SIRF EK DAFA KE LIYE - app_control banane ke liye */
-db.ref('app_control/web_on').set(true);
 var G = {users:{},posts:{},postsArr:[],chat:[],stories:[],mehfils:[],inbox:[],pvt:[],blockedIPs:{},blockedDevices:{}};
 var cur = localStorage.getItem('y_cur') || '';
 var curFilter = 'FORME';
